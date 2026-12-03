@@ -71,9 +71,10 @@ button,input,select,textarea{font:inherit;color:inherit}
 .gbadge .st{color:#F2A60C;letter-spacing:1px}
 @media (prefers-reduced-motion:reduce){.slide.on{animation:none}.bar.on i{animation:none;width:100%}}
 .hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(10,22,46,.55) 0%,rgba(10,22,46,.25) 45%,rgba(10,22,46,.8) 100%)}
-.hero .wrap{z-index:2}
+.hero .wrap{z-index:2;text-align:center;display:flex;flex-direction:column;align-items:center}
+.hero h1,.hero p{margin-left:auto;margin-right:auto}
 .hero h1,.hero p{text-shadow:0 2px 12px rgba(0,0,0,.45)}
-@media(max-width:820px){section.hero>.wrap{padding-top:28px;padding-bottom:300px}.hero::before{background:linear-gradient(180deg,rgba(10,22,46,.82) 0%,rgba(10,22,46,.45) 38%,rgba(10,22,46,0) 60%,rgba(10,22,46,.35) 100%)}section.hero::before{background:linear-gradient(180deg,rgba(10,22,46,.82) 0%,rgba(10,22,46,.45) 38%,rgba(10,22,46,0) 60%,rgba(10,22,46,.35) 100%)}}
+@media(max-width:820px){section.hero>.wrap{padding-top:30px;padding-bottom:84px}section.hero h1{font-size:30px}section.hero p{font-size:15px}.hero::before{background:linear-gradient(180deg,rgba(10,22,46,.82) 0%,rgba(10,22,46,.45) 38%,rgba(10,22,46,0) 60%,rgba(10,22,46,.35) 100%)}section.hero::before{background:linear-gradient(180deg,rgba(10,22,46,.82) 0%,rgba(10,22,46,.45) 38%,rgba(10,22,46,0) 60%,rgba(10,22,46,.35) 100%)}}
 .hero .wrap{position:relative;padding-top:48px;padding-bottom:96px}
 .hero h1{font-size:clamp(30px,5vw,50px);font-weight:800;max-width:18ch}
 .hero p{margin:10px 0 0;font-size:clamp(16px,2vw,19px);color:#E3EAF1;max-width:46ch}
