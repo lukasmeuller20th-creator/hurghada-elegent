@@ -55,18 +55,34 @@ const CATS = { sea: ["🌊 Mer & îles", "🌊 Sea & islands"], desert: ["🏜�
   family: ["👨‍👩‍👧 Famille", "👨‍👩‍👧 Family"], diving: ["🤿 Plongée", "🤿 Diving"], private: ["🛥️ Privé", "🛥️ Private"], wellness: ["💆 Bien-être", "💆 Wellness"], transfer: ["🚐 Transferts", "🚐 Transfers"] };
 
 // ---------- Supabase (server key, docs table used by the site) ----------
+// Without SUPABASE_SERVICE_KEY (test mode): conversation memory stays in the function's memory,
+// and bookings are saved through the same public route the website uses (guest_put).
+const SB_PUBLIC = "sb_publishable_9AOh9WJsEVEAN1GEtE6knA_KL9Vy9cq";
+const HAS_SB = () => !!process.env.SUPABASE_SERVICE_KEY;
+const MEM = new Map();
 const sbH = () => ({ apikey: process.env.SUPABASE_SERVICE_KEY, Authorization: `Bearer ${process.env.SUPABASE_SERVICE_KEY}`, "content-type": "application/json" });
 async function sbGet(col, id) {
+  if (!HAS_SB()) return MEM.has(col + "/" + id) ? JSON.parse(JSON.stringify(MEM.get(col + "/" + id))) : null;
   const r = await fetch(`${SB_URL}/rest/v1/docs?col=eq.${encodeURIComponent(col)}&id=eq.${encodeURIComponent(id)}&select=data`, { headers: sbH() });
   if (!r.ok) throw new Error("supabase get " + r.status);
   const a = await r.json(); return a[0] ? a[0].data : null;
 }
 async function sbPut(col, id, data) {
+  if (!HAS_SB()) {
+    MEM.set(col + "/" + id, data);
+    if (col !== "bookings") return;
+    const r = await fetch(`${SB_URL}/rest/v1/rpc/guest_put`, { method: "POST",
+      headers: { apikey: SB_PUBLIC, Authorization: `Bearer ${SB_PUBLIC}`, "content-type": "application/json" },
+      body: JSON.stringify({ p_col: col, p_id: id, p_data: data }) });
+    if (!r.ok) console.error("guest_put", r.status, (await r.text()).slice(0, 200));
+    return;
+  }
   const r = await fetch(`${SB_URL}/rest/v1/docs?on_conflict=col,id`, { method: "POST", headers: { ...sbH(), Prefer: "resolution=merge-duplicates,return=minimal" },
     body: JSON.stringify([{ col, id, data, updated_at: new Date().toISOString() }]) });
   if (!r.ok) throw new Error("supabase put " + r.status + " " + (await r.text()).slice(0, 200));
 }
 async function sbFind(col, field, value) {
+  if (!HAS_SB()) return [...MEM].filter(([k, d]) => k.startsWith(col + "/") && String(d[field]) === String(value)).map(([k, d]) => ({ id: k.split("/")[1], data: d }));
   const r = await fetch(`${SB_URL}/rest/v1/docs?col=eq.${col}&data->>${field}=eq.${encodeURIComponent(value)}&select=id,data&order=updated_at.desc&limit=10`, { headers: sbH() });
   return r.ok ? r.json() : [];
 }
@@ -211,12 +227,45 @@ async function claude(system, messages) {
   return d;
 }
 
-async function runAgent(state, waId, profileName, userText) {
-  if (!userText.startsWith("[")) {
-    const fr = /\b(bonjour|bonsoir|merci|je|vous|oui|salut|est-ce|excursions?|réserver|combien)\b/i.test(userText);
-    const en = /\b(hello|hi|thanks|thank|please|the|you|want|book|how much|trip)\b/i.test(userText);
-    if (fr) state.lang = "fr"; else if (en) state.lang = "en";
+function detectLang(state, userText) {
+  if (!userText || userText.startsWith("[")) return;
+  const fr = /\b(bonjour|bonsoir|merci|je|vous|oui|salut|est-ce|excursions?|réserver|combien)\b/i.test(userText);
+  const en = /\b(hello|hi|thanks|thank|please|the|you|want|book|how much|trip)\b/i.test(userText);
+  if (fr) state.lang = "fr"; else if (en) state.lang = "en";
+}
+
+// Menu mode: used when ANTHROPIC_API_KEY is not set. Buttons, lists and trip cards, no free conversation.
+async function menuReply(state, waId, profileName, text, id) {
+  detectLang(state, text);
+  const lang = L2(state.lang), all = await trips();
+  const M = lang === "en"
+    ? { hi: "Hello 👋 Welcome to *Hurghada Elegant*!\nExcursions in the Red Sea and the desert, hotel pickup included, cash at pickup.\nWhat would you like?", trips: "🌊 Our excursions", prices: "💶 Our prices", human: "👤 Talk to us",
+        book: n => `Great choice: *${n}* 🙌\nSend us the *date*, the *number of adults and children* and your *hotel*. Our advisor confirms right away here.`, pricesT: "💶 *Our prices* (per adult · children 4-11: -50%)" }
+    : { hi: "Bonjour 👋 Bienvenue chez *Hurghada Elegant* !\nExcursions en mer Rouge et dans le désert, *100% en français*, prise en charge à l'hôtel, paiement en espèces sur place.\nQue souhaitez-vous ?", trips: "🌊 Nos excursions", prices: "💶 Nos prix", human: "👤 Un conseiller",
+        book: n => `Excellent choix : *${n}* 🙌\nEnvoyez-nous la *date*, le *nombre d'adultes et d'enfants* et votre *hôtel*. Notre conseillère confirme tout de suite ici.`, pricesT: "💶 *Nos prix* (par adulte · enfants 4-11 ans : -50 %)" };
+  const tr = x => all.find(t => t.id === x);
+  if (id === "menu:trips") return sendCategoryList(waId, lang);
+  if (id === "menu:prices") {
+    const lines = all.filter(t => !t.request).slice(0, 15).map(t => `• ${tName(t, lang)} — *${t.price} €*`).join("\n");
+    return sendButtons(waId, clip(M.pricesT + "\n\n" + lines, 1000), [{ id: "menu:trips", title: M.trips }, { id: "menu:human", title: M.human }]);
   }
+  if (id === "menu:human") return handOff(state, waId, profileName, "طلب يكلم حد (وضع القايمة)", lang);
+  if (id.startsWith("info:") && tr(id.slice(5))) {
+    const t = tr(id.slice(5)), X = inLang(t, lang);
+    const hi = (X.hi || []).slice(0, 5).map(h => "✔️ " + h).join("\n");
+    return sendButtons(waId, clip(`*${X.name}*\n${X.short}\n\n${hi}\n\n⏱ ${t.dur || ""}${t.request ? "" : `\n💶 ${t.price} €`}`, 1000),
+      [{ id: "book:" + t.id, title: T[lang].book }, { id: "menu:trips", title: M.trips }]);
+  }
+  if (id.startsWith("book:") && tr(id.slice(5))) {
+    await sendText(waId, M.book(tName(tr(id.slice(5)), lang)));
+    state.pausedUntil = Date.now() + PAUSE_H * 3600e3;
+    return notifyGroup(`🙋 عميل عايز يحجز: ${tName(tr(id.slice(5)), "en")}\n👤 ${profileName || ""} · +${waId}\n➡️ ردي عليه وكمّلي الحجز`);
+  }
+  return sendButtons(waId, M.hi, [{ id: "menu:trips", title: M.trips }, { id: "menu:prices", title: M.prices }, { id: "menu:human", title: M.human }]);
+}
+
+async function runAgent(state, waId, profileName, userText) {
+  detectLang(state, userText);
   const lang = state.lang || "fr";
   state.history = [...(state.history || []), { role: "user", content: userText }].slice(-20);
   while (state.history.length && state.history[0].role !== "user") state.history.shift();
@@ -319,6 +368,8 @@ async function handleMessage(m, contact) {
       await sendText(waId, T[L2(state.lang)].thanksPickup);
     } else if (!text) {
       await sendText(waId, T[L2(state.lang)].voice);
+    } else if (!process.env.ANTHROPIC_API_KEY) {
+      await menuReply(state, waId, profileName, text, id);
     } else {
       await runAgent(state, waId, profileName, text);
     }
