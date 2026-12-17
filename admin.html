@@ -189,8 +189,9 @@ en:{dir:"ltr",other:"عربي",title:"Owner dashboard",login:"Log in",loginH:"Ow
  dests:{hurghada:"Hurghada",cairo:"Cairo",luxor:"Luxor",aswan:"Aswan",alexandria:"Alexandria",sharm:"Sharm El Sheikh",desert:"Desert"}}
 };
 
+const store=(k,v,ses)=>{try{const st=ses?sessionStorage:localStorage;if(v===undefined)return st.getItem(k);if(v===null)st.removeItem(k);else st.setItem(k,v)}catch(e){return null}};
 const DEMO=!SHEET_API||new URLSearchParams(location.search).has("demo");
-const S={lang:localStorage.getItem("tat-admin-lang")||"ar",pass:sessionStorage.getItem("tat-admin-pass")||"",view:"home",filter:"New",q:"",tq:"",bookings:[],trips:[],loaded:false};
+const S={lang:store("tat-admin-lang")||"ar",pass:store("tat-admin-pass",undefined,1)||"",view:"home",filter:"New",q:"",tq:"",bookings:[],trips:[],loaded:false};
 const L=()=>T[S.lang];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -245,7 +246,7 @@ function header(){
 function render(){header();({login:vLogin,home:vHome,bookings:vBookings,trips:vTrips,stats:vStats}[S.view]||vHome)()}
 function go(v){S.view=v;history.pushState({v},"","#"+v);render();scrollTo(0,0)}
 window.addEventListener("popstate",e=>{if(S.view==="login")return;S.view=(e.state&&e.state.v)||"home";render()});
-$("bLang").onclick=()=>{S.lang=S.lang==="ar"?"en":"ar";localStorage.setItem("tat-admin-lang",S.lang);render()};
+$("bLang").onclick=()=>{S.lang=S.lang==="ar"?"en":"ar";store("tat-admin-lang",S.lang);render()};
 $("bBack").onclick=()=>history.length>1?history.back():go("home");
 
 /* ===== login ===== */
@@ -256,7 +257,7 @@ function vLogin(){
   <button class="btn navy" type="submit">${ic("lock")}${esc(d.login)}</button><div class="err" id="lErr"></div></form>`;
  $("iPass").focus();
  $("fLogin").onsubmit=async e=>{e.preventDefault();S.pass=$("iPass").value;$("lErr").textContent="";
-  try{const j=await api({admin:"login"});if(j.ok){sessionStorage.setItem("tat-admin-pass",S.pass);S.view="home";history.replaceState({v:"home"},"","#home");await load();render()}else $("lErr").textContent=errText(j.error)}
+  try{const j=await api({admin:"login"});if(j.ok){store("tat-admin-pass",S.pass,1);S.view="home";history.replaceState({v:"home"},"","#home");await load();render()}else $("lErr").textContent=errText(j.error)}
   catch(_){$("lErr").textContent=L().net}};
 }
 
@@ -264,7 +265,7 @@ function vLogin(){
 async function load(){
  $("app").innerHTML='<div class="spin"><div></div></div>';
  try{const j=await api({admin:"data"});
-  if(!j.ok){if(j.error==="wrong_password"){sessionStorage.removeItem("tat-admin-pass");S.view="login"}toast(errText(j.error));return}
+  if(!j.ok){if(j.error==="wrong_password"){store("tat-admin-pass",null,1);S.view="login"}toast(errText(j.error));return}
   S.bookings=j.bookings||[];S.trips=j.trips||[];S.loaded=true}
  catch(_){toast(L().net)}
 }
@@ -293,7 +294,7 @@ function vHome(){
  <div class="tiles">${tile("bookings",d.tB,"list","var(--new)",s.c.New)}${tile("trips",d.tT,"boat","var(--conf)")}${tile("stats",d.tS,"chart","var(--paid)")}${tile("refresh",d.tR,"refresh","var(--navy)")}</div>
  <button class="btn cancel" id="bOut" style="margin-top:22px">${ic("out")}${esc(d.logout)}</button>`;
  document.querySelectorAll("[data-go]").forEach(el=>el.onclick=async()=>{const v=el.dataset.go;if(v==="refresh"){await load();render();toast("✓");return}go(v)});
- $("bOut").onclick=()=>{sessionStorage.removeItem("tat-admin-pass");S.pass="";S.view="login";history.replaceState({v:"login"},"","#");render()};
+ $("bOut").onclick=()=>{store("tat-admin-pass",null,1);S.pass="";S.view="login";history.replaceState({v:"login"},"","#");render()};
 }
 
 /* ===== bookings ===== */
