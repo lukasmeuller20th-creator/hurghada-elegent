@@ -8,7 +8,8 @@
  */
 var BOOK_COLS = ["timestamp","ref","trip_id","trip","trip_date","adults","children","total","currency","name","phone","email","country","hotel","notes","language","status"];
 var STATUSES = ["New","Confirmed","Paid","Cancelled"];
-var TRIP_EDITABLE = ["active","popular","price","currency","unit","category","destination","duration","image","title_en","title_ar","place_en","length_en","highlights_en"];
+var TRIP_EDITABLE = ["active","popular","price","currency","unit","category","destination","duration","image","title_en","title_ar","place_en","length_en","highlights_en","deleted"];
+var PHOTO_FOLDER = "Top Agency Travel – Photos";
 
 function doGet(e) {
   var a = (e && e.parameter && e.parameter.a) || "";
@@ -67,6 +68,7 @@ function admin_(d) {
   if (a === "data") return out_({ ok: true, bookings: readBookings_(), trips: readTrips_() });
   if (a === "status") return setStatus_(String(d.ref || ""), String(d.status || ""));
   if (a === "trip") return saveTrip_(d.trip || {});
+  if (a === "photo") return savePhoto_(String(d.id || ""), String(d.data || ""));
   return out_({ error: "unknown_action" });
 }
 
@@ -124,6 +126,13 @@ function saveTrip_(t) {
     var sh = sheet_("Trips");
     var data = sh.getDataRange().getDisplayValues();
     var head = data[0];
+    TRIP_EDITABLE.forEach(function (k) {
+      if (t[k] !== undefined && head.indexOf(k) < 0) {
+        head.push(k);
+        sh.getRange(1, head.length).setValue(k);
+        for (var r = 1; r < data.length; r++) data[r].push("");
+      }
+    });
     var rowIdx = -1;
     for (var i = 1; i < data.length; i++) if (data[i][0] === id) { rowIdx = i; break; }
     var row = rowIdx > 0 ? data[rowIdx].slice() : head.map(function () { return ""; });
@@ -135,6 +144,20 @@ function saveTrip_(t) {
     else sh.appendRow(row);
     return out_({ ok: true });
   } finally { lock.releaseLock(); }
+}
+
+/* Saves an uploaded trip photo to Google Drive (folder "Top Agency Travel – Photos"),
+   makes it viewable by link so the website can show it, and returns its address. */
+function savePhoto_(id, data) {
+  if (!/^[a-z0-9-]{2,60}$/.test(id)) return out_({ error: "bad_id" });
+  var m = data.match(/^data:(image\/(jpeg|png|webp));base64,([A-Za-z0-9+\/=]+)$/);
+  if (!m || data.length > 8000000) return out_({ error: "bad_image" });
+  var folders = DriveApp.getFoldersByName(PHOTO_FOLDER);
+  var folder = folders.hasNext() ? folders.next() : DriveApp.createFolder(PHOTO_FOLDER);
+  var ext = m[2] === "jpeg" ? "jpg" : m[2];
+  var file = folder.createFile(Utilities.newBlob(Utilities.base64Decode(m[3]), m[1], id + "-" + Date.now() + "." + ext));
+  file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+  return out_({ ok: true, url: "https://drive.google.com/thumbnail?id=" + file.getId() + "&sz=w1600" });
 }
 
 /* ---------- helpers ---------- */
