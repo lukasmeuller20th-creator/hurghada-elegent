@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#132B57">
+<title>Top Agency Travel – لوحة المالك</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#132B57;--navy2:#1C3A70;--gold:#F2A60C;--bg:#F3F5F8;--card:#fff;--ink:#16212C;--muted:#5C6875;--line:#DDE3EA;--wa:#1FA855;
+ --new:#1E6FD9;--conf:#0F8A4B;--paid:#B7791F;--canc:#C62828;--f:"Cairo","Outfit",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--f);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;font-size:17px;line-height:1.5}
+html[lang=en] body{font-family:"Outfit","Cairo",system-ui,sans-serif}
+button,input,select{font:inherit;color:inherit}
+.hide{display:none!important}
+.top{background:var(--navy);color:#fff;padding:14px 16px calc(14px);display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5}
+.top h1{font-size:19px;margin:0;flex:1;font-weight:800}
+.top .sm{background:rgba(255,255,255,.14);border:0;color:#fff;border-radius:10px;min-height:44px;padding:0 14px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px}
+.top .sm svg{width:22px;height:22px}
+.demo{background:#FFF4D6;color:#7A5200;text-align:center;font-weight:700;padding:8px;font-size:15px}
+main{max-width:760px;margin:0 auto;padding:16px 14px 90px}
+/* login */
+.login{max-width:380px;margin:8vh auto 0;text-align:center}
+.bigico{width:96px;height:96px;border-radius:28px;background:var(--navy);display:grid;place-items:center;margin:0 auto 18px}
+.bigico svg{width:56px;height:56px;color:var(--gold)}
+.login h2{font-size:24px;margin:0 0 6px}
+.login p{color:var(--muted);margin:0 0 20px}
+.inp{width:100%;min-height:58px;border:2px solid var(--line);border-radius:14px;padding:0 16px;font-size:19px;background:#fff}
+.inp:focus{outline:none;border-color:var(--navy)}
+.btn{width:100%;min-height:60px;border:0;border-radius:14px;background:var(--gold);color:var(--navy);font-weight:800;font-size:20px;cursor:pointer;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:10px}
+.btn svg{width:26px;height:26px}
+.btn.navy{background:var(--navy);color:#fff}
+.err{color:var(--canc);font-weight:700;min-height:26px;margin-top:10px}
+/* stats */
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+.kpi{background:var(--card);border-radius:18px;padding:16px;box-shadow:0 1px 3px rgba(0,0,0,.06);display:flex;flex-direction:column;gap:2px}
+.kpi .n{font-size:34px;font-weight:800;line-height:1.1;font-family:"Outfit","Cairo",sans-serif}
+.kpi .l{color:var(--muted);font-weight:600;font-size:15px}
+.kpi .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;margin-bottom:6px}
+.kpi .ic svg{width:24px;height:24px;color:#fff}
+/* tiles */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tile{position:relative;background:var(--card);border:0;border-radius:22px;padding:22px 10px 18px;box-shadow:0 1px 3px rgba(0,0,0,.07);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:12px;font-weight:800;font-size:19px;min-height:170px;justify-content:center}
+.tile:active{transform:scale(.98)}
+.tile .ti{width:84px;height:84px;border-radius:24px;display:grid;place-items:center}
+.tile .ti svg{width:50px;height:50px;color:#fff}
+.badge{position:absolute;top:12px;inset-inline-end:12px;background:var(--canc);color:#fff;border-radius:99px;min-width:32px;height:32px;display:grid;place-items:center;font-size:16px;padding:0 8px}
+/* lists */
+.bar{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px;scrollbar-width:none}
+.chip{flex:none;border:2px solid var(--line);background:#fff;border-radius:99px;min-height:46px;padding:0 16px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.chip i{font-style:normal;opacity:.7}
+.search{margin-bottom:14px}
+.card{background:var(--card);border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.06);border-inline-start:6px solid var(--line)}
+.card .r1{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.card h3{margin:0;font-size:18px;line-height:1.35}
+.ref{font-family:"Outfit",monospace;color:var(--muted);font-size:14px;font-weight:700;direction:ltr;display:inline-block}
+.st{flex:none;border-radius:99px;padding:4px 12px;font-weight:800;font-size:14px;color:#fff}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;margin:12px 0;font-size:15px}
+.meta div{display:flex;gap:6px;align-items:center}
+.meta svg{width:20px;height:20px;color:var(--muted);flex:none}
+.tot{font-size:22px;font-weight:800;font-family:"Outfit","Cairo",sans-serif}
+.acts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.act{border:2px solid var(--line);background:#fff;border-radius:14px;min-height:66px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-weight:700;font-size:13px;text-decoration:none;color:var(--ink)}
+.act svg{width:28px;height:28px}
+.act.on{color:#fff}
+.act:disabled{opacity:.5}
+.empty{text-align:center;color:var(--muted);padding:40px 10px;font-weight:600}
+.empty svg{width:64px;height:64px;opacity:.4;display:block;margin:0 auto 10px}
+.trip{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:16px;padding:12px 14px;margin-bottom:10px;box-shadow:0 1px 3px rgba(0,0,0,.06);cursor:pointer;width:100%;border:0;text-align:start}
+.trip .tt{flex:1;min-width:0}
+.trip .tt b{display:block;font-size:16px;line-height:1.35}
+.trip .tt span{color:var(--muted);font-size:14px}
+.trip .pr{font-weight:800;font-size:20px;font-family:"Outfit","Cairo",sans-serif;white-space:nowrap}
+.trip.off{opacity:.5}
+.trip svg{width:22px;height:22px;color:var(--muted);flex:none}
+.addbtn{margin:0 0 14px}
+/* sheet (editor) */
+.back{position:fixed;inset:0;background:rgba(10,20,40,.5);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:#fff;width:100%;max-width:560px;border-radius:24px 24px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto}
+.sheet h3{margin:0 0 14px;font-size:20px}
+.fl{display:block;font-weight:700;margin:12px 0 6px;font-size:15px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tog{display:flex;align-items:center;justify-content:space-between;background:var(--bg);border-radius:14px;padding:10px 14px;margin-top:10px;font-weight:700;min-height:60px;cursor:pointer}
+.sw{width:58px;height:34px;border-radius:99px;background:#C9D1DA;position:relative;flex:none;transition:.2s}
+.sw:after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:28px;height:28px;border-radius:50%;background:#fff;transition:.2s}
+.tog input{display:none}
+.tog input:checked+.sw{background:var(--conf)}
+.tog input:checked+.sw:after{inset-inline-start:27px}
+select.inp{appearance:none}
+.cancel{background:var(--bg);color:var(--ink)}
+/* stats page */
+.box{background:var(--card);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.box h3{margin:0 0 12px;font-size:18px;display:flex;align-items:center;gap:8px}
+.box h3 svg{width:26px;height:26px;color:var(--navy)}
+.line{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-weight:600}
+.line:last-child{border:0}
+.line b{font-family:"Outfit","Cairo",sans-serif;font-size:19px}
+.dot{width:14px;height:14px;border-radius:50%;display:inline-block;margin-inline-end:8px;vertical-align:middle}
+.hb{margin:10px 0}
+.hb .lb{display:flex;justify-content:space-between;font-weight:600;font-size:15px;gap:10px}
+.hb .lb span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hb .tr{height:12px;background:var(--bg);border-radius:99px;margin-top:4px;overflow:hidden}
+.hb .tr div{height:100%;background:var(--gold);border-radius:99px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:14px 22px;border-radius:14px;font-weight:700;z-index:30;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.spin{display:grid;place-items:center;padding:60px 0}
+.spin div{width:46px;height:46px;border:5px solid var(--line);border-top-color:var(--navy);border-radius:50%;animation:s 1s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+@media(min-width:700px){.kpis{grid-template-columns:repeat(4,1fr)}.tiles{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header class="top">
+ <button class="sm hide" id="bBack" aria-label="back"></button>
+ <h1 id="hTitle"></h1>
+ <button class="sm" id="bLang"></button>
+</header>
+<div class="demo hide" id="demo"></div>
+<main id="app"></main>
+<div id="layer"></div>
+<script>
+/* ===== settings =====
+   SHEET_API: the Google Apps Script web-app link (ends with /exec). Same link as in index.html.
+   Empty = demo mode with sample data, so the look can be checked before connecting. */
+const SHEET_API="";
+
+const ICON={
+ lock:'<path d="M7 11V8a5 5 0 0 1 10 0v3"/><rect x="4" y="11" width="16" height="10" rx="2"/><circle cx="12" cy="16" r="1.5"/>',
+ list:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+ boat:'<path d="M3 17l2 3h14l2-3H3z"/><path d="M12 3v11M12 4l6 9H12"/><path d="M2 21c2 0 2-1 4-1s2 1 4 1 2-1 4-1 2 1 4 1 2-1 4-1"/>',
+ chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+ refresh:'<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/>',
+ out:'<path d="M15 17l5-5-5-5M20 12H9"/><path d="M12 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7"/>',
+ back:'<path d="M15 18l-6-6 6-6"/>',
+ star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+ cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+ user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
+ people:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-5 7-5s7 1.5 7 5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c3 0 5 1.5 5 4.5"/>',
+ hotel:'<path d="M3 21V7l9-4 9 4v14"/><path d="M9 21v-5h6v5M8 10h2M14 10h2"/>',
+ money:'<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/>',
+ check:'<path d="M5 12l5 5L20 7"/>',
+ x:'<path d="M6 6l12 12M18 6L6 18"/>',
+ wa:'<path d="M20.5 3.5A11 11 0 0 0 3.6 17.2L2 22l4.9-1.6A11 11 0 0 0 20.5 3.5z"/><path d="M8.5 8.5c.5 2.5 2.5 5 5.5 6l1.5-1.5 2 1-1 2c-4 0-9-5-9-9l2-1 1 2z"/>',
+ phone:'<path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ edit:'<path d="M4 20h4L19 9l-4-4L4 16v4z"/>',
+ globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+ inbox:'<path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 3h6l1-3h5"/>',
+ note:'<path d="M5 3h10l4 4v14H5z"/><path d="M9 12h6M9 16h4"/>'
+};
+const ic=(n,c="")=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ${c?`style="color:${c}"`:""}>${ICON[n]}</svg>`;
+
+const ST={New:{c:"var(--new)",i:"inbox"},Confirmed:{c:"var(--conf)",i:"check"},Paid:{c:"var(--paid)",i:"money"},Cancelled:{c:"var(--canc)",i:"x"}};
+const CATS=["day","package","cruise","safari","sea","shore","fun","transfer"];
+const DESTS=["hurghada","cairo","luxor","aswan","alexandria","sharm","desert"];
+const T={
+ar:{dir:"rtl",other:"English",title:"لوحة المالك",login:"دخول",loginH:"لوحة تحكم المالك",loginP:"اكتب كلمة السر للدخول",pass:"كلمة السر",
+ wrong:"كلمة السر غلط",locked:"محاولات كتير غلط. استنى 10 دقايق.",noPass:"لسه مفيش كلمة سر متسجلة في Apps Script.",net:"مفيش اتصال. جرّب تاني.",
+ demo:"نسخة تجربة ببيانات وهمية. أي كلمة سر تدخل.",
+ kNew:"حجوزات جديدة",kToday:"رحلات النهارده",kMonth:"حجوزات الشهر",kAll:"كل الحجوزات",
+ tB:"الحجوزات",tT:"الرحلات والأسعار",tS:"الإحصائيات",tR:"تحديث",logout:"خروج",
+ st:{New:"جديد",Confirmed:"مؤكد",Paid:"مدفوع",Cancelled:"ملغي"},all:"الكل",
+ search:"ابحث بالاسم أو الرقم أو الرحلة",none:"مفيش حجوزات هنا",adults:"كبار",kids:"أطفال",
+ wa:"واتساب",call:"اتصال",saved:"اتحفظ ✓",failed:"محصلش حفظ. جرّب تاني.",
+ tripSearch:"ابحث عن رحلة",addTrip:"إضافة رحلة جديدة",editTrip:"تعديل الرحلة",newTrip:"رحلة جديدة",
+ price:"السعر",cur:"العملة",unit:"السعر لكل",pp:"فرد",car:"عربية",shown:"ظاهرة على الموقع",popular:"رحلة مميزة",
+ titleEn:"اسم الرحلة (إنجليزي)",titleAr:"اسم الرحلة (عربي)",cat:"النوع",dest:"المكان",save:"حفظ",cancel:"إلغاء",hidden:"مخفية",
+ needTitle:"اكتب اسم الرحلة بالإنجليزي والسعر",
+ sStatus:"الحجوزات حسب الحالة",sMoney:"الفلوس",sPaid:"اتدفع فعلاً",sExp:"مؤكد ولسه متدفعش",sTop:"أكتر الرحلات حجزاً",s30:"حجوزات آخر 30 يوم",sNone:"لسه مفيش حجوزات",
+ cats:{day:"رحلات يومية",package:"باقات",cruise:"نيلية",safari:"سفاري",sea:"بحرية",shore:"موانئ",fun:"عروض وأكوا بارك",transfer:"توصيل مطار"},
+ dests:{hurghada:"الغردقة",cairo:"القاهرة",luxor:"الأقصر",aswan:"أسوان",alexandria:"الإسكندرية",sharm:"شرم الشيخ",desert:"الصحراء"}},
+en:{dir:"ltr",other:"عربي",title:"Owner dashboard",login:"Log in",loginH:"Owner dashboard",loginP:"Enter the password to log in",pass:"Password",
+ wrong:"Wrong password",locked:"Too many wrong tries. Wait 10 minutes.",noPass:"No password is set in Apps Script yet.",net:"No connection. Try again.",
+ demo:"Demo with sample data. Any password works.",
+ kNew:"New bookings",kToday:"Trips today",kMonth:"Bookings this month",kAll:"All bookings",
+ tB:"Bookings",tT:"Trips & prices",tS:"Stats",tR:"Refresh",logout:"Log out",
+ st:{New:"New",Confirmed:"Confirmed",Paid:"Paid",Cancelled:"Cancelled"},all:"All",
+ search:"Search name, code or trip",none:"No bookings here",adults:"adults",kids:"kids",
+ wa:"WhatsApp",call:"Call",saved:"Saved ✓",failed:"Not saved. Try again.",
+ tripSearch:"Search trips",addTrip:"Add a new trip",editTrip:"Edit trip",newTrip:"New trip",
+ price:"Price",cur:"Currency",unit:"Price per",pp:"person",car:"car",shown:"Shown on the site",popular:"Featured trip",
+ titleEn:"Trip name (English)",titleAr:"Trip name (Arabic)",cat:"Type",dest:"Place",save:"Save",cancel:"Cancel",hidden:"Hidden",
+ needTitle:"Enter the English name and the price",
+ sStatus:"Bookings by status",sMoney:"Money",sPaid:"Paid",sExp:"Confirmed, not paid yet",sTop:"Most booked trips",s30:"Bookings in the last 30 days",sNone:"No bookings yet",
+ cats:{day:"Day tours",package:"Packages",cruise:"Nile cruises",safari:"Safari",sea:"Sea trips",shore:"Shore excursions",fun:"Shows & aqua parks",transfer:"Airport transfers"},
+ dests:{hurghada:"Hurghada",cairo:"Cairo",luxor:"Luxor",aswan:"Aswan",alexandria:"Alexandria",sharm:"Sharm El Sheikh",desert:"Desert"}}
+};
+
+const DEMO=!SHEET_API||new URLSearchParams(location.search).has("demo");
+const S={lang:localStorage.getItem("tat-admin-lang")||"ar",pass:sessionStorage.getItem("tat-admin-pass")||"",view:"home",filter:"New",q:"",tq:"",bookings:[],trips:[],loaded:false};
+const L=()=>T[S.lang];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num=v=>{const n=parseFloat(String(v??"").replace(/[^0-9.\-]/g,""));return isFinite(n)?n:0};
+const sym=c=>String(c).toUpperCase()==="EUR"?"€":"$";
+const fmtMoney=(c,n)=>sym(c)+Math.round(n).toLocaleString("en-US");
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const dayOf=v=>String(v||"").slice(0,10);
+const tripTitle=t=>(S.lang==="ar"&&t.title_ar)?t.title_ar:(t.title_en||t.id);
+
+/* ===== demo data ===== */
+function demoData(){
+ const tr=[["ta-cairo-bus","Cairo by Bus from Hurghada","القاهرة بالأتوبيس من الغردقة",80,"EUR","day","hurghada","yes","yes"],["ta-luxor-bus","Luxor Day Trip by Bus","الأقصر يوم كامل بالأتوبيس",70,"EUR","day","hurghada","yes",""],
+  ["ta-giftun","Giftun Island Snorkeling","جزيرة الجفتون وسنوركل",30,"USD","sea","hurghada","yes","yes"],["ta-safari","Super Safari by Quad","سوبر سفاري بالموتوسيكل",35,"USD","safari","hurghada","yes",""],
+  ["ta-dolphin","Dolphin House Boat Trip","رحلة بيت الدولفين",40,"USD","sea","hurghada","no",""]];
+ const trips=tr.map(r=>({id:r[0],title_en:r[1],title_ar:r[2],price:String(r[3]),currency:r[4],unit:"pp",category:r[5],destination:r[6],active:r[7],popular:r[8]}));
+ const d=n=>{const x=new Date();x.setDate(x.getDate()+n);return x.toISOString().slice(0,10)};
+ const b=(ref,ti,date,a,c,st,name,ctry,hotel,ago)=>{const t=trips[ti];const tot=num(t.price)*a+num(t.price)*.5*c;return{timestamp:d(-ago)+" 10:15",ref,trip_id:t.id,trip:t.title_en,trip_date:date,adults:String(a),children:String(c),total:String(tot),currency:t.currency,name,phone:"+491701234567",email:"guest@example.com",country:ctry,hotel,notes:"",language:"de",status:st}};
+ return{trips,bookings:[b("TAT-K7Q2M",0,d(2),2,1,"New","Anna Müller","Germany","Steigenberger Al Dau",0),b("TAT-P3X9D",2,d(0),4,0,"New","Ivan Petrov","Russia","Sunrise Holidays",0),
+  b("TAT-Z8L1C",1,d(0),2,0,"Confirmed","Marie Dubois","France","Albatros Palace",1),b("TAT-H5N6R",3,d(-1),3,2,"Paid","Tom Baker","UK","Jaz Aquamarine",3),b("TAT-W2E4T",0,d(5),2,0,"Cancelled","Li Wei","China","Hilton Plaza",4)]};
+}
+
+/* ===== api ===== */
+async function api(body){
+ if(DEMO){await new Promise(r=>setTimeout(r,250));return demoApi(body)}
+ const r=await fetch(SHEET_API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({...body,pass:S.pass})});
+ return r.json();
+}
+let DEMO_DB=null;
+function demoApi(b){
+ DEMO_DB=DEMO_DB||demoData();
+ if(b.admin==="login")return{ok:true};
+ if(b.admin==="data")return{ok:true,bookings:JSON.parse(JSON.stringify(DEMO_DB.bookings)),trips:JSON.parse(JSON.stringify(DEMO_DB.trips))};
+ if(b.admin==="status"){const x=DEMO_DB.bookings.find(y=>y.ref===b.ref);if(x)x.status=b.status;return{ok:true}}
+ if(b.admin==="trip"){const x=DEMO_DB.trips.find(y=>y.id===b.trip.id);if(x)Object.assign(x,b.trip);else DEMO_DB.trips.push({...b.trip});return{ok:true}}
+ return{error:"unknown"};
+}
+const errText=e=>({wrong_password:L().wrong,locked:L().locked,no_password_set:L().noPass}[e]||L().net);
+
+/* ===== chrome ===== */
+function toast(t){const el=document.createElement("div");el.className="toast";el.textContent=t;document.body.appendChild(el);setTimeout(()=>el.remove(),2200)}
+function header(){
+ const d=L();document.documentElement.lang=S.lang;document.documentElement.dir=d.dir;
+ $("bLang").innerHTML=ic("globe")+esc(d.other);
+ const titles={home:d.title,bookings:d.tB,trips:d.tT,stats:d.tS,login:"Top Agency Travel"};
+ $("hTitle").textContent=titles[S.view]||d.title;
+ const back=S.view!=="home"&&S.view!=="login";
+ $("bBack").classList.toggle("hide",!back);
+ $("bBack").innerHTML=`<span style="display:inline-flex;transform:${d.dir==="rtl"?"scaleX(-1)":"none"}">${ic("back")}</span>`;
+ $("demo").classList.toggle("hide",!DEMO);$("demo").textContent=d.demo;
+}
+function render(){header();({login:vLogin,home:vHome,bookings:vBookings,trips:vTrips,stats:vStats}[S.view]||vHome)()}
+function go(v){S.view=v;history.pushState({v},"","#"+v);render();scrollTo(0,0)}
+window.addEventListener("popstate",e=>{if(S.view==="login")return;S.view=(e.state&&e.state.v)||"home";render()});
+$("bLang").onclick=()=>{S.lang=S.lang==="ar"?"en":"ar";localStorage.setItem("tat-admin-lang",S.lang);render()};
+$("bBack").onclick=()=>history.length>1?history.back():go("home");
+
+/* ===== login ===== */
+function vLogin(){
+ const d=L();
+ $("app").innerHTML=`<form class="login" id="fLogin"><div class="bigico">${ic("lock")}</div><h2>${esc(d.loginH)}</h2><p>${esc(d.loginP)}</p>
+  <input class="inp" id="iPass" type="password" autocomplete="current-password" placeholder="${esc(d.pass)}" required>
+  <button class="btn navy" type="submit">${ic("lock")}${esc(d.login)}</button><div class="err" id="lErr"></div></form>`;
+ $("iPass").focus();
+ $("fLogin").onsubmit=async e=>{e.preventDefault();S.pass=$("iPass").value;$("lErr").textContent="";
+  try{const j=await api({admin:"login"});if(j.ok){sessionStorage.setItem("tat-admin-pass",S.pass);S.view="home";history.replaceState({v:"home"},"","#home");await load();render()}else $("lErr").textContent=errText(j.error)}
+  catch(_){$("lErr").textContent=L().net}};
+}
+
+/* ===== data ===== */
+async function load(){
+ $("app").innerHTML='<div class="spin"><div></div></div>';
+ try{const j=await api({admin:"data"});
+  if(!j.ok){if(j.error==="wrong_password"){sessionStorage.removeItem("tat-admin-pass");S.view="login"}toast(errText(j.error));return}
+  S.bookings=j.bookings||[];S.trips=j.trips||[];S.loaded=true}
+ catch(_){toast(L().net)}
+}
+function stats(){
+ const b=S.bookings,t=today(),month=t.slice(0,7),c={New:0,Confirmed:0,Paid:0,Cancelled:0};
+ const paid={},exp={},top={},last30=[];const d30=new Date();d30.setDate(d30.getDate()-29);const s30=d30.toISOString().slice(0,10);
+ let todayTrips=0,monthCount=0;
+ for(const x of b){const s=ST[x.status]?x.status:"New";c[s]++;
+  if(s!=="Cancelled"&&dayOf(x.trip_date)===t)todayTrips++;
+  if(dayOf(x.timestamp).slice(0,7)===month)monthCount++;
+  const cur=String(x.currency||"USD").toUpperCase();
+  if(s==="Paid")paid[cur]=(paid[cur]||0)+num(x.total);
+  if(s==="Confirmed")exp[cur]=(exp[cur]||0)+num(x.total);
+  if(s!=="Cancelled"){const k=x.trip_id||x.trip;top[k]=top[k]||{n:0,name:x.trip,id:x.trip_id};top[k].n++}
+  if(dayOf(x.timestamp)>=s30)last30.push(x)}
+ return{c,paid,exp,top:Object.values(top).sort((a,b)=>b.n-a.n).slice(0,5),todayTrips,monthCount,last30:last30.length,all:b.length};
+}
+const moneyStr=o=>{const k=Object.keys(o);return k.length?k.map(c=>fmtMoney(c,o[c])).join(" + "):"0"};
+
+/* ===== home ===== */
+function vHome(){
+ const d=L(),s=stats();
+ const kpi=(n,l,i,col)=>`<div class="kpi"><div class="ic" style="background:${col}">${ic(i)}</div><div class="n">${n}</div><div class="l">${esc(l)}</div></div>`;
+ const tile=(v,l,i,col,badge)=>`<button class="tile" data-go="${v}"><div class="ti" style="background:${col}">${ic(i)}</div>${esc(l)}${badge?`<span class="badge">${badge}</span>`:""}</button>`;
+ $("app").innerHTML=`<div class="kpis">${kpi(s.c.New,d.kNew,"inbox","var(--new)")}${kpi(s.todayTrips,d.kToday,"cal","var(--conf)")}${kpi(s.monthCount,d.kMonth,"chart","var(--paid)")}${kpi(s.all,d.kAll,"list","var(--navy)")}</div>
+ <div class="tiles">${tile("bookings",d.tB,"list","var(--new)",s.c.New)}${tile("trips",d.tT,"boat","var(--conf)")}${tile("stats",d.tS,"chart","var(--paid)")}${tile("refresh",d.tR,"refresh","var(--navy)")}</div>
+ <button class="btn cancel" id="bOut" style="margin-top:22px">${ic("out")}${esc(d.logout)}</button>`;
+ document.querySelectorAll("[data-go]").forEach(el=>el.onclick=async()=>{const v=el.dataset.go;if(v==="refresh"){await load();render();toast("✓");return}go(v)});
+ $("bOut").onclick=()=>{sessionStorage.removeItem("tat-admin-pass");S.pass="";S.view="login";history.replaceState({v:"login"},"","#");render()};
+}
+
+/* ===== bookings ===== */
+function vBookings(){
+ const d=L(),s=stats();
+ const chips=["New","Confirmed","Paid","Cancelled","all"].map(k=>`<button class="chip ${S.filter===k?"on":""}" data-f="${k}">${k==="all"?esc(d.all):`<span class="dot" style="background:${ST[k].c}"></span>${esc(d.st[k])}`} <i>${k==="all"?s.all:s.c[k]}</i></button>`).join("");
+ const q=S.q.trim().toLowerCase();
+ const list=S.bookings.filter(x=>(S.filter==="all"||(x.status||"New")===S.filter)&&(!q||[x.name,x.ref,x.trip,x.phone,x.hotel].join(" ").toLowerCase().includes(q)));
+ $("app").innerHTML=`<div class="bar">${chips}</div><input class="inp search" id="iQ" type="search" placeholder="${esc(d.search)}" value="${esc(S.q)}">
+  <div id="bl">${list.length?list.map(card).join(""):`<div class="empty">${ic("inbox")}${esc(d.none)}</div>`}</div>`;
+ document.querySelectorAll("[data-f]").forEach(el=>el.onclick=()=>{S.filter=el.dataset.f;vBookings()});
+ $("iQ").oninput=e=>{S.q=e.target.value;const pos=e.target.selectionStart;vBookings();$("iQ").focus();$("iQ").setSelectionRange(pos,pos)};
+ document.querySelectorAll("[data-st]").forEach(el=>el.onclick=()=>setStatus(el.dataset.ref,el.dataset.st,el));
+}
+function card(x){
+ const d=L(),st=ST[x.status]?x.status:"New",trip=S.trips.find(t=>t.id===x.trip_id);
+ const ph=String(x.phone||"").replace(/[^0-9]/g,"");
+ const acts=["Confirmed","Paid","Cancelled"].map(k=>`<button class="act ${st===k?"on":""}" style="${st===k?`background:${ST[k].c};border-color:${ST[k].c}`:`color:${ST[k].c}`}" data-st="${k}" data-ref="${esc(x.ref)}">${ic(ST[k].i)}${esc(d.st[k])}</button>`).join("");
+ return`<div class="card" style="border-inline-start-color:${ST[st].c}">
+  <div class="r1"><div><h3>${esc(trip?tripTitle(trip):x.trip)}</h3><span class="ref">${esc(x.ref)}</span></div><span class="st" style="background:${ST[st].c}">${esc(d.st[st])}</span></div>
+  <div class="meta"><div>${ic("user")}<b>${esc(x.name)}</b></div><div>${ic("cal")}${esc(dayOf(x.trip_date))}</div>
+   <div>${ic("people")}${esc(x.adults)} ${esc(d.adults)}${num(x.children)?` + ${esc(x.children)} ${esc(d.kids)}`:""}</div><div>${ic("globe")}${esc(x.country)}</div>
+   <div style="grid-column:1/-1">${ic("hotel")}${esc(x.hotel)}</div>${x.notes?`<div style="grid-column:1/-1">${ic("note")}${esc(x.notes)}</div>`:""}</div>
+  <div class="tot">${fmtMoney(x.currency,num(x.total))}</div>
+  <div class="acts">${ph?`<a class="act" style="color:var(--wa)" href="https://wa.me/${ph}" target="_blank" rel="noopener">${ic("wa")}${esc(d.wa)}</a>`:`<a class="act" style="opacity:.4">${ic("wa")}${esc(d.wa)}</a>`}${acts}</div></div>`;
+}
+async function setStatus(ref,st,el){
+ const x=S.bookings.find(y=>y.ref===ref);if(!x)return;
+ const next=x.status===st?"New":st,old=x.status;
+ x.status=next;vBookings();
+ try{const j=await api({admin:"status",ref,status:next});if(!j.ok)throw 0;toast(L().saved)}
+ catch(_){x.status=old;vBookings();toast(L().failed)}
+}
+
+/* ===== trips ===== */
+function vTrips(){
+ const d=L(),q=S.tq.trim().toLowerCase();
+ const list=S.trips.filter(t=>!q||[t.id,t.title_en,t.title_ar].join(" ").toLowerCase().includes(q));
+ $("app").innerHTML=`<button class="btn addbtn" id="bAdd">${ic("plus")}${esc(d.addTrip)}</button>
+  <input class="inp search" id="iTQ" type="search" placeholder="${esc(d.tripSearch)}" value="${esc(S.tq)}">
+  ${list.map((t,i)=>{const off=String(t.active||"yes").toLowerCase()==="no";return`<button class="trip ${off?"off":""}" data-t="${esc(t.id)}">
+   ${String(t.popular).toLowerCase()==="yes"?ic("star","var(--gold)"):ic("boat")}
+   <div class="tt"><b>${esc(tripTitle(t))}</b><span>${off?esc(d.hidden)+" · ":""}${esc((d.cats[t.category]||""))}</span></div>
+   <div class="pr">${fmtMoney(t.currency||"USD",num(t.price))}</div></button>`}).join("")}`;
+ $("bAdd").onclick=()=>editTrip(null);
+ $("iTQ").oninput=e=>{S.tq=e.target.value;const pos=e.target.selectionStart;vTrips();$("iTQ").focus();$("iTQ").setSelectionRange(pos,pos)};
+ document.querySelectorAll("[data-t]").forEach(el=>el.onclick=()=>editTrip(S.trips.find(t=>t.id===el.dataset.t)));
+}
+function editTrip(t){
+ const d=L(),isNew=!t;t=t||{id:"",title_en:"",title_ar:"",price:"",currency:"EUR",unit:"pp",category:"day",destination:"hurghada",active:"yes",popular:""};
+ const opt=(arr,cur,lab)=>arr.map(v=>`<option value="${v}" ${v===cur?"selected":""}>${esc(lab?lab[v]:v)}</option>`).join("");
+ const yes=v=>String(v||"").toLowerCase()==="yes";
+ $("layer").innerHTML=`<div class="back" id="bk"><form class="sheet" id="fT"><h3>${esc(isNew?d.newTrip:tripTitle(t))}</h3>
+  ${isNew?`<label class="fl">${esc(d.titleEn)}</label><input class="inp" id="eTe" required>
+   <label class="fl">${esc(d.titleAr)}</label><input class="inp" id="eTa" dir="rtl">
+   <div class="row2"><div><label class="fl">${esc(d.cat)}</label><select class="inp" id="eCat">${opt(CATS,t.category,d.cats)}</select></div>
+   <div><label class="fl">${esc(d.dest)}</label><select class="inp" id="eDest">${opt(DESTS,t.destination,d.dests)}</select></div></div>`:""}
+  <div class="row2"><div><label class="fl">${esc(d.price)}</label><input class="inp" id="ePr" type="number" inputmode="decimal" min="0" step="1" value="${esc(num(t.price)||"")}" required style="font-size:26px;font-weight:800"></div>
+  <div><label class="fl">${esc(d.cur)}</label><select class="inp" id="eCur">${opt(["EUR","USD"],String(t.currency||"USD").toUpperCase(),{EUR:"€ EUR",USD:"$ USD"})}</select></div></div>
+  <label class="fl">${esc(d.unit)}</label><select class="inp" id="eUnit">${opt(["pp","car"],t.unit==="car"?"car":"pp",{pp:d.pp,car:d.car})}</select>
+  <label class="tog">${esc(d.shown)}<input type="checkbox" id="eAct" ${yes(t.active||"yes")?"checked":""}><span class="sw"></span></label>
+  <label class="tog">${ic("star","var(--gold)")} ${esc(d.popular)}<input type="checkbox" id="ePop" ${yes(t.popular)?"checked":""}><span class="sw"></span></label>
+  <div class="row2"><button class="btn cancel" type="button" id="eCancel">${esc(d.cancel)}</button><button class="btn" type="submit">${ic("check")}${esc(d.save)}</button></div>
+ </form></div>`;
+ const close=()=>$("layer").innerHTML="";
+ $("bk").onclick=e=>{if(e.target.id==="bk")close()};$("eCancel").onclick=close;
+ $("fT").onsubmit=async e=>{e.preventDefault();
+  const rec={id:t.id,price:String(num($("ePr").value)),currency:$("eCur").value,unit:$("eUnit").value,active:$("eAct").checked?"yes":"no",popular:$("ePop").checked?"yes":""};
+  if(isNew){const te=$("eTe").value.trim();if(!te||!$("ePr").value){toast(d.needTitle);return}
+   let id="ta-"+te.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40);if(id==="ta-")id="ta-trip";let k=id,i=2;while(S.trips.some(x=>x.id===k))k=id+"-"+i++;
+   Object.assign(rec,{id:k,title_en:te,title_ar:$("eTa").value.trim(),category:$("eCat").value,destination:$("eDest").value,duration:"day",image:"redsea"})}
+  try{const j=await api({admin:"trip",trip:rec});if(!j.ok)throw 0;
+   const ex=S.trips.find(x=>x.id===rec.id);if(ex)Object.assign(ex,rec);else S.trips.push(rec);close();vTrips();toast(d.saved)}
+  catch(_){toast(d.failed)}};
+}
+
+/* ===== stats ===== */
+function vStats(){
+ const d=L(),s=stats(),mx=Math.max(1,...s.top.map(x=>x.n));
+ $("app").innerHTML=`<div class="box"><h3>${ic("money")}${esc(d.sMoney)}</h3>
+   <div class="line"><span><span class="dot" style="background:var(--paid)"></span>${esc(d.sPaid)}</span><b>${moneyStr(s.paid)}</b></div>
+   <div class="line"><span><span class="dot" style="background:var(--conf)"></span>${esc(d.sExp)}</span><b>${moneyStr(s.exp)}</b></div></div>
+  <div class="box"><h3>${ic("list")}${esc(d.sStatus)}</h3>${Object.keys(ST).map(k=>`<div class="line"><span><span class="dot" style="background:${ST[k].c}"></span>${esc(d.st[k])}</span><b>${s.c[k]}</b></div>`).join("")}
+   <div class="line"><span>${esc(d.s30)}</span><b>${s.last30}</b></div></div>
+  <div class="box"><h3>${ic("star")}${esc(d.sTop)}</h3>${s.top.length?s.top.map(x=>{const t=S.trips.find(y=>y.id===x.id);return`<div class="hb"><div class="lb"><span>${esc(t?tripTitle(t):x.name)}</span><span>${x.n}</span></div><div class="tr"><div style="width:${x.n/mx*100}%"></div></div></div>`}).join(""):`<div class="empty">${esc(d.sNone)}</div>`}</div>`;
+}
+
+/* ===== start ===== */
+(async()=>{
+ if(!S.pass){S.view="login";render();return}
+ const h=location.hash.slice(1);S.view=["bookings","trips","stats"].includes(h)?h:"home";
+ history.replaceState({v:S.view},"","#"+S.view);
+ await load();render();
+})();
+</script>
+</body>
+</html>
