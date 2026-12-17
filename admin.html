@@ -88,6 +88,18 @@ main{max-width:760px;margin:0 auto;padding:16px 14px 90px}
 .gal{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px;max-height:260px;overflow:auto}
 .gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;cursor:pointer;border:3px solid transparent}
 .gal img.on{border-color:var(--gold)}
+.phs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.pi{position:relative;border-radius:16px;overflow:hidden;background:var(--bg);aspect-ratio:4/3;border:3px solid transparent}
+.pi.cover{border-color:var(--gold)}
+.pi img{width:100%;height:100%;object-fit:cover;display:block}
+.pi .px,.pi .pcov{position:absolute;top:6px;width:48px;height:48px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.pi .px{inset-inline-end:6px;background:var(--canc);color:#fff}
+.pi .pcov{inset-inline-start:6px;background:rgba(255,255,255,.92);font-size:24px}
+.pi .px svg{width:26px;height:26px}
+.pi .ptag{position:absolute;bottom:6px;inset-inline-start:6px;background:var(--gold);color:var(--navy);border-radius:99px;padding:2px 12px;font-weight:800;font-size:14px}
+.pi.empty{display:grid;place-items:center;grid-column:1/-1}
+.pi.empty svg{width:64px;height:64px;color:var(--muted);opacity:.5}
+.phint{color:var(--muted);font-size:14px;margin:0 0 8px}
 .del{background:#fff;color:var(--canc);border:2px solid var(--canc);margin-top:16px}
 .del.sure{background:var(--canc);color:#fff}
 /* sheet (editor) */
@@ -184,6 +196,7 @@ ar:{dir:"rtl",other:"English",title:"لوحة المالك",login:"دخول",log
  price:"السعر",cur:"العملة",unit:"السعر لكل",pp:"فرد",car:"عربية",shown:"ظاهرة على الموقع",popular:"رحلة مميزة",
  titleEn:"اسم الرحلة (إنجليزي)",titleAr:"اسم الرحلة (عربي)",cat:"النوع",dest:"المكان",save:"حفظ",cancel:"إلغاء",hidden:"مخفية",
  needTitle:"اكتب اسم الرحلة بالإنجليزي والسعر",photo:"صورة الرحلة",newPhoto:"صورة جديدة",sitePhotos:"من صور الموقع",del:"حذف الرحلة",sure:"متأكد؟ اضغط تاني للحذف",deleted:"اتحذفت ✓",uploading:"بنرفع الصورة...",badImg:"الصورة دي مش هتنفع. جرّب صورة تانية.",
+ photos:"صور الرحلة",addPhotos:"ضيف صور",cover:"الغلاف",photoHint:"أول صورة هي الغلاف. دوس ⭐ على أي صورة تخليها الغلاف.",maxPhotos:"أقصى حاجة 10 صور للرحلة",uploadingN:"بنرفع الصور",
  sStatus:"الحجوزات حسب الحالة",sMoney:"الفلوس",sPaid:"اتدفع فعلاً",sExp:"مؤكد ولسه متدفعش",sTop:"أكتر الرحلات حجزاً",s30:"حجوزات آخر 30 يوم",sNone:"لسه مفيش حجوزات",
  cats:{day:"رحلات يومية",package:"باقات",cruise:"نيلية",safari:"سفاري",sea:"بحرية",shore:"موانئ",fun:"عروض وأكوا بارك",transfer:"توصيل مطار"},
  dests:{hurghada:"الغردقة",cairo:"القاهرة",luxor:"الأقصر",aswan:"أسوان",alexandria:"الإسكندرية",sharm:"شرم الشيخ",desert:"الصحراء"}},
@@ -199,6 +212,7 @@ en:{dir:"ltr",other:"عربي",title:"Owner dashboard",login:"Log in",loginH:"Ow
  price:"Price",cur:"Currency",unit:"Price per",pp:"person",car:"car",shown:"Shown on the site",popular:"Featured trip",
  titleEn:"Trip name (English)",titleAr:"Trip name (Arabic)",cat:"Type",dest:"Place",save:"Save",cancel:"Cancel",hidden:"Hidden",
  needTitle:"Enter the English name and the price",photo:"Trip photo",newPhoto:"New photo",sitePhotos:"Site photos",del:"Delete trip",sure:"Sure? Tap again to delete",deleted:"Deleted ✓",uploading:"Uploading the photo...",badImg:"This photo can't be used. Try another one.",
+ photos:"Trip photos",addPhotos:"Add photos",cover:"Cover",photoHint:"The first photo is the cover. Tap ⭐ on any photo to make it the cover.",maxPhotos:"10 photos per trip at most",uploadingN:"Uploading photos",
  sStatus:"Bookings by status",sMoney:"Money",sPaid:"Paid",sExp:"Confirmed, not paid yet",sTop:"Most booked trips",s30:"Bookings in the last 30 days",sNone:"No bookings yet",
  cats:{day:"Day tours",package:"Packages",cruise:"Nile cruises",safari:"Safari",sea:"Sea trips",shore:"Shore excursions",fun:"Shows & aqua parks",transfer:"Airport transfers"},
  dests:{hurghada:"Hurghada",cairo:"Cairo",luxor:"Luxor",aswan:"Aswan",alexandria:"Alexandria",sharm:"Sharm El Sheikh",desert:"Desert"}}
@@ -353,6 +367,8 @@ async function loadImgs(){
   if(i>=0){const line=h.slice(i,h.indexOf("\n",i));const re=/([a-z_0-9]+):"(data:image\/[a-z]+;base64,[^"]+)"/g;let m;while(m=re.exec(line))IMGS[m[1]]=m[2]}}catch(_){}
  return IMGS;
 }
+const MAXP=10;
+const picsOf=t=>[t.image,...String(t.images||"").split("|")].map(s=>String(s||"").trim()).filter(Boolean);
 const imgSrc=k=>{k=String(k||"").trim();if(/^https:\/\//.test(k)||/^data:image\//.test(k))return k;return(IMGS&&IMGS[k])||""};
 async function shrink(file){
  const url=URL.createObjectURL(file),img=new Image();
@@ -370,7 +386,7 @@ function vTrips(){
   <input class="inp search" id="iTQ" type="search" placeholder="${esc(d.tripSearch)}" value="${esc(S.tq)}">
   ${list.map((t,i)=>{const off=String(t.active||"yes").toLowerCase()==="no";return`<button class="trip ${off?"off":""}" data-t="${esc(t.id)}">
    ${imgSrc(t.image)?`<img class="thumb" src="${esc(imgSrc(t.image))}" alt="">`:`<span class="thumb" style="display:grid;place-items:center">${ic("boat")}</span>`}
-   <div class="tt"><b>${String(t.popular).toLowerCase()==="yes"?"⭐ ":""}${esc(tripTitle(t))}</b><span>${off?esc(d.hidden)+" · ":""}${esc((d.cats[t.category]||""))}</span></div>
+   <div class="tt"><b>${String(t.popular).toLowerCase()==="yes"?"⭐ ":""}${esc(tripTitle(t))}</b><span>${off?esc(d.hidden)+" · ":""}${esc((d.cats[t.category]||""))}${picsOf(t).length>1?` · 📷 ${picsOf(t).length}`:""}</span></div>
    <div class="pr">${fmtMoney(t.currency||"USD",num(t.price))}</div></button>`}).join("")}`;
  $("bAdd").onclick=()=>editTrip(null);
  $("iTQ").oninput=e=>{S.tq=e.target.value;const pos=e.target.selectionStart;vTrips();$("iTQ").focus();$("iTQ").setSelectionRange(pos,pos)};
@@ -382,10 +398,10 @@ function editTrip(t){
  const opt=(arr,cur,lab)=>arr.map(v=>`<option value="${v}" ${v===cur?"selected":""}>${esc(lab?lab[v]:v)}</option>`).join("");
  const yes=v=>String(v||"").toLowerCase()==="yes";
  $("layer").innerHTML=`<div class="back" id="bk"><form class="sheet" id="fT"><h3>${esc(isNew?d.newTrip:tripTitle(t))}</h3>
-  <label class="fl">${esc(d.photo)}</label><div class="ph" id="ePh">${imgSrc(t.image)?`<img src="${esc(imgSrc(t.image))}" alt="">`:ic("image")}</div>
-  <div class="pbtns"><label class="pbtn">${ic("camera")}${esc(d.newPhoto)}<input type="file" id="eFile" accept="image/*" hidden></label>
+  <label class="fl">${esc(d.photos)}</label><p class="phint">${esc(d.photoHint)}</p><div class="phs" id="ePhs"></div>
+  <div class="pbtns"><label class="pbtn">${ic("camera")}${esc(d.addPhotos)}<input type="file" id="eFile" accept="image/*" multiple hidden></label>
   <button type="button" class="pbtn ${IMGS&&Object.keys(IMGS).length?"":"hide"}" id="eGalB">${ic("image")}${esc(d.sitePhotos)}</button></div>
-  <div class="gal hide" id="eGal">${Object.keys(IMGS||{}).map(k=>`<img data-k="${esc(k)}" src="${esc(IMGS[k])}" alt="" class="${k===t.image?"on":""}" loading="lazy">`).join("")}</div>
+  <div class="gal hide" id="eGal">${Object.keys(IMGS||{}).map(k=>`<img data-k="${esc(k)}" src="${esc(IMGS[k])}" alt="" loading="lazy">`).join("")}</div>
   ${isNew?`<label class="fl">${esc(d.titleEn)}</label><input class="inp" id="eTe" required>
    <label class="fl">${esc(d.titleAr)}</label><input class="inp" id="eTa" dir="rtl">
    <div class="row2"><div><label class="fl">${esc(d.cat)}</label><select class="inp" id="eCat">${opt(CATS,t.category,d.cats)}</select></div>
@@ -398,11 +414,25 @@ function editTrip(t){
   <div class="row2"><button class="btn cancel" type="button" id="eCancel">${esc(d.cancel)}</button><button class="btn" type="submit" id="eSave">${ic("check")}${esc(d.save)}</button></div>
   ${isNew?"":`<button class="btn del" type="button" id="eDel">${ic("trash")}${esc(d.del)}</button>`}
  </form></div>`;
- let newPhoto=null,pickKey=null;
- const showPh=src=>$("ePh").innerHTML=`<img src="${esc(src)}" alt="">`;
- $("eFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{newPhoto=await shrink(f);pickKey=null;showPh(newPhoto)}catch(_){toast(d.badImg)}};
+ /* photos: pics[0] = cover (sheet "image"), the rest = sheet "images" (separated by |) */
+ const pics=picsOf(t),pics0=pics.join("|");
+ const paintPics=()=>{
+  $("ePhs").innerHTML=pics.length?pics.map((p,i)=>`<div class="pi ${i?"":"cover"}"><img src="${esc(imgSrc(p))}" alt="">
+   ${i?`<button type="button" class="pcov" data-cov="${i}" aria-label="${esc(d.cover)}">⭐</button>`:`<span class="ptag">⭐ ${esc(d.cover)}</span>`}
+   <button type="button" class="px" data-rm="${i}" aria-label="x">${ic("x")}</button></div>`).join(""):`<div class="pi empty">${ic("image")}</div>`;
+  $("eGal").querySelectorAll("img").forEach(i=>i.classList.toggle("on",pics.includes(i.dataset.k)));
+ };
+ paintPics();
+ $("ePhs").onclick=e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.rm!==undefined)pics.splice(+b.dataset.rm,1);
+  else if(b.dataset.cov!==undefined)pics.unshift(pics.splice(+b.dataset.cov,1)[0]);
+  paintPics()};
+ $("eFile").onchange=async e=>{const fs=[...e.target.files];e.target.value="";
+  for(const f of fs){if(pics.length>=MAXP){toast(d.maxPhotos);break}try{pics.push(await shrink(f))}catch(_){toast(d.badImg)}}
+  paintPics()};
  $("eGalB").onclick=()=>$("eGal").classList.toggle("hide");
- $("eGal").onclick=e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k)return;pickKey=k;newPhoto=null;showPh(IMGS[k]);$("eGal").querySelectorAll("img").forEach(i=>i.classList.toggle("on",i.dataset.k===k))};
+ $("eGal").onclick=e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k)return;const i=pics.indexOf(k);
+  if(i>=0)pics.splice(i,1);else if(pics.length>=MAXP){toast(d.maxPhotos);return}else pics.push(k);paintPics()};
  if($("eDel"))$("eDel").onclick=async()=>{const b=$("eDel");if(!b.classList.contains("sure")){b.classList.add("sure");b.lastChild.textContent=d.sure;return}
   b.disabled=true;try{const j=await api({admin:"trip",trip:{id:t.id,active:"no",deleted:"yes"}});if(!j.ok)throw 0;
    Object.assign(t,{active:"no",deleted:"yes"});close();vTrips();toast(d.deleted)}catch(_){b.disabled=false;toast(d.failed)}};
@@ -414,8 +444,11 @@ function editTrip(t){
    let id="ta-"+te.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40);if(id==="ta-")id="ta-trip";let k=id,i=2;while(S.trips.some(x=>x.id===k))k=id+"-"+i++;
    Object.assign(rec,{id:k,title_en:te,title_ar:$("eTa").value.trim(),category:$("eCat").value,destination:$("eDest").value,duration:"day",image:"redsea"})}
   $("eSave").disabled=true;
-  try{if(newPhoto){toast(d.uploading);const p=await api({admin:"photo",id:rec.id,data:newPhoto});if(!p.ok||!p.url)throw 0;rec.image=p.url}
-   else if(pickKey)rec.image=pickKey;
+  try{const up=pics.filter(p=>/^data:image\//.test(p)).length;let n=0;
+   for(let i=0;i<pics.length;i++){if(!/^data:image\//.test(pics[i]))continue;
+    toast(up>1?`${d.uploadingN} ${++n}/${up}`:d.uploading);
+    const p=await api({admin:"photo",id:rec.id,data:pics[i]});if(!p.ok||!p.url)throw 0;pics[i]=p.url}
+   if(isNew||pics.join("|")!==pics0){rec.image=pics[0]||(isNew?"redsea":"");rec.images=pics.slice(1).join("|")}
    const j=await api({admin:"trip",trip:rec});if(!j.ok)throw 0;
    const ex=S.trips.find(x=>x.id===rec.id);if(ex)Object.assign(ex,rec);else S.trips.push(rec);close();vTrips();toast(d.saved)}
   catch(_){$("eSave").disabled=false;toast(d.failed)}};

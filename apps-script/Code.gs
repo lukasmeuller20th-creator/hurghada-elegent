@@ -8,8 +8,9 @@
  */
 var BOOK_COLS = ["timestamp","ref","trip_id","trip","trip_date","adults","children","total","currency","name","phone","email","country","hotel","notes","language","status"];
 var STATUSES = ["New","Confirmed","Paid","Cancelled"];
-var TRIP_EDITABLE = ["active","popular","price","currency","unit","category","destination","duration","image","title_en","title_ar","place_en","length_en","highlights_en","deleted"];
+var TRIP_EDITABLE = ["active","popular","price","currency","unit","category","destination","duration","image","images","title_en","title_ar","place_en","length_en","highlights_en","deleted"];
 var PHOTO_FOLDER = "Top Agency Travel – Photos";
+/* Trips sheet: "image" = the main photo (cover); "images" = the extra photos, separated by | */
 
 function doGet(e) {
   var a = (e && e.parameter && e.parameter.a) || "";
@@ -138,7 +139,7 @@ function saveTrip_(t) {
     var row = rowIdx > 0 ? data[rowIdx].slice() : head.map(function () { return ""; });
     head.forEach(function (h, j) {
       if (h === "id") row[j] = id;
-      else if (TRIP_EDITABLE.indexOf(h) >= 0 && t[h] !== undefined) row[j] = h === "price" ? String(Number(t[h]) || 0) : safe_(t[h]);
+      else if (TRIP_EDITABLE.indexOf(h) >= 0 && t[h] !== undefined) row[j] = h === "price" ? String(Number(t[h]) || 0) : safe_(t[h], h === "images" ? 5000 : 600);
     });
     if (rowIdx > 0) sh.getRange(rowIdx + 1, 1, 1, row.length).setValues([row]);
     else sh.appendRow(row);
@@ -162,8 +163,8 @@ function savePhoto_(id, data) {
 
 /* ---------- helpers ---------- */
 function sheet_(name) { return SpreadsheetApp.getActiveSpreadsheet().getSheetByName(name); }
-function safe_(v) {
-  var s = String(v == null ? "" : v).slice(0, 600);
+function safe_(v, max) {
+  var s = String(v == null ? "" : v).slice(0, max || 600);
   return /^[=+\-@]/.test(s) ? "'" + s : s;
 }
 function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }

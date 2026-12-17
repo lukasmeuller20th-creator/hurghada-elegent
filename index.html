@@ -173,6 +173,13 @@ html[dir="rtl"] .flip{transform:scaleX(-1)}
 .panel h2{font-size:20px;font-weight:800;color:var(--navy);margin-bottom:12px}
 .trip-hero{border-radius:12px;overflow:hidden;height:clamp(220px,40vw,380px);margin-bottom:16px}
 .trip-hero img{width:100%;height:100%;object-fit:cover}
+.trip-hero{position:relative;touch-action:pan-y}
+.trip-hero .hnav,.trip-hero .hdots{display:none}
+.trip-hero.multi .hnav{display:grid;place-items:center;position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:#132B57;font-size:30px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.trip-hero .hnav.prev{left:10px}.trip-hero .hnav.next{right:10px}
+.trip-hero.multi .hdots{display:flex;gap:7px;position:absolute;bottom:12px;left:50%;transform:translateX(-50%)}
+.trip-hero .hdots button{width:10px;height:10px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.6);cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.trip-hero .hdots button.on{background:#fff;width:24px;border-radius:99px}
 .trip-title h1{font-size:clamp(24px,3.6vw,32px);font-weight:800;color:var(--navy)}
 .trip-title .meta{margin:8px 0 16px;font-size:15px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -332,7 +339,7 @@ footer a{color:#fff}
   <button class="back" type="button" data-go="results"><svg class="flip"><use href="#i-back"/></svg><span data-t="backResults">Back to results</span></button>
   <div class="book-grid">
    <div>
-    <div class="trip-hero"><img id="bImg" alt=""></div>
+    <div class="trip-hero" id="bHero"><img id="bImg" alt=""><button type="button" class="hnav prev" id="bPrev" aria-label="Previous photo">&lsaquo;</button><button type="button" class="hnav next" id="bNext" aria-label="Next photo">&rsaquo;</button><div class="hdots" id="bDots"></div></div>
     <div class="trip-title"><h1 id="bTitle"></h1><div class="meta" id="bMeta"></div></div>
     <div class="panel two">
      <div><h2 data-t="highlights">Highlights</h2><ul class="list ok" id="bHl"></ul></div>
@@ -763,9 +770,20 @@ function paintList(){
 function paintResults(){paintTiles();paintFilters();paintList()}
 
 /* ===== page 2 ===== */
+/* trip photos: main photo + extra ones from the Sheet "images" column (separated by |) */
+const photosOf=t=>[imgOf(t),...(t.imgs||[]).map(k=>IMG[k]||(/^https?:\/\//.test(k)?k:"")).filter(Boolean)];
+let HI=0;
+function paintHero(){const p=photosOf(S.trip),n=p.length;HI=((HI%n)+n)%n;$("bImg").src=p[HI];
+ $("bHero").classList.toggle("multi",n>1);
+ $("bDots").innerHTML=n>1?p.map((_,i)=>`<button type="button" class="${i===HI?"on":""}" data-hi="${i}" aria-label="${i+1}"></button>`).join(""):""}
+$("bPrev").onclick=()=>{HI--;paintHero()};$("bNext").onclick=()=>{HI++;paintHero()};
+$("bDots").onclick=e=>{const b=e.target.closest("[data-hi]");if(b){HI=+b.dataset.hi;paintHero()}};
+{let x0=null;$("bHero").addEventListener("touchstart",e=>{x0=e.touches[0].clientX},{passive:true});
+ $("bHero").addEventListener("touchend",e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;
+  if(Math.abs(dx)>40&&photosOf(S.trip).length>1){HI+=dx<0?1:-1;paintHero()}},{passive:true})}
 function paintBook(){
  const t=S.trip,x=tr(t),d=L();
- $("bImg").src=imgOf(t);$("bImg").alt=x.t;$("bTitle").textContent=x.t;
+ if(paintHero.id!==t.id){HI=0;paintHero.id=t.id}paintHero();$("bImg").alt=x.t;$("bTitle").textContent=x.t;
  $("bMeta").innerHTML=`<span><svg><use href="#i-pin"/></svg>${esc(x.loc)}</span><span><svg><use href="#i-clock"/></svg>${esc(x.len)}</span><span><svg><use href="#i-tag"/></svg>${esc(d.from)} ${money(t.cur,t.price)} ${esc(t.unit==="car"?d.perCar:d.perPerson)}</span>`;
  $("bHl").innerHTML=x.hl.map(i=>`<li><svg><use href="#i-check"/></svg>${esc(i)}</li>`).join("");
  $("bInc").innerHTML=x.inc.map(i=>`<li><svg><use href="#i-check"/></svg>${esc(i)}</li>`).join("");
@@ -893,6 +911,7 @@ function applySheet(rows){
   if(DESTS.some(d=>d.id===r.destination))t.dest=r.destination;
   if(["half","day","multi"].includes(r.duration))t.dur=r.duration;
   if(r.image)t.img=String(r.image).trim();
+  if(r.images!==undefined)t.imgs=String(r.images).split("|").map(s=>s.trim()).filter(Boolean);
   if(r.title_en)t.en.t=String(r.title_en);if(r.title_ar)t.ar.t=String(r.title_ar);
   if(r.place_en)t.en.loc=String(r.place_en);if(r.length_en)t.en.len=String(r.length_en);
   if(r.highlights_en)t.en.hl=String(r.highlights_en).split("|").map(s=>s.trim()).filter(Boolean);
