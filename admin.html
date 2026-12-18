@@ -147,9 +147,10 @@ select.inp{appearance:none}
 <div id="layer"></div>
 <script>
 /* ===== settings =====
-   SHEET_API: the Google Apps Script web-app link (ends with /exec). Same link as in index.html.
+   SHEET_API: "/api/sheet" = the site's own backend on Vercel (api/sheet.js, needs a private Blob store
+   connected in Vercel > Storage). Same value as in index.html. (A Google Apps Script /exec link also works.)
    Empty = demo mode with sample data, so the look can be checked before connecting. */
-const SHEET_API="";
+const SHEET_API="/api/sheet";
 
 const ICON={
  lock:'<path d="M7 11V8a5 5 0 0 1 10 0v3"/><rect x="4" y="11" width="16" height="10" rx="2"/><circle cx="12" cy="16" r="1.5"/>',
@@ -185,7 +186,7 @@ const CATS=["day","package","cruise","safari","sea","shore","fun","transfer"];
 const DESTS=["hurghada","cairo","luxor","aswan","alexandria","sharm","desert"];
 const T={
 ar:{dir:"rtl",other:"English",title:"لوحة المالك",login:"دخول",loginH:"لوحة تحكم المالك",loginP:"اكتب كلمة السر للدخول",pass:"كلمة السر",
- wrong:"كلمة السر غلط",locked:"محاولات كتير غلط. استنى 10 دقايق.",noPass:"لسه مفيش كلمة سر متسجلة في Apps Script.",setupH:"اعمل كلمة سر للوحة",setupP:"أول مرة بس: اختار كلمة سر 6 حروف أو أكتر، واكتبها مرتين.",setupB:"احفظ وادخل",pass2:"اكتب كلمة السر تاني",short:"كلمة السر لازم 6 حروف أو أكتر",noMatch:"الكلمتين مش زي بعض",net:"مفيش اتصال. جرّب تاني.",
+ wrong:"كلمة السر غلط",locked:"محاولات كتير غلط. استنى 10 دقايق.",noPass:"لسه مفيش كلمة سر متسجلة.",noStore:"التخزين لسه مش متوصل في Vercel (Storage > Blob).",setupH:"اعمل كلمة سر للوحة",setupP:"أول مرة بس: اختار كلمة سر 6 حروف أو أكتر، واكتبها مرتين.",setupB:"احفظ وادخل",pass2:"اكتب كلمة السر تاني",short:"كلمة السر لازم 6 حروف أو أكتر",noMatch:"الكلمتين مش زي بعض",net:"مفيش اتصال. جرّب تاني.",
  demo:"نسخة تجربة ببيانات وهمية. أي كلمة سر تدخل.",
  kNew:"حجوزات جديدة",kToday:"رحلات النهارده",kMonth:"حجوزات الشهر",kAll:"كل الحجوزات",
  tB:"الحجوزات",tT:"الرحلات والأسعار",tS:"الإحصائيات",tR:"تحديث",logout:"خروج",
@@ -201,7 +202,7 @@ ar:{dir:"rtl",other:"English",title:"لوحة المالك",login:"دخول",log
  cats:{day:"رحلات يومية",package:"باقات",cruise:"نيلية",safari:"سفاري",sea:"بحرية",shore:"موانئ",fun:"عروض وأكوا بارك",transfer:"توصيل مطار"},
  dests:{hurghada:"الغردقة",cairo:"القاهرة",luxor:"الأقصر",aswan:"أسوان",alexandria:"الإسكندرية",sharm:"شرم الشيخ",desert:"الصحراء"}},
 en:{dir:"ltr",other:"عربي",title:"Owner dashboard",login:"Log in",loginH:"Owner dashboard",loginP:"Enter the password to log in",pass:"Password",
- wrong:"Wrong password",locked:"Too many wrong tries. Wait 10 minutes.",noPass:"No password is set in Apps Script yet.",setupH:"Create a dashboard password",setupP:"First time only: pick a password of 6 or more characters and type it twice.",setupB:"Save and enter",pass2:"Type the password again",short:"The password needs 6 or more characters",noMatch:"The two passwords don't match",net:"No connection. Try again.",
+ wrong:"Wrong password",locked:"Too many wrong tries. Wait 10 minutes.",noPass:"No password is set yet.",noStore:"Storage isn't connected in Vercel yet (Storage > Blob).",setupH:"Create a dashboard password",setupP:"First time only: pick a password of 6 or more characters and type it twice.",setupB:"Save and enter",pass2:"Type the password again",short:"The password needs 6 or more characters",noMatch:"The two passwords don't match",net:"No connection. Try again.",
  demo:"Demo with sample data. Any password works.",
  kNew:"New bookings",kToday:"Trips today",kMonth:"Bookings this month",kAll:"All bookings",
  tB:"Bookings",tT:"Trips & prices",tS:"Stats",tR:"Refresh",logout:"Log out",
@@ -259,7 +260,7 @@ function demoApi(b){
  if(b.admin==="trip"){const x=DEMO_DB.trips.find(y=>y.id===b.trip.id);if(x)Object.assign(x,b.trip);else DEMO_DB.trips.push({...b.trip});return{ok:true}}
  return{error:"unknown"};
 }
-const errText=e=>({wrong_password:L().wrong,locked:L().locked,no_password_set:L().noPass}[e]||L().net);
+const errText=e=>({wrong_password:L().wrong,locked:L().locked,no_password_set:L().noPass,no_storage:L().noStore}[e]||L().net);
 
 /* ===== chrome ===== */
 function toast(t){const el=document.createElement("div");el.className="toast";el.textContent=t;document.body.appendChild(el);setTimeout(()=>el.remove(),2200)}
@@ -374,7 +375,7 @@ async function loadImgs(){
 }
 const MAXP=10;
 const picsOf=t=>[t.image,...String(t.images||"").split("|")].map(s=>String(s||"").trim()).filter(Boolean);
-const imgSrc=k=>{k=String(k||"").trim();if(/^https:\/\//.test(k)||/^data:image\//.test(k))return k;return(IMGS&&IMGS[k])||""};
+const imgSrc=k=>{k=String(k||"").trim();if(/^https:\/\//.test(k)||/^data:image\//.test(k)||/^\/api\/sheet\?photo=/.test(k))return k;return(IMGS&&IMGS[k])||""};
 async function shrink(file){
  const url=URL.createObjectURL(file),img=new Image();
  await new Promise((r,j)=>{img.onload=r;img.onerror=j;img.src=url});

@@ -664,7 +664,7 @@ const LOCALE={en:"en-GB",ar:"ar-EG",de:"de-DE",fr:"fr-FR",ru:"ru-RU",zh:"zh-CN"}
 
 /* ===== Google Sheet dashboard (trips + bookings) =====
    Paste the Apps Script web-app URL here. Leave empty to use the built-in trips only. */
-const SHEET_API="";
+const SHEET_API="/api/sheet";
 
 /* auto-translation of trip details for de/fr/ru/zh (cached in the browser) */
 const TX={};
@@ -702,7 +702,7 @@ const money=(c,n)=>(c||CUR)+Math.round(n).toLocaleString("en-US");
 const tomorrow=(()=>{const d=new Date();d.setDate(d.getDate()+1);return d.toISOString().slice(0,10)})();
 const wa=t=>"https://wa.me/"+WA+"?text="+encodeURIComponent(t);
 const tr=t=>{if(S.lang==="en"||S.lang==="ar")return t[S.lang];const e=t.en;return{t:tx(e.t),loc:tx(e.loc),len:tx(e.len),hl:e.hl.map(tx),inc:e.inc.map(tx)}};
-const imgOf=t=>IMG[t.img]||(/^https?:\/\//.test(t.img||"")?t.img:IMG.redsea);
+const imgOf=t=>IMG[t.img]||(/^(https?:\/\/|\/api\/sheet\?photo=)/.test(t.img||"")?t.img:IMG.redsea);
 const totalOf=t=>t.unit==="car"?t.price:t.price*S.a+t.price*CHILD_RATE*S.c;
 const bucket=p=>p<100?"p1":p<=500?"p2":p<=1000?"p3":"p4";
 
@@ -771,7 +771,7 @@ function paintResults(){paintTiles();paintFilters();paintList()}
 
 /* ===== page 2 ===== */
 /* trip photos: main photo + extra ones from the Sheet "images" column (separated by |) */
-const photosOf=t=>[imgOf(t),...(t.imgs||[]).map(k=>IMG[k]||(/^https?:\/\//.test(k)?k:"")).filter(Boolean)];
+const photosOf=t=>[imgOf(t),...(t.imgs||[]).map(k=>IMG[k]||(/^(https?:\/\/|\/api\/sheet\?photo=)/.test(k)?k:"")).filter(Boolean)];
 let HI=0;
 function paintHero(){const p=photosOf(S.trip),n=p.length;HI=((HI%n)+n)%n;$("bImg").src=p[HI];
  $("bHero").classList.toggle("multi",n>1);

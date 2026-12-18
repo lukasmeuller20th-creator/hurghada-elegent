@@ -1,0 +1,188 @@
+/**
+ * Top Agency Travel – backend on Vercel (replaces the Google Apps Script link).
+ * Same contract as apps-script/Code.gs, so index.html and admin.html only point SHEET_API at "/api/sheet":
+ *   GET  /api/sheet?a=trips            -> { trips: [rows changed in the dashboard] }   (public)
+ *   GET  /api/sheet?photo=photos/x.jpg -> the trip photo                                 (public)
+ *   POST {ref, trip_id, ...}           -> saves a booking from the website              (public)
+ *   POST {admin:"setup"|"login"|"data"|"status"|"trip"|"photo", pass, ...}             (owner)
+ * Storage: a PRIVATE Vercel Blob store connected to this project (Vercel adds the credentials itself).
+ * Files: db/bookings.json, db/trips.json (dashboard changes on top of api/_seed-trips.json), db/auth.json, photos/*.
+ */
+const crypto = require("crypto");
+const { get, put, BlobPreconditionFailedError } = require("@vercel/blob");
+const SEED = require("./_seed-trips.json");
+
+const STATUSES = ["New", "Confirmed", "Paid", "Cancelled"];
+const BOOK_TEXT = ["trip_id", "trip", "trip_date", "currency", "name", "phone", "email", "country", "hotel", "notes", "language"];
+const TRIP_EDITABLE = ["active","popular","price","currency","unit","category","destination","duration","image","images","title_en","title_ar","place_en","length_en","highlights_en","deleted"];
+const ACCESS = "private";
+
+/* ---------- blob helpers ---------- */
+async function readJson(path, fresh) {
+  const r = await get(path, { access: ACCESS, useCache: !fresh });
+  if (!r || r.statusCode !== 200) return { data: null, etag: null };
+  const text = await new Response(r.stream).text();
+  return { data: JSON.parse(text), etag: r.blob.etag };
+}
+async function writeJson(path, data, etag) {
+  const opts = { access: ACCESS, contentType: "application/json", addRandomSuffix: false, cacheControlMaxAge: 60 };
+  if (etag) { opts.allowOverwrite = true; opts.ifMatch = etag; } else opts.allowOverwrite = false; /* create only if it doesn't exist yet */
+  return put(path, JSON.stringify(data), opts);
+}
+const isConflict = e => e instanceof BlobPreconditionFailedError || /already exists/i.test(String(e && e.message));
+/* read-modify-write with optimistic locking, so two bookings at the same moment never overwrite each other */
+async function update(path, empty, fn) {
+  for (let i = 0; i < 6; i++) {
+    const cur = await readJson(path, true);
+    const data = cur.data == null ? empty() : cur.data;
+    const res = fn(data);
+    if (res && res.skip) return res;
+    try { await writeJson(path, data, cur.etag); return res || { ok: true }; }
+    catch (e) {
+      /* someone else wrote first: try again on top of their version */
+      if (!isConflict(e) && !(cur.etag == null && (await readJson(path, true)).etag)) throw e;
+      await sleep(150 + Math.random() * 400);
+    }
+  }
+  throw new Error("busy");
+}
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const str = (v, max) => String(v == null ? "" : v).slice(0, max || 600).trim();
+
+/* ---------- trips ---------- */
+async function tripOverrides(fresh) { return (await readJson("db/trips.json", fresh)).data || {}; }
+function mergedTrips(over) {
+  const rows = SEED.map(r => Object.assign({}, r, over[r.id] || {}));
+  for (const id of Object.keys(over)) if (!SEED.some(r => r.id === id)) rows.push(Object.assign({ id }, over[id]));
+  return rows;
+}
+/* the website only needs the trips the owner changed; the rest is already in the page */
+function publicTrips(over) {
+  return Object.keys(over).map(id => Object.assign({}, SEED.find(r => r.id === id) || {}, over[id], { id }));
+}
+
+/* ---------- password ---------- */
+const hash = (p, salt) => crypto.scryptSync(String(p), salt, 32).toString("hex");
+const fails = { n: 0, until: 0 };
+async function checkPass(d) {
+  const auth = (await readJson("db/auth.json", true)).data;
+  if (!auth) {
+    if (d.admin !== "setup") return { error: "no_password_set" };
+    const np = String(d.newPass || "");
+    if (np.length < 6) return { error: "short_password" };
+    const salt = crypto.randomBytes(16).toString("hex");
+    try { await writeJson("db/auth.json", { salt, hash: hash(np, salt), created: new Date().toISOString() }); }
+    catch (e) { if (isConflict(e) || (await readJson("db/auth.json", true)).data) return { error: "already_set" }; throw e; }
+    return { ok: true, done: true };
+  }
+  if (Date.now() < fails.until) return { error: "locked" };
+  const given = Buffer.from(hash(String(d.pass || ""), auth.salt), "hex");
+  if (!crypto.timingSafeEqual(given, Buffer.from(auth.hash, "hex"))) {
+    fails.n++; if (fails.n >= 20) { fails.until = Date.now() + 600000; fails.n = 0; }
+    await sleep(1500);
+    return { error: "wrong_password" };
+  }
+  return { ok: true };
+}
+
+/* ---------- actions ---------- */
+function cairoNow() {
+  const p = new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Cairo", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(new Date());
+  const g = t => (p.find(x => x.type === t) || {}).value;
+  return `${g("year")}-${g("month")}-${g("day")} ${g("hour") === "24" ? "00" : g("hour")}:${g("minute")}`;
+}
+async function addBooking(d) {
+  const ref = String(d.ref || "");
+  if (!/^TAT-[A-Z0-9]{5}$/.test(ref)) return { error: "bad_ref" };
+  const row = { timestamp: cairoNow(), ref };
+  for (const k of BOOK_TEXT) row[k] = str(d[k], k === "notes" ? 1500 : 300);
+  row.trip_date = row.trip_date.slice(0, 10);
+  for (const k of ["adults", "children", "total"]) { const n = Number(d[k]); row[k] = String(isFinite(n) ? n : 0); }
+  row.status = "New";
+  return update("db/bookings.json", () => [], list => {
+    if (list.some(b => b.ref === ref)) return { ok: true, dup: true, skip: true };
+    list.push(row);
+  });
+}
+async function admin(d) {
+  const auth = await checkPass(d);
+  if (auth.error || auth.done) return auth;
+  const a = d.admin;
+  if (a === "login" || a === "setup") return { ok: true };
+  if (a === "data") {
+    const [b, over] = await Promise.all([readJson("db/bookings.json", true), tripOverrides(true)]);
+    return { ok: true, bookings: (b.data || []).slice().reverse(), trips: mergedTrips(over) };
+  }
+  if (a === "status") {
+    const ref = String(d.ref || ""), st = String(d.status || "");
+    if (!STATUSES.includes(st)) return { error: "bad_status" };
+    return update("db/bookings.json", () => [], list => {
+      const b = list.find(x => x.ref === ref);
+      if (!b) return { error: "not_found", skip: true };
+      b.status = st;
+    });
+  }
+  if (a === "trip") {
+    const t = d.trip || {}, id = String(t.id || "").trim();
+    if (!/^[a-z0-9-]{2,60}$/.test(id)) return { error: "bad_id" };
+    return update("db/trips.json", () => ({}), over => {
+      const o = over[id] || (over[id] = {});
+      for (const k of TRIP_EDITABLE) if (t[k] !== undefined) o[k] = k === "price" ? String(Number(t[k]) || 0) : str(t[k], k === "images" ? 5000 : 600);
+    });
+  }
+  if (a === "photo") {
+    const id = String(d.id || ""), data = String(d.data || "");
+    if (!/^[a-z0-9-]{2,60}$/.test(id)) return { error: "bad_id" };
+    const m = data.match(/^data:(image\/(jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/);
+    if (!m || data.length > 4000000) return { error: "bad_image" };
+    const ext = m[2] === "jpeg" ? "jpg" : m[2];
+    const name = `photos/${id}-${Date.now()}-${crypto.randomBytes(4).toString("hex")}.${ext}`;
+    await put(name, Buffer.from(m[3], "base64"), { access: ACCESS, contentType: m[1], addRandomSuffix: false });
+    return { ok: true, url: "/api/sheet?photo=" + name };
+  }
+  return { error: "unknown_action" };
+}
+
+/* ---------- http ---------- */
+async function body(req) {
+  if (typeof req.body === "string") return req.body;
+  if (req.body && typeof req.body === "object" && !Buffer.isBuffer(req.body)) return JSON.stringify(req.body);
+  if (Buffer.isBuffer(req.body)) return req.body.toString("utf8");
+  const chunks = []; for await (const c of req) chunks.push(c); return Buffer.concat(chunks).toString("utf8");
+}
+function send(res, code, obj, cache) {
+  res.statusCode = code;
+  res.setHeader("Content-Type", "application/json; charset=utf-8");
+  res.setHeader("Cache-Control", cache || "no-store");
+  res.end(JSON.stringify(obj));
+}
+module.exports = async (req, res) => {
+  try {
+    const url = new URL(req.url, "http://x");
+    if (req.method === "GET") {
+      const photo = url.searchParams.get("photo");
+      if (photo) {
+        if (!/^photos\/[a-z0-9-]+\.(jpg|png|webp)$/.test(photo)) return send(res, 404, { error: "not_found" });
+        const r = await get(photo, { access: ACCESS });
+        if (!r || r.statusCode !== 200) return send(res, 404, { error: "not_found" });
+        res.statusCode = 200;
+        res.setHeader("Content-Type", r.blob.contentType);
+        res.setHeader("X-Content-Type-Options", "nosniff");
+        res.setHeader("Cache-Control", "public, max-age=31536000, immutable"); /* photo names never change */
+        return res.end(Buffer.from(await new Response(r.stream).arrayBuffer()));
+      }
+      if (url.searchParams.get("a") === "trips") return send(res, 200, { trips: publicTrips(await tripOverrides(false)) }, "public, max-age=0, s-maxage=60, stale-while-revalidate=600");
+      return send(res, 200, { ok: true });
+    }
+    if (req.method !== "POST") return send(res, 405, { error: "method" });
+    let d; try { d = JSON.parse(await body(req)); } catch (e) { return send(res, 400, { error: "bad_request" }); }
+    if (!d || typeof d !== "object") return send(res, 400, { error: "bad_request" });
+    const out = d.admin ? await admin(d) : await addBooking(d);
+    if (out) { delete out.skip; delete out.done; }
+    return send(res, 200, out);
+  } catch (e) {
+    const noStore = /No blob credentials|store.*not.*found/i.test(String(e && e.message));
+    console.error(e);
+    return send(res, 200, { error: noStore ? "no_storage" : "server" });
+  }
+};
