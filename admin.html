@@ -185,7 +185,7 @@ const CATS=["day","package","cruise","safari","sea","shore","fun","transfer"];
 const DESTS=["hurghada","cairo","luxor","aswan","alexandria","sharm","desert"];
 const T={
 ar:{dir:"rtl",other:"English",title:"لوحة المالك",login:"دخول",loginH:"لوحة تحكم المالك",loginP:"اكتب كلمة السر للدخول",pass:"كلمة السر",
- wrong:"كلمة السر غلط",locked:"محاولات كتير غلط. استنى 10 دقايق.",noPass:"لسه مفيش كلمة سر متسجلة في Apps Script.",net:"مفيش اتصال. جرّب تاني.",
+ wrong:"كلمة السر غلط",locked:"محاولات كتير غلط. استنى 10 دقايق.",noPass:"لسه مفيش كلمة سر متسجلة في Apps Script.",setupH:"اعمل كلمة سر للوحة",setupP:"أول مرة بس: اختار كلمة سر 6 حروف أو أكتر، واكتبها مرتين.",setupB:"احفظ وادخل",pass2:"اكتب كلمة السر تاني",short:"كلمة السر لازم 6 حروف أو أكتر",noMatch:"الكلمتين مش زي بعض",net:"مفيش اتصال. جرّب تاني.",
  demo:"نسخة تجربة ببيانات وهمية. أي كلمة سر تدخل.",
  kNew:"حجوزات جديدة",kToday:"رحلات النهارده",kMonth:"حجوزات الشهر",kAll:"كل الحجوزات",
  tB:"الحجوزات",tT:"الرحلات والأسعار",tS:"الإحصائيات",tR:"تحديث",logout:"خروج",
@@ -201,7 +201,7 @@ ar:{dir:"rtl",other:"English",title:"لوحة المالك",login:"دخول",log
  cats:{day:"رحلات يومية",package:"باقات",cruise:"نيلية",safari:"سفاري",sea:"بحرية",shore:"موانئ",fun:"عروض وأكوا بارك",transfer:"توصيل مطار"},
  dests:{hurghada:"الغردقة",cairo:"القاهرة",luxor:"الأقصر",aswan:"أسوان",alexandria:"الإسكندرية",sharm:"شرم الشيخ",desert:"الصحراء"}},
 en:{dir:"ltr",other:"عربي",title:"Owner dashboard",login:"Log in",loginH:"Owner dashboard",loginP:"Enter the password to log in",pass:"Password",
- wrong:"Wrong password",locked:"Too many wrong tries. Wait 10 minutes.",noPass:"No password is set in Apps Script yet.",net:"No connection. Try again.",
+ wrong:"Wrong password",locked:"Too many wrong tries. Wait 10 minutes.",noPass:"No password is set in Apps Script yet.",setupH:"Create a dashboard password",setupP:"First time only: pick a password of 6 or more characters and type it twice.",setupB:"Save and enter",pass2:"Type the password again",short:"The password needs 6 or more characters",noMatch:"The two passwords don't match",net:"No connection. Try again.",
  demo:"Demo with sample data. Any password works.",
  kNew:"New bookings",kToday:"Trips today",kMonth:"Bookings this month",kAll:"All bookings",
  tB:"Bookings",tT:"Trips & prices",tS:"Stats",tR:"Refresh",logout:"Log out",
@@ -281,13 +281,18 @@ $("bBack").onclick=()=>history.length>1?history.back():go("home");
 
 /* ===== login ===== */
 function vLogin(){
- const d=L();
- $("app").innerHTML=`<form class="login" id="fLogin"><div class="bigico">${ic("lock")}</div><h2>${esc(d.loginH)}</h2><p>${esc(d.loginP)}</p>
-  <input class="inp" id="iPass" type="password" autocomplete="current-password" placeholder="${esc(d.pass)}" required>
-  <button class="btn navy" type="submit">${ic("lock")}${esc(d.login)}</button><div class="err" id="lErr"></div></form>`;
+ const d=L(),su=S.setup;
+ $("app").innerHTML=`<form class="login" id="fLogin"><div class="bigico">${ic("lock")}</div><h2>${esc(su?d.setupH:d.loginH)}</h2><p>${esc(su?d.setupP:d.loginP)}</p>
+  <input class="inp" id="iPass" type="password" autocomplete="${su?"new-password":"current-password"}" placeholder="${esc(d.pass)}" required>
+  ${su?`<input class="inp" id="iPass2" type="password" autocomplete="new-password" placeholder="${esc(d.pass2)}" required style="margin-top:10px">`:""}
+  <button class="btn navy" type="submit">${ic("lock")}${esc(su?d.setupB:d.login)}</button><div class="err" id="lErr"></div></form>`;
  $("iPass").focus();
- $("fLogin").onsubmit=async e=>{e.preventDefault();S.pass=$("iPass").value;$("lErr").textContent="";
-  try{const j=await api({admin:"login"});if(j.ok){store("tat-admin-pass",S.pass,1);S.view="home";history.replaceState({v:"home"},"","#home");await load();render()}else $("lErr").textContent=errText(j.error)}
+ const enter=async()=>{const j=await api({admin:"login"});if(j.ok){store("tat-admin-pass",S.pass,1);S.setup=false;S.view="home";history.replaceState({v:"home"},"","#home");await load();render();return true}
+  if(j.error==="no_password_set"){S.setup=true;vLogin();return true}$("lErr").textContent=errText(j.error);return false};
+ $("fLogin").onsubmit=async e=>{e.preventDefault();$("lErr").textContent="";const p=$("iPass").value;
+  try{if(S.setup){if(p.length<6){$("lErr").textContent=d.short;return}if(p!==$("iPass2").value){$("lErr").textContent=d.noMatch;return}
+    const j=await api({admin:"setup",newPass:p});if(!j.ok&&j.error!=="already_set"){$("lErr").textContent=errText(j.error);return}S.setup=false}
+   S.pass=p;await enter()}
   catch(_){$("lErr").textContent=L().net}};
 }
 

@@ -1,10 +1,11 @@
 /**
  * Top Agency Travel – backend for the website and the owner dashboard (/admin).
- * Paste this whole file into the Google Sheet "Top Agency Travel – Dashboard":
- *   Extensions > Apps Script > replace everything in Code.gs > Save.
- * Then: Project Settings > Script properties > add ADMIN_PASSWORD (the dashboard password).
- * Then: Deploy > New deployment > Web app > Execute as: Me, Who has access: Anyone > Deploy.
+ * Works on its own: script.google.com > New project > paste this file > Save.
+ * (It also works pasted into the Sheet: Extensions > Apps Script.)
+ * Then: Deploy > New deployment > Web app > Execute as: Me, Who has access: Anyone > Deploy > Authorize.
  * The web-app link ends with /exec.
+ * Dashboard password: the first time someone opens /admin, it asks to create one
+ * (or set ADMIN_PASSWORD yourself in Project Settings > Script properties).
  */
 var BOOK_COLS = ["timestamp","ref","trip_id","trip","trip_date","adults","children","total","currency","name","phone","email","country","hotel","notes","language","status"];
 var STATUSES = ["New","Confirmed","Paid","Cancelled"];
@@ -55,7 +56,21 @@ function addBooking_(d) {
 function admin_(d) {
   var props = PropertiesService.getScriptProperties();
   var pass = props.getProperty("ADMIN_PASSWORD");
-  if (!pass) return out_({ error: "no_password_set" });
+  if (!pass) {
+    // First use: the dashboard creates the password once. After that this branch never runs.
+    if (d.admin === "setup") {
+      var np = String(d.newPass || "");
+      if (np.length < 6) return out_({ error: "short_password" });
+      var lock = LockService.getScriptLock();
+      lock.waitLock(20000);
+      try {
+        if (props.getProperty("ADMIN_PASSWORD")) return out_({ error: "already_set" });
+        props.setProperty("ADMIN_PASSWORD", np);
+        return out_({ ok: true });
+      } finally { lock.releaseLock(); }
+    }
+    return out_({ error: "no_password_set" });
+  }
   var cache = CacheService.getScriptCache();
   var fails = Number(cache.get("fails") || 0);
   if (fails >= 20) return out_({ error: "locked" });
@@ -162,7 +177,11 @@ function savePhoto_(id, data) {
 }
 
 /* ---------- helpers ---------- */
-function sheet_(name) { return SpreadsheetApp.getActiveSpreadsheet().getSheetByName(name); }
+// The dashboard Sheet "Top Agency Travel – Dashboard". Opening it by id lets this script run on its own
+// (created at script.google.com) or inside the Sheet (Extensions > Apps Script); both work.
+var SHEET_ID = "1ErPrNSowYdRar-Ekt8l8TU5vYJcb5Sli7iGYbJ32vWE";
+var SS_ = null;
+function sheet_(name) { SS_ = SS_ || SpreadsheetApp.openById(SHEET_ID); return SS_.getSheetByName(name); }
 function safe_(v, max) {
   var s = String(v == null ? "" : v).slice(0, max || 600);
   return /^[=+\-@]/.test(s) ? "'" + s : s;
