@@ -16,6 +16,7 @@ const STATUSES = ["New", "Confirmed", "Paid", "Cancelled"];
 const BOOK_TEXT = ["trip_id", "trip", "trip_date", "currency", "name", "phone", "email", "country", "hotel", "notes", "language"];
 const TRIP_EDITABLE = ["active","popular","price","currency","unit","category","destination","duration","image","images","title_en","title_ar","place_en","length_en","highlights_en","deleted"];
 const ACCESS = "private";
+let BASE = ""; /* this backend's own address, so photo links work from any site */
 
 /* ---------- blob helpers ---------- */
 async function readJson(path, fresh) {
@@ -138,7 +139,7 @@ async function admin(d) {
     const ext = m[2] === "jpeg" ? "jpg" : m[2];
     const name = `photos/${id}-${Date.now()}-${crypto.randomBytes(4).toString("hex")}.${ext}`;
     await put(name, Buffer.from(m[3], "base64"), { access: ACCESS, contentType: m[1], addRandomSuffix: false });
-    return { ok: true, url: "/api/sheet?photo=" + name };
+    return { ok: true, url: BASE + "/api/sheet?photo=" + name };
   }
   return { error: "unknown_action" };
 }
@@ -150,6 +151,14 @@ async function body(req) {
   if (Buffer.isBuffer(req.body)) return req.body.toString("utf8");
   const chunks = []; for await (const c of req) chunks.push(c); return Buffer.concat(chunks).toString("utf8");
 }
+/* the site and /admin may live on another Vercel project or domain than this backend */
+const ORIGIN_OK = /^https:\/\/((www\.)?topagencytravel\.com|[a-z0-9-]+\.vercel\.app)$/;
+function cors(req, res) {
+  const o = req.headers.origin || "";
+  if (ORIGIN_OK.test(o)) { res.setHeader("Access-Control-Allow-Origin", o); res.setHeader("Vary", "Origin"); }
+  res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+}
 function send(res, code, obj, cache) {
   res.statusCode = code;
   res.setHeader("Content-Type", "application/json; charset=utf-8");
@@ -159,6 +168,9 @@ function send(res, code, obj, cache) {
 module.exports = async (req, res) => {
   try {
     const url = new URL(req.url, "http://x");
+    cors(req, res);
+    if (req.method === "OPTIONS") { res.statusCode = 204; return res.end(); }
+    BASE = "https://" + String(req.headers["x-forwarded-host"] || req.headers.host || "").split(",")[0].trim();
     if (req.method === "GET") {
       const photo = url.searchParams.get("photo");
       if (photo) {
