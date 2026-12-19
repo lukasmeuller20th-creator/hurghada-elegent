@@ -370,7 +370,7 @@ let IMGS=null;
 async function loadImgs(){
  if(IMGS)return IMGS;IMGS={};
  try{const h=await (await fetch("/",{cache:"force-cache"})).text();const i=h.indexOf("const IMG={");
-  if(i>=0){const line=h.slice(i,h.indexOf("\n",i));const re=/([a-z_0-9]+):"(data:image\/[a-z]+;base64,[^"]+)"/g;let m;while(m=re.exec(line))IMGS[m[1]]=m[2]}}catch(_){}
+  if(i>=0){const line=h.slice(i,h.indexOf("\n",i));const re=/([a-z_0-9]+):"(data:image\/[a-z]+;base64,[^"]+|\/img\/[a-z_0-9]+\.webp)"/g;let m;while(m=re.exec(line))IMGS[m[1]]=m[2].replace(/^(\/img\/[a-z_0-9]+)\.webp$/,"$1-s.webp")}}catch(_){}
  return IMGS;
 }
 const MAXP=10;
