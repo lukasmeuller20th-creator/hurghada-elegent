@@ -5,8 +5,9 @@
  *   /ar, /de, /fr, /ru, /zh                              -> the home page in that language.
  *   /sitemap.xml                                         -> every page, every language.
  * Trip texts come from the ROWS list inside index.html, so there is one place to edit trips.
- * The owner's dashboard changes (db/trips.json in the Blob store) are read at most every 5 minutes per server
- * and put into the page, so trip pages show the new price at once and trips added in the dashboard get a real page.
+ * The owner's dashboard changes are read from /api/sheet?a=trips (kept 1 minute at Vercel's edge, so the Blob store is
+ * read at most about once a minute) and put into the page: a dashboard change shows within about 2 minutes,
+ * the new price shows from the first paint, and trips added in the dashboard get a real page.
  */
 const fs = require("fs");
 const path = require("path");
@@ -44,13 +45,17 @@ function load() {
 }
 
 /* dashboard changes, cached in memory; any problem = no changes, the page still works */
-async function overrides() {
-  if (Date.now() - OVER.at < 300000) return OVER.data;
+async function overrides(host) {
+  if (Date.now() - OVER.at < 30000) return OVER.data;
   try {
-    const { get } = require("@vercel/blob");
-    const r = await Promise.race([get("db/trips.json", { access: "private" }), new Promise(ok => setTimeout(() => ok(null), 1500))]);
-    if (r && r.statusCode === 200) OVER = { at: Date.now(), data: JSON.parse(await new Response(r.stream).text()) || {} };
-    else OVER = { at: Date.now(), data: OVER.data };
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 1500);
+    const r = await fetch("https://" + host + "/api/sheet?a=trips", { signal: ctl.signal });
+    clearTimeout(timer);
+    const j = await r.json();
+    if (!j || !Array.isArray(j.trips)) throw new Error("no trips");
+    const data = {};
+    for (const row of j.trips) if (row && row.id) { const o = Object.assign({}, row); delete o.id; data[row.id] = o; }
+    OVER = { at: Date.now(), data };
   } catch (e) { OVER = { at: Date.now(), data: OVER.data }; }
   return OVER.data;
 }
@@ -134,9 +139,10 @@ function sitemap(over) {
 
 module.exports = async (req, res) => {
   const q = new URL(req.url, "http://x").searchParams;
-  /* kept 10 minutes at Vercel's edge, so a dashboard change reaches the page within about 15 minutes */
-  res.setHeader("Cache-Control", "public, max-age=0, s-maxage=600, stale-while-revalidate=86400");
-  const over = await overrides();
+  /* kept 1 minute at Vercel's edge, so a dashboard change reaches the page within about 2 minutes */
+  res.setHeader("Cache-Control", "public, max-age=0, s-maxage=60, stale-while-revalidate=86400");
+  const host = /^[a-z0-9-]+\.vercel\.app$/.test(String(req.headers.host || "")) ? req.headers.host : "topagencytravel.com";
+  const over = await overrides(host);
   if (q.get("sitemap")) {
     res.setHeader("Content-Type", "application/xml; charset=utf-8");
     res.end(sitemap(over));
