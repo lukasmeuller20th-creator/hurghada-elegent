@@ -52,14 +52,16 @@ const str = (v, max) => String(v == null ? "" : v).slice(0, max || 600).trim();
 
 /* ---------- trips ---------- */
 async function tripOverrides(fresh) { return (await readJson("db/trips.json", fresh)).data || {}; }
+/* every trip is priced in euro, whatever an older dashboard save says */
+const EUR = { currency: "EUR" };
 function mergedTrips(over) {
-  const rows = SEED.map(r => Object.assign({}, r, over[r.id] || {}));
-  for (const id of Object.keys(over)) if (!SEED.some(r => r.id === id)) rows.push(Object.assign({ id }, over[id]));
+  const rows = SEED.map(r => Object.assign({}, r, over[r.id] || {}, EUR));
+  for (const id of Object.keys(over)) if (!SEED.some(r => r.id === id)) rows.push(Object.assign({ id }, over[id], EUR));
   return rows;
 }
 /* the website only needs the trips the owner changed; the rest is already in the page */
 function publicTrips(over) {
-  return Object.keys(over).map(id => Object.assign({}, SEED.find(r => r.id === id) || {}, over[id], { id }));
+  return Object.keys(over).map(id => Object.assign({}, SEED.find(r => r.id === id) || {}, over[id], { id }, EUR));
 }
 
 /* ---------- password ---------- */
@@ -150,6 +152,7 @@ async function admin(d) {
     return update("db/trips.json", () => ({}), over => {
       const o = over[id] || (over[id] = {});
       for (const k of TRIP_EDITABLE) if (t[k] !== undefined) o[k] = k === "price" ? String(Number(t[k]) || 0) : str(t[k], k === "images" ? 5000 : 600);
+      if (o.currency !== undefined) o.currency = "EUR";
     });
   }
   if (a === "photo") {

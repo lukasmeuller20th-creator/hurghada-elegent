@@ -396,7 +396,7 @@ function vTrips(){
   ${list.map((t,i)=>{const off=String(t.active||"yes").toLowerCase()==="no";return`<button class="trip ${off?"off":""}" data-t="${esc(t.id)}">
    ${imgSrc(t.image)?`<img class="thumb" src="${esc(imgSrc(t.image))}" alt="">`:`<span class="thumb" style="display:grid;place-items:center">${ic("boat")}</span>`}
    <div class="tt"><b>${String(t.popular).toLowerCase()==="yes"?"⭐ ":""}${esc(tripTitle(t))}</b><span>${off?esc(d.hidden)+" · ":""}${esc((d.cats[t.category]||""))}${picsOf(t).length>1?` · 📷 ${picsOf(t).length}`:""}</span></div>
-   <div class="pr">${fmtMoney(t.currency||"USD",num(t.price))}</div></button>`}).join("")}`;
+   <div class="pr">${fmtMoney("EUR",num(t.price))}</div></button>`}).join("")}`;
  $("bAdd").onclick=()=>editTrip(null);
  $("iTQ").oninput=e=>{S.tq=e.target.value;const pos=e.target.selectionStart;vTrips();$("iTQ").focus();$("iTQ").setSelectionRange(pos,pos)};
  document.querySelectorAll("[data-t]").forEach(el=>el.onclick=()=>editTrip(S.trips.find(t=>t.id===el.dataset.t)));
@@ -422,7 +422,7 @@ function editTrip(t){
     <label class="fl" for="eHa">${esc(d.hlAr)}</label><textarea class="inp" id="eHa" rows="3" dir="rtl"></textarea>
    </details>`:""}
   <div class="row2"><div><label class="fl">${esc(d.price)}</label><input class="inp" id="ePr" type="number" inputmode="decimal" min="0" step="1" value="${esc(num(t.price)||"")}" required style="font-size:26px;font-weight:800"></div>
-  <div><label class="fl">${esc(d.cur)}</label><select class="inp" id="eCur">${opt(["EUR","USD"],String(t.currency||"USD").toUpperCase(),{EUR:"€ EUR",USD:"$ USD"})}</select></div></div>
+  <div><label class="fl">${esc(d.cur)}</label><select class="inp" id="eCur">${opt(["EUR"],"EUR",{EUR:"€ EUR"})}</select></div></div>
   <label class="fl">${esc(d.unit)}</label><select class="inp" id="eUnit">${opt(["pp","car"],t.unit==="car"?"car":"pp",{pp:d.pp,car:d.car})}</select>
   <label class="tog">${esc(d.shown)}<input type="checkbox" id="eAct" ${yes(t.active||"yes")?"checked":""}><span class="sw"></span></label>
   <label class="tog">${ic("star","var(--gold)")} ${esc(d.popular)}<input type="checkbox" id="ePop" ${yes(t.popular)?"checked":""}><span class="sw"></span></label>
@@ -454,7 +454,7 @@ function editTrip(t){
  const close=()=>$("layer").innerHTML="";
  $("bk").onclick=e=>{if(e.target.id==="bk")close()};$("eCancel").onclick=close;
  $("fT").onsubmit=async e=>{e.preventDefault();
-  const rec={id:t.id,price:String(num($("ePr").value)),currency:$("eCur").value,unit:$("eUnit").value,active:$("eAct").checked?"yes":"no",popular:$("ePop").checked?"yes":""};
+  const rec={id:t.id,price:String(num($("ePr").value)),currency:"EUR",unit:$("eUnit").value,active:$("eAct").checked?"yes":"no",popular:$("ePop").checked?"yes":""};
   if(isNew){const te=$("eTe").value.trim();if(!te||!$("ePr").value){toast(d.needTitle);return}
    let id="ta-"+te.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40);if(id==="ta-")id="ta-trip";let k=id,i=2;while(S.trips.some(x=>x.id===k))k=id+"-"+i++;
    const lines=id=>$(id).value.split("\n").map(x=>x.replace(/\|/g,"/").trim()).filter(Boolean).join("|");

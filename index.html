@@ -432,10 +432,10 @@ footer a{color:#fff}
 <script>
 const IMG={selfie:"/img/selfie.webp",s_pyrgroup:"/img/s_pyrgroup.webp",s_gem:"/img/s_gem.webp",s_girls:"/img/s_girls.webp",s_boat:"/img/s_boat.webp",s_nile:"/img/s_nile.webp",s_marina:"/img/s_marina.webp",s_sea:"/img/s_sea.webp",s_gement:"/img/s_gement.webp",aqua:"/img/aqua.webp",jeep:"/img/jeep.webp",lantern:"/img/lantern.webp",snorkel:"/img/snorkel.webp",hero:"/img/hero.webp",cairo:"/img/cairo.webp",luxor:"/img/luxor.webp",aswan:"/img/aswan.webp",redsea:"/img/redsea.webp",dive:"/img/dive.webp",nile:"/img/nile.webp",balloon:"/img/balloon.webp",desert:"/img/desert.webp",siwa:"/img/siwa.webp",pyr:"/img/pyr.webp",alex:"/img/alex.webp",sinai:"/img/sinai.webp",sharm:"/img/sharm.webp",quad:"/img/quad.webp",mosque:"/img/mosque.webp",yacht:"/img/yacht.webp",car:"/img/car.webp",felucca:"/img/felucca.webp"};
 const IMGW={selfie:1000,s_pyrgroup:1000,s_gem:720,s_girls:720,s_boat:720,s_nile:720,s_marina:720,s_sea:720,s_gement:720,aqua:900,jeep:900,lantern:900,snorkel:900,hero:1000,cairo:900,luxor:900,aswan:900,redsea:900,dive:900,nile:900,balloon:900,desert:900,siwa:900,pyr:900,alex:900,sinai:900,sharm:900,quad:900,mosque:900,yacht:900,car:900,felucca:900};
-const WA="201098563744", MAIL="info@topagencytravel.com", CUR="$", CHILD_RATE=0.5;
+const WA="201098563744", MAIL="info@topagencytravel.com", CUR="€", CHILD_RATE=0.5;
 
 /* ===== Trips: edit prices and details here =====
-   Row: [id, dest, category, duration, image, priceUSD, EN title, AR title, EN place, AR place, EN length, AR length, [EN highlights], [AR highlights], {options}]
+   Row: [id, dest, category, duration, image, price in EUR, EN title, AR title, EN place, AR place, EN length, AR length, [EN highlights], [AR highlights], {options}]
    Prices are reference prices (from a competitor listing) — replace with the client's own. */
 const INC={
  day:{en:["Hotel pickup and drop-off","Professional tour guide","Air-conditioned transport"],ar:["استلام وتوصيل من الفندق","مرشد سياحي محترف","مواصلات مكيفة"]},
@@ -558,7 +558,7 @@ const ROWS=[
 ["tr-sharm","sharm","transfer","half","car",60,"Sharm El Sheikh Airport Transfer","توصيل مطار شرم الشيخ","Sharm El Sheikh Airport","مطار شرم الشيخ","One way","اتجاه واحد",["Driver waiting at arrivals","Flight tracking","Any hotel in Sharm"],["السائق في انتظارك بصالة الوصول","متابعة موعد الرحلة","لأي فندق في شرم الشيخ"],CAR],
 ["tr-alex","alexandria","transfer","half","car",40,"Alexandria Airport Transfer","توصيل مطار الإسكندرية","Alexandria Airport","مطار الإسكندرية","One way","اتجاه واحد",["Driver waiting at arrivals","Flight tracking","Any hotel in Alexandria"],["السائق في انتظارك بصالة الوصول","متابعة موعد الرحلة","لأي فندق في الإسكندرية"],CAR]
 ];
-const TRIPS=ROWS.map(r=>{const o=r[14]||{},inc=o.inc||INC[r[2]];return{id:r[0],dest:r[1],cat:r[2],dur:r[3],img:r[4],price:r[5],cur:o.cur||"$",usd:r[5]*(o.cur==="€"?1.08:1),unit:o.unit||"pp",tag:o.tag,
+const TRIPS=ROWS.map(r=>{const o=r[14]||{},inc=o.inc||INC[r[2]];return{id:r[0],dest:r[1],cat:r[2],dur:r[3],img:r[4],price:r[5],cur:"€",usd:r[5],unit:o.unit||"pp",tag:o.tag,
  en:{t:r[6],loc:r[8],len:r[10],hl:r[12],inc:inc.en,info:(o.info&&o.info.en)||[]},ar:{t:r[7],loc:r[9],len:r[11],hl:r[13],inc:inc.ar,info:(o.info&&o.info.ar)||[]}}});
 const DESTS=[{id:"cairo",img:"cairo"},{id:"alexandria",img:"alex"},{id:"luxor",img:"luxor"},{id:"aswan",img:"aswan"},{id:"hurghada",img:"redsea"},{id:"sharm",img:"sharm"},{id:"desert",img:"desert"}];
 
@@ -743,7 +743,7 @@ const keyOf=u=>{const m=/^\/img\/([a-z_0-9]+)\.webp$/.exec(u||"");return m&&IMGW
 const sset=u=>{const k=keyOf(u);return k?` srcset="${small(u)} 480w, ${u} ${IMGW[k]}w"`:""};
 const totalOf=t=>t.unit==="car"?t.price:t.price*S.a+t.price*CHILD_RATE*S.c;
 /* price filter: per-person prices compared in € (one currency); per-car prices are their own group */
-const eurOf=t=>t.cur==="€"?t.price:t.price/1.08;
+const eurOf=t=>t.price;
 const bucket=t=>t.unit==="car"?"car":(p=>p<30?"p1":p<100?"p2":p<=500?"p3":"p4")(eurOf(t));
 
 function fmtDate(v){if(!v)return"";const d=new Date(v+"T00:00:00");return d.toLocaleDateString(LOCALE[S.lang]||"en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric"})}
@@ -977,9 +977,9 @@ function applySheet(rows){
   if(String(r.active||"yes").trim().toLowerCase()==="no"){if(t)TRIPS.splice(TRIPS.indexOf(t),1);continue}
   if(!t){if(!r.title_en||r.price===""||isNaN(+r.price))continue;
    const c=INC[r.category]?r.category:"day";
-   t={id,dest:"hurghada",cat:c,dur:"day",img:"redsea",price:0,cur:"$",unit:"pp",tag:0,en:{t:"",loc:"",len:"",hl:[],inc:INC[c].en},ar:{t:"",loc:"",len:"",hl:[],inc:INC[c].ar},fromSheet:1};TRIPS.push(t)}
+   t={id,dest:"hurghada",cat:c,dur:"day",img:"redsea",price:0,cur:"€",unit:"pp",tag:0,en:{t:"",loc:"",len:"",hl:[],inc:INC[c].en},ar:{t:"",loc:"",len:"",hl:[],inc:INC[c].ar},fromSheet:1};TRIPS.push(t)}
   if(r.price!==""&&!isNaN(+r.price))t.price=+r.price;
-  if(r.currency)t.cur=String(r.currency).toUpperCase()==="EUR"?"€":"$";
+  t.cur="€"; /* every trip is priced in euro */
   if(r.unit==="car"||r.unit==="pp")t.unit=r.unit;
   t.tag=yes(r.popular);
   if(INC[r.category])t.cat=r.category;
@@ -994,7 +994,7 @@ function applySheet(rows){
   if(r.highlights_ar)t.ar.hl=String(r.highlights_ar).split("|").map(s=>s.trim()).filter(Boolean);
   if(t.fromSheet){if(r.category&&INC[r.category]){t.en.inc=INC[t.cat].en;t.ar.inc=INC[t.cat].ar}
    t.ar.t=t.ar.t||t.en.t;t.ar.loc=t.ar.loc||t.en.loc;t.ar.len=t.ar.len||t.en.len;if(!t.ar.hl.length)t.ar.hl=t.en.hl}
-  t.usd=t.price*(t.cur==="€"?1.08:1);
+  t.usd=t.price;
  }
 }
 try{const c=localStorage.getItem("tat-sheet");if(c)applySheet(JSON.parse(c))}catch(e){}
@@ -1005,7 +1005,7 @@ if(SHEET_API){fetch(SHEET_API+"?a=trips").then(r=>r.json()).then(j=>{if(!j||!Arr
  applySheet(j.trips);if(S.trip)S.trip=TRIPS.find(x=>x.id===S.trip.id)||S.trip;repaint()}).catch(()=>{})}
 function saveBooking(){
  if(!SHEET_API)return;const t=S.trip,v=i=>$(i).value.trim();
- const data={ref:S.ref,trip_id:t.id,trip:t.en.t,trip_date:v("dDate"),adults:S.a,children:S.c,total:cents(totalOf(t)),currency:t.cur==="€"?"EUR":"USD",
+ const data={ref:S.ref,trip_id:t.id,trip:t.en.t,trip_date:v("dDate"),adults:S.a,children:S.c,total:cents(totalOf(t)),currency:"EUR",
   name:v("dName"),phone:v("dPhone"),email:v("dEmail"),country:v("dCountry"),hotel:v("dHotel"),notes:[flightOf()?"Flight: "+flightOf():"",v("dNotes")].filter(Boolean).join(" · "),language:S.lang,website:v("dWeb")};
  try{fetch(SHEET_API,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data)})}catch(e){}
 }
