@@ -6,6 +6,7 @@
 <title>Top Agency Travel – Book Egypt Tours</title>
 <meta name="description" content="Day tours, sea trips, safaris, Nile cruises and airport transfers in Egypt with Top Agency Travel, Hurghada. Clear prices; our team confirms on WhatsApp.">
 <link rel="canonical" href="https://topagencytravel.com/">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <!--alt--><link rel="alternate" hreflang="en" href="https://topagencytravel.com/"><link rel="alternate" hreflang="ar" href="https://topagencytravel.com/ar"><link rel="alternate" hreflang="de" href="https://topagencytravel.com/de"><link rel="alternate" hreflang="fr" href="https://topagencytravel.com/fr"><link rel="alternate" hreflang="ru" href="https://topagencytravel.com/ru"><link rel="alternate" hreflang="zh" href="https://topagencytravel.com/zh"><link rel="alternate" hreflang="x-default" href="https://topagencytravel.com/"><!--/alt-->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Top Agency Travel">
@@ -222,9 +223,12 @@ html[dir="rtl"] .flip{transform:scaleX(-1)}
 .note{display:flex;gap:8px;align-items:flex-start;background:#EAF6EF;color:#14532D;border-radius:8px;padding:10px 12px;font-size:14px;margin-top:12px}
 .note svg{width:18px;height:18px;flex:none;margin-top:2px}
 .mbar{display:none}
+.hp{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.txw .card-mid,.txw .trip-title,.txw #bHl,.txw #bInc,.txw #bInfo,.txw .mini{visibility:hidden}
 @media(max-width:900px){
   .summary{position:static}
   .summary .btn-go{display:none}
+  body.bookv footer{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
   .mbar{display:flex;position:fixed;inset:auto 0 0 0;z-index:45;background:#fff;border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));align-items:center;justify-content:space-between;gap:12px;box-shadow:0 -6px 20px rgba(0,0,0,.08)}
   .mbar small{display:block;color:var(--muted);font-size:12px}
   .mbar b{font-size:20px;color:var(--navy)}
@@ -292,7 +296,8 @@ footer a{color:#fff}
 </nav>
 
 <!-- PAGE 1: search & results -->
-<main id="v-results">
+<main id="main">
+<div id="v-results">
  <section class="hero"><div class="story" id="story" aria-hidden="true"></div><div class="bars" id="bars" aria-hidden="true"></div>
   <div class="wrap">
    <h1 data-t="heroTitle">Find and book your trip in Egypt</h1>
@@ -305,7 +310,7 @@ footer a{color:#fff}
    <div class="fld"><svg><use href="#i-pin"/></svg><label for="sDest" data-t="whereTo">Where to?</label><select id="sDest"></select></div>
    <div class="fld"><svg><use href="#i-cal"/></svg><label for="sDate" data-t="date">Date</label><input type="date" id="sDate"></div>
    <div class="fld" id="paxFld"><svg><use href="#i-user"/></svg><label for="paxBtn" data-t="travelers">Travelers</label>
-    <button type="button" class="pax-btn" id="paxBtn" aria-expanded="false" aria-controls="paxPop"></button>
+    <button type="button" class="pax-btn" id="paxBtn" aria-expanded="false" aria-controls="paxPop">2 adults</button>
     <div class="pax-pop hide" id="paxPop">
      <div class="stepper"><div><b data-t="adults">Adults</b><small data-t="adultsAge">12+ years</small></div><div class="ctr"><button type="button" data-pax="a-" aria-label="−">−</button><span id="pa"></span><button type="button" data-pax="a+" aria-label="+">+</button></div></div>
      <div class="stepper"><div><b data-t="children">Children</b><small data-t="childAge">4–11 years</small></div><div class="ctr"><button type="button" data-pax="c-" aria-label="−">−</button><span id="pc"></span><button type="button" data-pax="c+" aria-label="+">+</button></div></div>
@@ -330,7 +335,7 @@ footer a{color:#fff}
    <fieldset id="fPrice"><legend data-t="price">Price per person</legend></fieldset>
   </details>
   <div>
-   <div class="res-top"><h2 id="resCount"></h2>
+   <div class="res-top"><h2 id="resCount">Trips</h2>
     <label><span class="hide" data-t="sortBy">Sort by</span><select id="sort"></select></label>
    </div>
    <p class="res-note" data-t="resNote">Our team confirms availability and pickup time on WhatsApp.</p>
@@ -349,16 +354,16 @@ footer a{color:#fff}
   <a href="https://www.tripadvisor.com/Attraction_Review-g297549-d16698619-Reviews-Top_Agency_Travel-Hurghada_Red_Sea_and_Sinai.html">Tripadvisor</a>
   <a href="https://www.facebook.com/TopAgencyTravelEgypt">Facebook</a>
  </div></section>
-</main>
+</div>
 
 <!-- PAGE 2: trip + details -->
-<main id="v-book" class="hide">
+<div id="v-book" class="hide">
  <div class="wrap">
   <button class="back" type="button" data-go="results"><svg class="flip"><use href="#i-back"/></svg><span data-t="backResults">Back to results</span></button>
   <div class="book-grid">
    <div>
-    <div class="trip-hero" id="bHero"><img id="bImg" alt=""><button type="button" class="hnav prev" id="bPrev" aria-label="Previous photo">&lsaquo;</button><button type="button" class="hnav next" id="bNext" aria-label="Next photo">&rsaquo;</button><div class="hdots" id="bDots"></div></div>
-    <div class="trip-title"><h1 id="bTitle"></h1><div class="meta" id="bMeta"></div></div>
+    <div class="trip-hero" id="bHero"><img id="bImg" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><button type="button" class="hnav prev" id="bPrev" aria-label="Previous photo">&lsaquo;</button><button type="button" class="hnav next" id="bNext" aria-label="Next photo">&rsaquo;</button><div class="hdots" id="bDots"></div></div>
+    <div class="trip-title"><h1 id="bTitle">Trip</h1><div class="meta" id="bMeta"></div></div>
     <div class="panel two">
      <div><h2 data-t="highlights">Highlights</h2><ul class="list ok" id="bHl"></ul></div>
      <div><h2 data-t="included">Included</h2><ul class="list ok" id="bInc"></ul></div>
@@ -372,13 +377,16 @@ footer a{color:#fff}
        <div class="stepper" style="padding:2px 0"><div><b data-t="adults">Adults</b><small data-t="adultsAge">12+ years</small></div><div class="ctr"><button type="button" data-pax="a-" aria-label="−">−</button><span id="pa2"></span><button type="button" data-pax="a+" aria-label="+">+</button></div></div>
        <div class="stepper" style="padding:2px 0"><div><b data-t="children">Children</b><small id="bChildAge">4–11 years</small></div><div class="ctr"><button type="button" data-pax="c-" aria-label="−">−</button><span id="pc2"></span><button type="button" data-pax="c+" aria-label="+">+</button></div></div>
       </div>
-      <div class="f" id="f-name"><label for="dName"><span data-t="fullName">Full name</span> <i>*</i></label><input id="dName" autocomplete="name" required><div class="msg" data-t="errName">Enter your full name.</div></div>
-      <div class="f" id="f-country"><label for="dCountry" data-t="country">Country</label><input id="dCountry" autocomplete="country-name"></div>
+      <div class="f" id="f-name"><label for="dName"><span data-t="fullName">Full name</span> <i>*</i></label><input id="dName" type="text" autocomplete="name" required><div class="msg" data-t="errName">Enter your full name.</div></div>
+      <div class="f" id="f-country"><label for="dCountry" data-t="country">Country</label><input id="dCountry" type="text" autocomplete="country-name"></div>
       <div class="f" id="f-phone"><label for="dPhone"><span data-t="phone">Phone / WhatsApp</span> <i>*</i></label><input id="dPhone" type="tel" dir="ltr" autocomplete="tel" placeholder="+20 100 000 0000" required><div class="msg" data-t="errPhone">Enter a phone number with country code.</div></div>
       <div class="f" id="f-email"><label for="dEmail"><span data-t="email">Email</span> <i>*</i></label><input id="dEmail" type="email" dir="ltr" autocomplete="email" required><div class="msg" data-t="errEmail">Enter a valid email address.</div></div>
-      <div class="f full"><label for="dHotel" data-t="hotel">Hotel name (for pickup)</label><input id="dHotel"></div>
+      <div class="f full"><label for="dHotel" data-t="hotel">Hotel name (for pickup)</label><input id="dHotel" type="text"></div>
+      <div class="f full hide" id="f-flight"><label for="dFlight" data-t="flightF">Flight number and arrival time</label><input id="dFlight" type="text" dir="ltr" placeholder="MS 123 · 14:30"></div>
       <div class="f full"><label for="dNotes" data-t="notes">Special requests</label><textarea id="dNotes"></textarea></div>
      </div>
+     <div class="hp" aria-hidden="true"><label for="dWeb">Website</label><input id="dWeb" type="text" tabindex="-1" autocomplete="off"></div>
+     <button type="submit" class="hide">Continue</button>
     </form>
    </div>
    <aside class="panel summary">
@@ -391,15 +399,15 @@ footer a{color:#fff}
   </div>
  </div>
  <div class="mbar"><div><small data-t="total">Total</small><b id="mTotal"></b></div><button type="button" class="btn btn-blue" data-act="toConfirm"><span data-t="continue">Continue</span></button></div>
-</main>
+</div>
 
 <!-- PAGE 3: confirm -->
-<main id="v-confirm" class="hide">
+<div id="v-confirm" class="hide">
  <div class="wrap conf">
   <button class="back" type="button" data-go="book"><svg class="flip"><use href="#i-back"/></svg><span data-t="editDetails">Edit details</span></button>
   <div class="conf-head"><span class="ic"><svg><use href="#i-check"/></svg></span><div><h1 data-t="confTitle">Review and send your booking</h1><p><span data-t="refLbl">Booking reference</span> <span class="ref" id="cRef"></span></p></div></div>
   <div class="panel">
-   <div class="mini"><img id="cImg" alt=""><div><b id="cTitle"></b><span class="meta" id="cMeta"></span></div></div>
+   <div class="mini"><img id="cImg" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><div><b id="cTitle"></b><span class="meta" id="cMeta"></span></div></div>
    <dl class="dl" id="cDl"></dl>
   </div>
   <div class="panel">
@@ -411,13 +419,14 @@ footer a{color:#fff}
    <p class="small"><span data-t="orContact">Or contact us:</span> <span dir="ltr">+20 109 856 3744</span> · <span>info@topagencytravel.com</span></p>
   </div>
  </div>
+</div>
 </main>
 
 <footer><div class="wrap">
  <span>© 2026 Top Agency Travel</span>
  <span dir="ltr">WhatsApp +20 109 856 3744 · +20 65 345 1059</span>
  <span data-t="addr">Sheraton Street, behind Abu Ashara Market (building with the mosque), Hurghada</span>
- <a href="https://www.topagencytravel.com">topagencytravel.com</a>
+ <a href="https://topagencytravel.com/">topagencytravel.com</a>
 </div></footer>
 
 <script>
@@ -460,7 +469,7 @@ const ROWS=[
 ["ta-intro-dive","hurghada","sea","day","dive",20,"Intro Diving & Snorkeling with Lunch","غطس تجريبي وسنوركلينج مع الغداء","Hurghada","الغردقة","6 hours","6 ساعات",["One intro dive","Snorkeling with dive guides","Coral reefs and fish"],["غطسة تجريبية","سنوركلينج مع مرشدين","شعاب مرجانية وأسماك"],{cur:"€",inc:{en:["Hotel pickup and drop-off","Intro dive","Lunch on board"],ar:["استلام وتوصيل من الفندق","غطسة تجريبية","غداء على المركب"]}}],
 ["ta-full-dive","hurghada","sea","day","dive",55,"Full-Day Scuba Diving Discovery","يوم كامل لاكتشاف الغطس","Hurghada","الغردقة","7 hours","7 ساعات",["Two dives up to 10 meters","Basics with a professional instructor","Marine life and reefs"],["غطستان حتى عمق 10 أمتار","الأساسيات مع مدرب محترف","الحياة البحرية والشعاب"],{cur:"€",inc:{en:["Instructor and equipment","Lunch and soft drinks","Hotel pickup and drop-off"],ar:["مدرب ومعدات","غداء ومشروبات","استلام وتوصيل من الفندق"]}}],
 ["ta-pro-dive","hurghada","sea","day","dive",53,"Open Water Diving for Certified Divers","غطس في المياه المفتوحة للغواصين المعتمدين","Hurghada","الغردقة","8 hours","8 ساعات",["Two dive sites","Red Sea cruise","Swimming and snorkeling"],["موقعان للغطس","رحلة في البحر الأحمر","سباحة وسنوركلينج"],{cur:"€",inc:{en:["Air-conditioned transfers","Tank and weights","Lunch and soft drinks"],ar:["انتقالات مكيفة","أنبوبة وأوزان","غداء ومشروبات"]}}],
-["ta-shore-dive","hurghada","sea","half","dive",33,"Shore Diving","غطس من الشاطئ","Hurghada","الغردقة","3–6 hours","3–6 ساعات",["House reef shore dives","Professional instructors","Morning or afternoon"],["غطس من الشاطئ على الشعاب","مدربون محترفون","صباحًا أو بعد الظهر"],{cur:"€",inc:{en:["Diving instructor","Tank, weights and equipment","Hotel pickup and drop-off"],ar:["مدرب غطس","أنبوبة وأوزان ومعدات","استلام وتوصيل من الفندق"]}}],
+["ta-shore-dive","hurghada","sea","day","dive",33,"Shore Diving","غطس من الشاطئ","Hurghada","الغردقة","3–6 hours","3–6 ساعات",["House reef shore dives","Professional instructors","Morning or afternoon"],["غطس من الشاطئ على الشعاب","مدربون محترفون","صباحًا أو بعد الظهر"],{cur:"€",inc:{en:["Diving instructor","Tank, weights and equipment","Hotel pickup and drop-off"],ar:["مدرب غطس","أنبوبة وأوزان ومعدات","استلام وتوصيل من الفندق"]}}],
 ["ta-gouna-dive","hurghada","sea","day","dive",27,"El Gouna Diving or Snorkeling, 2 Spots","غطس أو سنوركلينج في الجونة، موقعان","El Gouna","الجونة","7 hours","7 ساعات",["Two top Red Sea spots","Experienced dive guides","Lunch and unlimited drinks on board"],["موقعان من أجمل مواقع البحر الأحمر","مرشدو غطس متمرسون","غداء ومشروبات بلا حدود على المركب"],{cur:"€",inc:{en:["Hotel pickup in El Gouna","Diving or snorkeling equipment","Buffet lunch and drinks"],ar:["استلام من الفندق في الجونة","معدات الغطس أو السنوركلينج","غداء بوفيه ومشروبات"]}}],
 ["ta-padi","hurghada","sea","multi","dive",300,"3-Day PADI Open Water Course","كورس PADI Open Water لمدة 3 أيام","Hurghada","الغردقة","3 days","3 أيام",["Scuba diving basics","Underwater signals","Dives down to 18 meters"],["أساسيات الغطس","إشارات تحت الماء","غطس حتى عمق 18 مترًا"],{cur:"€",inc:{en:["Certified PADI instructor","2 boat dives per day with all equipment","Lunch and drinks"],ar:["مدرب PADI معتمد","غطستان يوميًا من المركب بكل المعدات","غداء ومشروبات"]}}],
 ["ta-parasailing","hurghada","sea","half","redsea",20,"Parasailing in Hurghada","الباراشوت البحري في الغردقة","Hurghada","الغردقة","1 hour","ساعة",["Panoramic views of the Red Sea","12–15 minute flight","Take off and land on the boat"],["إطلالة بانورامية على البحر الأحمر","طيران 12–15 دقيقة","إقلاع وهبوط على المركب"],{cur:"€",inc:{en:["Air-conditioned transfers","Parasailing flight","Drinks"],ar:["انتقالات مكيفة","رحلة الباراشوت","مشروبات"]}}],
@@ -483,8 +492,8 @@ const ROWS=[
 ["luxor-from-cairo","cairo","day","day","luxor",330,"Luxor Day Trip from Cairo by Flight","رحلة يوم إلى الأقصر من القاهرة بالطيران","From Cairo","من القاهرة","10–12 hours","10–12 ساعة",["Karnak Temple","Valley of the Kings","Hatshepsut Temple and Colossi of Memnon"],["معبد الكرنك","وادي الملوك","معبد حتشبسوت وتمثالا ممنون"],FLY],
 ["alex-from-cairo","alexandria","day","day","alex",80,"Alexandria Day Trip from Cairo","رحلة يوم إلى الإسكندرية من القاهرة","From Cairo","من القاهرة","12–14 hours","12–14 ساعة",["Catacombs of Kom El Shoqafa","Pompey's Pillar","Library of Alexandria"],["مقابر كوم الشقافة","عمود السواري","مكتبة الإسكندرية"]],
 /* ---- Alexandria ---- */
-["alex-museum","alexandria","day","half","alex",70,"Alexandria & the Greco-Roman Museum","الإسكندرية والمتحف اليوناني الروماني","Alexandria","الإسكندرية","5–6 hours","5–6 ساعات",["Greco-Roman Museum","Bibliotheca Alexandrina","Qaitbay Citadel and the Corniche"],["المتحف اليوناني الروماني","مكتبة الإسكندرية","قلعة قايتباي والكورنيش"]],
-["alex-local","alexandria","day","half","alex",55,"Alexandria Like a Local","الإسكندرية مثل أهلها","Alexandria","الإسكندرية","5–6 hours","5–6 ساعات",["Library of Alexandria","St. Mark's Church","Roman Amphitheatre"],["مكتبة الإسكندرية","كنيسة القديس مرقس","المسرح الروماني"]],
+["alex-museum","alexandria","day","day","alex",70,"Alexandria & the Greco-Roman Museum","الإسكندرية والمتحف اليوناني الروماني","Alexandria","الإسكندرية","5–6 hours","5–6 ساعات",["Greco-Roman Museum","Bibliotheca Alexandrina","Qaitbay Citadel and the Corniche"],["المتحف اليوناني الروماني","مكتبة الإسكندرية","قلعة قايتباي والكورنيش"]],
+["alex-local","alexandria","day","day","alex",55,"Alexandria Like a Local","الإسكندرية مثل أهلها","Alexandria","الإسكندرية","5–6 hours","5–6 ساعات",["Library of Alexandria","St. Mark's Church","Roman Amphitheatre"],["مكتبة الإسكندرية","كنيسة القديس مرقس","المسرح الروماني"]],
 ["alex-food","alexandria","day","half","alex",20,"Alexandria Food Tour","جولة أكلات الإسكندرية","Alexandria","الإسكندرية","3–4 hours","3–4 ساعات",["Local markets","Street food tastings","Old city cafés"],["الأسواق الشعبية","تذوق أكلات الشارع","مقاهي المدينة القديمة"]],
 ["alex-alamein-4d","alexandria","package","multi","alex",535,"4-Day Alexandria & El Alamein Package","باقة الإسكندرية والعلمين 4 أيام","Alexandria, El Alamein","الإسكندرية، العلمين","4 days","4 أيام",["Alexandria's landmarks","El Alamein war memorials","Mediterranean coast"],["معالم الإسكندرية","نصب العلمين التذكارية","ساحل البحر المتوسط"]],
 /* ---- Luxor ---- */
@@ -570,7 +579,7 @@ en:{dir:"ltr",lang:"العربية",help:"Help",findUs:"Find us on",addr:"Sherat
  priceSummary:"Price summary",total:"Total",noPay:"No payment now. Our team confirms your booking on WhatsApp.",continue:"Continue",
  editDetails:"Edit details",confTitle:"Review and send your booking",refLbl:"Booking reference",sendWa:"Confirm booking on WhatsApp",sendMail:"Send by email instead",
  confNote:"Your booking details are filled in for you. Press send in WhatsApp, and our team replies to confirm availability and pickup time.",orContact:"Or contact us:",
- lbl:{trip:"Trip",date:"Date",travelers:"Travelers",name:"Name",phone:"Phone",email:"Email",country:"Country",hotel:"Hotel",notes:"Requests",total:"Total"},
+ flightF:"Flight number and arrival time",lbl:{flight:"Flight",code:"Code",trip:"Trip",date:"Date",travelers:"Travelers",name:"Name",phone:"Phone",email:"Email",country:"Country",hotel:"Hotel",notes:"Requests",total:"Total"},
  paxTxt:(a,c)=>a+(a===1?" adult":" adults")+(c?" · "+c+(c===1?" child":" children"):""),
  rowA:(a,p)=>a+" × adult ("+p+")",rowC:(c,p)=>c+" × child ("+p+")",
  waHelp:"Hello Top Agency Travel, I need help planning a trip.",waHead:"New booking request",mailSubj:"Booking request"},
@@ -590,7 +599,7 @@ ar:{dir:"rtl",lang:"English",help:"مساعدة",findUs:"تابعنا على",ad
  priceSummary:"ملخص السعر",total:"الإجمالي",noPay:"لا دفع الآن. فريقنا يؤكد حجزك على واتساب.",continue:"متابعة",
  editDetails:"تعديل البيانات",confTitle:"راجع حجزك وأرسله",refLbl:"رقم الحجز",sendWa:"أكّد الحجز على واتساب",sendMail:"أرسل بالبريد بدلًا من ذلك",
  confNote:"بيانات الحجز مكتوبة جاهزة. اضغط إرسال في واتساب، وفريقنا يرد عليك لتأكيد الموعد ووقت الاستلام.",orContact:"أو تواصل معنا:",
- lbl:{trip:"الرحلة",date:"التاريخ",travelers:"المسافرون",name:"الاسم",phone:"الهاتف",email:"البريد",country:"الدولة",hotel:"الفندق",notes:"طلبات",total:"الإجمالي"},
+ flightF:"رقم الرحلة وميعاد الوصول",lbl:{flight:"رقم الرحلة",code:"Code",trip:"الرحلة",date:"التاريخ",travelers:"المسافرون",name:"الاسم",phone:"الهاتف",email:"البريد",country:"الدولة",hotel:"الفندق",notes:"طلبات",total:"الإجمالي"},
  paxTxt:(a,c)=>a+" بالغ"+(c?" · "+c+" طفل":""),
  rowA:(a,p)=>a+" × بالغ ("+p+")",rowC:(c,p)=>c+" × طفل ("+p+")",
  waHelp:"مرحبًا Top Agency Travel، أحتاج مساعدة في تخطيط رحلة.",waHead:"طلب حجز جديد",mailSubj:"طلب حجز"}
@@ -612,7 +621,7 @@ T.de={dir:"ltr",lang:"Deutsch",help:"Hilfe",findUs:"Finden Sie uns auf",addr:"Sh
  priceSummary:"Preisübersicht",total:"Gesamt",noPay:"Jetzt keine Zahlung. Unser Team bestätigt Ihre Buchung per WhatsApp.",continue:"Weiter",
  editDetails:"Daten ändern",confTitle:"Buchung prüfen und senden",refLbl:"Buchungsnummer",sendWa:"Buchung per WhatsApp bestätigen",sendMail:"Stattdessen per E-Mail senden",
  confNote:"Ihre Buchungsdaten sind bereits ausgefüllt. Tippen Sie in WhatsApp auf Senden, und unser Team bestätigt Verfügbarkeit und Abholzeit.",orContact:"Oder kontaktieren Sie uns:",
- lbl:{trip:"Reise",date:"Datum",travelers:"Reisende",name:"Name",phone:"Telefon",email:"E-Mail",country:"Land",hotel:"Hotel",notes:"Wünsche",total:"Gesamt"},
+ flightF:"Flugnummer und Ankunftszeit",lbl:{flight:"Flug",code:"Code",trip:"Reise",date:"Datum",travelers:"Reisende",name:"Name",phone:"Telefon",email:"E-Mail",country:"Land",hotel:"Hotel",notes:"Wünsche",total:"Gesamt"},
  paxTxt:(a,c)=>a+(a===1?" Erwachsener":" Erwachsene")+(c?" · "+c+(c===1?" Kind":" Kinder"):""),
  rowA:(a,p)=>a+" × Erwachsener ("+p+")",rowC:(c,p)=>c+" × Kind ("+p+")",
  waHelp:"Hallo Top Agency Travel, ich brauche Hilfe bei der Planung einer Reise.",waHead:"Neue Buchungsanfrage",mailSubj:"Buchungsanfrage"};
@@ -633,7 +642,7 @@ T.fr={dir:"ltr",lang:"Français",help:"Aide",findUs:"Retrouvez-nous sur",addr:"S
  priceSummary:"Récapitulatif du prix",total:"Total",noPay:"Aucun paiement maintenant. Notre équipe confirme votre réservation sur WhatsApp.",continue:"Continuer",
  editDetails:"Modifier",confTitle:"Vérifiez et envoyez votre réservation",refLbl:"Référence de réservation",sendWa:"Confirmer sur WhatsApp",sendMail:"Envoyer plutôt par e-mail",
  confNote:"Les détails de votre réservation sont déjà remplis. Appuyez sur envoyer dans WhatsApp, et notre équipe confirme la disponibilité et l'heure de prise en charge.",orContact:"Ou contactez-nous :",
- lbl:{trip:"Excursion",date:"Date",travelers:"Voyageurs",name:"Nom",phone:"Téléphone",email:"E-mail",country:"Pays",hotel:"Hôtel",notes:"Demandes",total:"Total"},
+ flightF:"Numéro de vol et heure d'arrivée",lbl:{flight:"Vol",code:"Code",trip:"Excursion",date:"Date",travelers:"Voyageurs",name:"Nom",phone:"Téléphone",email:"E-mail",country:"Pays",hotel:"Hôtel",notes:"Demandes",total:"Total"},
  paxTxt:(a,c)=>a+(a===1?" adulte":" adultes")+(c?" · "+c+(c===1?" enfant":" enfants"):""),
  rowA:(a,p)=>a+" × adulte ("+p+")",rowC:(c,p)=>c+" × enfant ("+p+")",
  waHelp:"Bonjour Top Agency Travel, j'ai besoin d'aide pour organiser un voyage.",waHead:"Nouvelle demande de réservation",mailSubj:"Demande de réservation"};
@@ -654,8 +663,8 @@ T.ru={dir:"ltr",lang:"Русский",help:"Помощь",findUs:"Мы на",add
  priceSummary:"Стоимость",total:"Итого",noPay:"Оплата сейчас не нужна. Наша команда подтвердит бронь в WhatsApp.",continue:"Продолжить",
  editDetails:"Изменить данные",confTitle:"Проверьте и отправьте бронь",refLbl:"Номер брони",sendWa:"Подтвердить в WhatsApp",sendMail:"Отправить по эл. почте",
  confNote:"Данные брони уже заполнены. Нажмите «Отправить» в WhatsApp, и наша команда подтвердит наличие мест и время трансфера.",orContact:"Или свяжитесь с нами:",
- lbl:{trip:"Экскурсия",date:"Дата",travelers:"Путешественники",name:"Имя",phone:"Телефон",email:"Эл. почта",country:"Страна",hotel:"Отель",notes:"Пожелания",total:"Итого"},
- paxTxt:(a,c)=>"Взрослых: "+a+(c?" · детей: "+c:""),
+ flightF:"Номер рейса и время прилёта",lbl:{flight:"Рейс",code:"Code",trip:"Экскурсия",date:"Дата",travelers:"Путешественники",name:"Имя",phone:"Телефон",email:"Эл. почта",country:"Страна",hotel:"Отель",notes:"Пожелания",total:"Итого"},
+ paxTxt:(a,c)=>{const f=(n,o,f2,f5)=>{const m=n%10,h=n%100;return n+" "+(m===1&&h!==11?o:m>=2&&m<=4&&(h<12||h>14)?f2:f5)};return f(a,"взрослый","взрослых","взрослых")+(c?" · "+f(c,"ребёнок","ребёнка","детей"):"")},
  rowA:(a,p)=>a+" × взрослый ("+p+")",rowC:(c,p)=>c+" × ребёнок ("+p+")",
  waHelp:"Здравствуйте, Top Agency Travel! Мне нужна помощь в планировании поездки.",waHead:"Новая заявка на бронирование",mailSubj:"Заявка на бронирование"};
 
@@ -675,7 +684,7 @@ T.zh={dir:"ltr",lang:"中文",help:"帮助",findUs:"关注我们",addr:"赫尔�
  priceSummary:"价格明细",total:"总价",noPay:"现在无需付款。我们的团队会通过 WhatsApp 确认您的预订。",continue:"继续",
  editDetails:"修改信息",confTitle:"核对并发送预订",refLbl:"预订编号",sendWa:"通过 WhatsApp 确认预订",sendMail:"改用电子邮件发送",
  confNote:"预订信息已自动填写。在 WhatsApp 中点击发送，我们的团队会回复确认名额和接送时间。",orContact:"或联系我们：",
- lbl:{trip:"行程",date:"日期",travelers:"人数",name:"姓名",phone:"电话",email:"邮箱",country:"国家",hotel:"酒店",notes:"要求",total:"总价"},
+ flightF:"航班号和到达时间",lbl:{flight:"航班",code:"Code",trip:"行程",date:"日期",travelers:"人数",name:"姓名",phone:"电话",email:"邮箱",country:"国家",hotel:"酒店",notes:"要求",total:"总价"},
  paxTxt:(a,c)=>a+" 位成人"+(c?" · "+c+" 位儿童":""),
  rowA:(a,p)=>a+" × 成人（"+p+"）",rowC:(c,p)=>c+" × 儿童（"+p+"）",
  waHelp:"您好 Top Agency Travel，我需要帮助规划行程。",waHead:"新的预订请求",mailSubj:"预订请求"};
@@ -689,9 +698,10 @@ const SHEET_API="/api/sheet";
 
 /* auto-translation of trip details for de/fr/ru/zh (cached in the browser) */
 const TX={};
-LANGS.slice(2).forEach(l=>{try{TX[l]=JSON.parse(localStorage.getItem("tat-tx-"+l)||"{}")}catch(e){TX[l]={}}});
-let txQueue=new Set(),txTimer=null,txBusy=false;
-function tx(s){if(!s)return s;const m=TX[S.lang];if(!m)return s;if(m[s])return m[s];txQueue.add(s);if(!txTimer)txTimer=setTimeout(runTx,60);return s}
+LANGS.slice(2).forEach(l=>{try{TX[l]=JSON.parse(localStorage.getItem("tat-tx-"+l)||"{}");for(const k in TX[l])if(TX[l][k]===k&&/[a-z]{3}/i.test(k))delete TX[l][k]}catch(e){TX[l]={}}});
+let txQueue=new Set(),txTimer=null,txBusy=false;const TXF=new Set();/* strings that failed this visit: shown in English, tried again next visit */
+const txWait=on=>{document.documentElement.classList.toggle("txw",on);clearTimeout(txWait.t);if(on)txWait.t=setTimeout(()=>txWait(false),2500)};
+function tx(s){if(!s)return s;const m=TX[S.lang];if(!m)return s;if(m[s])return m[s];if(TXF.has(S.lang+"\n"+s))return s;txQueue.add(s);if(!txTimer){txTimer=setTimeout(runTx,60);if(!txBusy)txWait(true)}return s}
 async function runTx(){
  txTimer=null;if(txBusy||!txQueue.size)return;txBusy=true;
  const lang=S.lang,list=[...txQueue].filter(s=>!TX[lang][s]);txQueue.clear();
@@ -704,25 +714,26 @@ async function runTx(){
    const r=await fetch("https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl="+(lang==="zh"?"zh-CN":lang)+"&dt=t&q="+encodeURIComponent(c.join("\n")));
    const j=await r.json();const out=j[0].map(p=>p[0]).join("").split("\n");
    if(out.length===c.length){c.forEach((s,i)=>{TX[lang][s]=out[i].trim()});got=true}
-   else c.forEach(s=>{TX[lang][s]=s});
-  }catch(e){c.forEach(s=>{TX[lang][s]=s})}
+   else c.forEach(s=>TXF.add(lang+"\n"+s));
+  }catch(e){c.forEach(s=>TXF.add(lang+"\n"+s))}
  }
  try{localStorage.setItem("tat-tx-"+lang,JSON.stringify(TX[lang]))}catch(e){}
  txBusy=false;
- if(got&&S.lang===lang)repaint();
- if(txQueue.size)runTx();
+ if(S.lang===lang)repaint();
+ if(txQueue.size)runTx();else txWait(false);
 }
 
 /* ===== state ===== */
 const S={lang:"en",dest:"",date:"",a:2,c:0,cats:new Set(),durs:new Set(),prices:new Set(),shown:12,sort:"low",trip:null,ref:""};
 {const m=/^\/(ar|de|fr|ru|zh)(?=\/|$)/.exec(location.pathname);
- if(m)S.lang=m[1];else try{const l=localStorage.getItem("tat-lang");if(LANGS.includes(l)&&l!=="en"){S.lang=l;history.replaceState(null,"",(location.pathname==="/"?"/"+l:"/"+l+location.pathname)+location.hash)}}catch(e){}}
+ if(m)S.lang=m[1];else try{const l=localStorage.getItem("tat-lang");if(LANGS.includes(l)&&l!=="en"&&location.pathname==="/"){S.lang=l;history.replaceState(null,"","/"+l+location.hash)}}catch(e){}}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const L=()=>T[S.lang];
 const money=(c,n)=>{n=Math.round(n*100)/100;return(c||CUR)+n.toLocaleString("en-US",Number.isInteger(n)?{}:{minimumFractionDigits:2,maximumFractionDigits:2})};
 const cents=n=>Math.round(n*100)/100;
-const tomorrow=(()=>{const d=new Date();d.setDate(d.getDate()+1);return d.toISOString().slice(0,10)})();
+/* tomorrow by Egypt's clock (the team works on Cairo time), whatever the visitor's time zone */
+const tomorrow=(()=>{try{return new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Cairo",year:"numeric",month:"2-digit",day:"2-digit"}).format(Date.now()+864e5)}catch(e){const d=new Date();d.setDate(d.getDate()+1);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}})();
 const wa=t=>"https://wa.me/"+WA+"?text="+encodeURIComponent(t);
 const tr=t=>{if(S.lang==="en"||S.lang==="ar")return t[S.lang];const e=t.en;return{t:tx(e.t),loc:tx(e.loc),len:tx(e.len),hl:e.hl.map(tx),inc:e.inc.map(tx),info:(e.info||[]).map(tx)}};
 const imgOf=t=>IMG[t.img]||(/^(https?:\/\/|\/api\/sheet\?photo=)/.test(t.img||"")?t.img:IMG.redsea);
@@ -821,7 +832,7 @@ function paintBook(){
  const info=x.info||[];$("bInfoP").classList.toggle("hide",!info.length);
  $("bInfo").innerHTML=info.map(i=>`<li><svg><use href="#i-check"/></svg>${esc(i)}</li>`).join("");
  /* per-car price: no child discount text, and a note that the team confirms the vehicle */
- const isCar=t.unit==="car";$("bChildAge").textContent=isCar?d.childAge.split(" · ")[0]:d.childAge;$("carNote").classList.toggle("hide",!isCar);
+ const isCar=t.unit==="car";$("bChildAge").textContent=isCar?d.childAge.split(" · ")[0]:d.childAge;$("carNote").classList.toggle("hide",!isCar);$("f-flight").classList.toggle("hide",t.cat!=="transfer");
  if(S.date&&!$("dDate").value)$("dDate").value=S.date;
  paintSummary();
 }
@@ -844,11 +855,13 @@ function validate(){
 }
 
 /* ===== page 3 ===== */
+const flightOf=()=>S.trip&&S.trip.cat==="transfer"?$("dFlight").value.trim():"";
 function bookingText(){
  const t=S.trip,d=L(),b=d.lbl,v=i=>$(i).value.trim();
- const lines=[d.waHead+" "+S.ref,"",b.trip+": "+tr(t).t,b.date+": "+fmtDate(v("dDate")),b.travelers+": "+d.paxTxt(S.a,S.c),b.total+": "+money(t.cur,totalOf(t)),"",b.name+": "+v("dName"),b.phone+": "+v("dPhone"),b.email+": "+v("dEmail")];
+ const lines=[d.waHead+" "+S.ref,"",b.trip+": "+tr(t).t+(S.lang!=="en"&&tr(t).t!==t.en.t?" ("+t.en.t+")":""),b.code+": "+t.id,b.date+": "+fmtDate(v("dDate")),b.travelers+": "+d.paxTxt(S.a,S.c),b.total+": "+money(t.cur,totalOf(t)),"",b.name+": "+v("dName"),b.phone+": "+v("dPhone"),b.email+": "+v("dEmail")];
  if(v("dCountry"))lines.push(b.country+": "+v("dCountry"));
  if(v("dHotel"))lines.push(b.hotel+": "+v("dHotel"));
+ if(flightOf())lines.push(b.flight+": "+flightOf());
  if(v("dNotes"))lines.push(b.notes+": "+v("dNotes"));
  return lines.join("\n");
 }
@@ -857,7 +870,7 @@ function paintConfirm(){
  $("cRef").textContent=S.ref;$("cImg").src=small(imgOf(t));$("cTitle").textContent=x.t;
  $("cMeta").innerHTML=`<span><svg><use href="#i-pin"/></svg>${esc(x.loc)}</span><span><svg><use href="#i-clock"/></svg>${esc(x.len)}</span>`;
  const rows=[[b.date,fmtDate(v("dDate"))],[b.travelers,d.paxTxt(S.a,S.c)],[b.name,v("dName")],[b.phone,v("dPhone"),1],[b.email,v("dEmail"),1]];
- if(v("dCountry"))rows.push([b.country,v("dCountry")]);if(v("dHotel"))rows.push([b.hotel,v("dHotel")]);if(v("dNotes"))rows.push([b.notes,v("dNotes")]);
+ if(v("dCountry"))rows.push([b.country,v("dCountry")]);if(v("dHotel"))rows.push([b.hotel,v("dHotel")]);if(flightOf())rows.push([b.flight,flightOf(),1]);if(v("dNotes"))rows.push([b.notes,v("dNotes")]);
  rows.push([b.total,money(t.cur,totalOf(t))]);
  $("cDl").innerHTML=rows.map(([k,val,ltr],i)=>`<dt>${esc(k)}</dt><dd${i===rows.length-1?' style="font-size:20px;font-weight:800;color:var(--navy)"':""}>${ltr?`<span dir="ltr">${esc(val)}</span>`:esc(val)}</dd>`).join("");
  const txt=bookingText();
@@ -883,7 +896,7 @@ function setHead(t){
 
 /* ===== routing (3 pages) ===== */
 function show(view){
- ["results","book","confirm"].forEach(v=>$("v-"+v).classList.toggle("hide",v!==view));
+ ["results","book","confirm"].forEach(v=>$("v-"+v).classList.toggle("hide",v!==view));document.body.classList.toggle("bookv",view==="book");
  $("stepsBar").classList.toggle("hide",view==="results");
  const n={results:1,book:2,confirm:3}[view];
  [1,2,3].forEach(i=>{const li=$("st"+i);li.className=i<n?"done":i===n?"on":""});
@@ -911,11 +924,17 @@ document.addEventListener("click",e=>{
  if(el.dataset.pax){const k=el.dataset.pax;if(k==="a-")S.a=Math.max(1,S.a-1);if(k==="a+")S.a=Math.min(20,S.a+1);if(k==="c-")S.c=Math.max(0,S.c-1);if(k==="c+")S.c=Math.min(10,S.c+1);paintPax();return}
  if(el.dataset.act==="more"){S.shown+=12;paintList();return}
  if(el.dataset.act==="clear"){S.cats.clear();S.durs.clear();S.prices.clear();S.shown=12;S.dest="";$("sDest").value="";paintResults();return}
- if(el.dataset.act==="toConfirm"){if(!validate())return;S.date=$("dDate").value;S.ref="TAT-"+Math.random().toString(36).slice(2,7).toUpperCase();saveBooking();go("confirm");return}
+ if(el.dataset.act==="toConfirm"){toConfirm();return}
  if(el.dataset.go){e.preventDefault();go(el.dataset.go==="book"&&S.trip?"book":"results");return}
  if(el.id==="paxBtn"){const p=$("paxPop"),open=p.classList.contains("hide");p.classList.toggle("hide",!open);el.setAttribute("aria-expanded",open);return}
  if(el.id==="paxDone"){closePax();$("paxBtn").focus();return}
 });
+/* one booking = one saved row: going back and pressing Continue again with the same details keeps the same reference */
+function toConfirm(){if(!validate())return;S.date=$("dDate").value;
+ const key=JSON.stringify([S.trip.id,S.a,S.c,...["dDate","dName","dPhone","dEmail","dCountry","dHotel","dNotes","dFlight"].map(i=>$(i).value.trim())]);
+ if(key!==S.savedKey||!S.ref){S.ref="TAT-"+Math.random().toString(36).slice(2,7).toUpperCase();S.savedKey=key;saveBooking()}
+ go("confirm")}
+$("detailsForm").addEventListener("submit",e=>{e.preventDefault();toConfirm()});
 function closePax(){$("paxPop").classList.add("hide");$("paxBtn").setAttribute("aria-expanded","false")}
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closePax()});
 document.addEventListener("change",e=>{
@@ -971,19 +990,23 @@ function applySheet(rows){
   if(r.title_en)t.en.t=String(r.title_en);if(r.title_ar)t.ar.t=String(r.title_ar);
   if(r.place_en)t.en.loc=String(r.place_en);if(r.length_en)t.en.len=String(r.length_en);
   if(r.highlights_en)t.en.hl=String(r.highlights_en).split("|").map(s=>s.trim()).filter(Boolean);
+  if(r.place_ar)t.ar.loc=String(r.place_ar);if(r.length_ar)t.ar.len=String(r.length_ar);
+  if(r.highlights_ar)t.ar.hl=String(r.highlights_ar).split("|").map(s=>s.trim()).filter(Boolean);
   if(t.fromSheet){if(r.category&&INC[r.category]){t.en.inc=INC[t.cat].en;t.ar.inc=INC[t.cat].ar}
    t.ar.t=t.ar.t||t.en.t;t.ar.loc=t.ar.loc||t.en.loc;t.ar.len=t.ar.len||t.en.len;if(!t.ar.hl.length)t.ar.hl=t.en.hl}
   t.usd=t.price*(t.cur==="€"?1.08:1);
  }
 }
 try{const c=localStorage.getItem("tat-sheet");if(c)applySheet(JSON.parse(c))}catch(e){}
+/* trip pages arrive with the owner's latest changes already inside, so the old price never shows first */
+try{const el=$("tat-trips");if(el)applySheet(JSON.parse(el.textContent))}catch(e){}
 if(SHEET_API){fetch(SHEET_API+"?a=trips").then(r=>r.json()).then(j=>{if(!j||!Array.isArray(j.trips))return;
  try{localStorage.setItem("tat-sheet",JSON.stringify(j.trips))}catch(e){}
  applySheet(j.trips);if(S.trip)S.trip=TRIPS.find(x=>x.id===S.trip.id)||S.trip;repaint()}).catch(()=>{})}
 function saveBooking(){
  if(!SHEET_API)return;const t=S.trip,v=i=>$(i).value.trim();
  const data={ref:S.ref,trip_id:t.id,trip:t.en.t,trip_date:v("dDate"),adults:S.a,children:S.c,total:cents(totalOf(t)),currency:t.cur==="€"?"EUR":"USD",
-  name:v("dName"),phone:v("dPhone"),email:v("dEmail"),country:v("dCountry"),hotel:v("dHotel"),notes:v("dNotes"),language:S.lang};
+  name:v("dName"),phone:v("dPhone"),email:v("dEmail"),country:v("dCountry"),hotel:v("dHotel"),notes:[flightOf()?"Flight: "+flightOf():"",v("dNotes")].filter(Boolean).join(" · "),language:S.lang,website:v("dWeb")};
  try{fetch(SHEET_API,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data)})}catch(e){}
 }
 

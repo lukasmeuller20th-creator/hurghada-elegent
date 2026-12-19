@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#132B57">
 <title>Top Agency Travel – لوحة المالك</title>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -115,6 +116,8 @@ main{max-width:760px;margin:0 auto;padding:16px 14px 90px}
 .tog input:checked+.sw{background:var(--conf)}
 .tog input:checked+.sw:after{inset-inline-start:27px}
 select.inp{appearance:none}
+textarea.inp{padding:12px 16px;min-height:96px;font-family:inherit}
+details.more{margin-top:6px}details.more summary{cursor:pointer;display:list-item;color:var(--navy)}
 .cancel{background:var(--bg);color:var(--ink)}
 /* stats page */
 .box{background:var(--card);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
@@ -138,9 +141,9 @@ select.inp{appearance:none}
 </head>
 <body>
 <header class="top">
- <button class="sm hide" id="bBack" aria-label="back"></button>
- <h1 id="hTitle"></h1>
- <button class="sm" id="bLang"></button>
+ <button type="button" class="sm hide" id="bBack" aria-label="back"></button>
+ <h1 id="hTitle">Top Agency Travel</h1>
+ <button type="button" class="sm" id="bLang">EN</button>
 </header>
 <div class="demo hide" id="demo"></div>
 <main id="app"></main>
@@ -195,7 +198,7 @@ ar:{dir:"rtl",other:"English",title:"لوحة المالك",login:"دخول",log
  wa:"واتساب",call:"اتصال",saved:"اتحفظ ✓",failed:"محصلش حفظ. جرّب تاني.",
  tripSearch:"ابحث عن رحلة",addTrip:"إضافة رحلة جديدة",editTrip:"تعديل الرحلة",newTrip:"رحلة جديدة",
  price:"السعر",cur:"العملة",unit:"السعر لكل",pp:"فرد",car:"عربية",shown:"ظاهرة على الموقع",popular:"رحلة مميزة",
- titleEn:"اسم الرحلة (إنجليزي)",titleAr:"اسم الرحلة (عربي)",cat:"النوع",dest:"المكان",save:"حفظ",cancel:"إلغاء",hidden:"مخفية",
+ titleEn:"اسم الرحلة (إنجليزي)",titleAr:"اسم الرحلة (عربي)",more:"تفاصيل الرحلة (اختياري)",placeEn:"المكان (إنجليزي)",placeAr:"المكان (عربي)",lenEn:"المدة (إنجليزي) مثال: 8 hours",lenAr:"المدة (عربي) مثال: 8 ساعات",hlEn:"أهم ما في الرحلة (إنجليزي) – سطر لكل نقطة",hlAr:"أهم ما في الرحلة (عربي) – سطر لكل نقطة",cat:"النوع",dest:"المكان",save:"حفظ",cancel:"إلغاء",hidden:"مخفية",
  needTitle:"اكتب اسم الرحلة بالإنجليزي والسعر",photo:"صورة الرحلة",newPhoto:"صورة جديدة",sitePhotos:"من صور الموقع",del:"حذف الرحلة",sure:"متأكد؟ اضغط تاني للحذف",deleted:"اتحذفت ✓",uploading:"بنرفع الصورة...",badImg:"الصورة دي مش هتنفع. جرّب صورة تانية.",
  photos:"صور الرحلة",addPhotos:"ضيف صور",cover:"الغلاف",photoHint:"أول صورة هي الغلاف. دوس ⭐ على أي صورة تخليها الغلاف.",maxPhotos:"أقصى حاجة 10 صور للرحلة",uploadingN:"بنرفع الصور",
  sStatus:"الحجوزات حسب الحالة",sMoney:"الفلوس",sPaid:"اتدفع فعلاً",sExp:"مؤكد ولسه متدفعش",sTop:"أكتر الرحلات حجزاً",s30:"حجوزات آخر 30 يوم",sNone:"لسه مفيش حجوزات",
@@ -211,7 +214,7 @@ en:{dir:"ltr",other:"عربي",title:"Owner dashboard",login:"Log in",loginH:"Ow
  wa:"WhatsApp",call:"Call",saved:"Saved ✓",failed:"Not saved. Try again.",
  tripSearch:"Search trips",addTrip:"Add a new trip",editTrip:"Edit trip",newTrip:"New trip",
  price:"Price",cur:"Currency",unit:"Price per",pp:"person",car:"car",shown:"Shown on the site",popular:"Featured trip",
- titleEn:"Trip name (English)",titleAr:"Trip name (Arabic)",cat:"Type",dest:"Place",save:"Save",cancel:"Cancel",hidden:"Hidden",
+ titleEn:"Trip name (English)",titleAr:"Trip name (Arabic)",more:"Trip details (optional)",placeEn:"Place (English)",placeAr:"Place (Arabic)",lenEn:"Length (English), e.g. 8 hours",lenAr:"Length (Arabic), e.g. 8 ساعات",hlEn:"Highlights (English), one per line",hlAr:"Highlights (Arabic), one per line",cat:"Type",dest:"Place",save:"Save",cancel:"Cancel",hidden:"Hidden",
  needTitle:"Enter the English name and the price",photo:"Trip photo",newPhoto:"New photo",sitePhotos:"Site photos",del:"Delete trip",sure:"Sure? Tap again to delete",deleted:"Deleted ✓",uploading:"Uploading the photo...",badImg:"This photo can't be used. Try another one.",
  photos:"Trip photos",addPhotos:"Add photos",cover:"Cover",photoHint:"The first photo is the cover. Tap ⭐ on any photo to make it the cover.",maxPhotos:"10 photos per trip at most",uploadingN:"Uploading photos",
  sStatus:"Bookings by status",sMoney:"Money",sPaid:"Paid",sExp:"Confirmed, not paid yet",sTop:"Most booked trips",s30:"Bookings in the last 30 days",sNone:"No bookings yet",
@@ -227,7 +230,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const num=v=>{const n=parseFloat(String(v??"").replace(/[^0-9.\-]/g,""));return isFinite(n)?n:0};
 const sym=c=>String(c).toUpperCase()==="EUR"?"€":"$";
-const fmtMoney=(c,n)=>sym(c)+Math.round(n).toLocaleString("en-US");
+const fmtMoney=(c,n)=>{n=Math.round(n*100)/100;return sym(c)+n.toLocaleString("en-US",Number.isInteger(n)?{}:{minimumFractionDigits:2,maximumFractionDigits:2})};
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 const dayOf=v=>String(v||"").slice(0,10);
 const tripTitle=t=>(S.lang==="ar"&&t.title_ar)?t.title_ar:(t.title_en||t.id);
@@ -411,7 +414,13 @@ function editTrip(t){
   ${isNew?`<label class="fl">${esc(d.titleEn)}</label><input class="inp" id="eTe" required>
    <label class="fl">${esc(d.titleAr)}</label><input class="inp" id="eTa" dir="rtl">
    <div class="row2"><div><label class="fl">${esc(d.cat)}</label><select class="inp" id="eCat">${opt(CATS,t.category,d.cats)}</select></div>
-   <div><label class="fl">${esc(d.dest)}</label><select class="inp" id="eDest">${opt(DESTS,t.destination,d.dests)}</select></div></div>`:""}
+   <div><label class="fl">${esc(d.dest)}</label><select class="inp" id="eDest">${opt(DESTS,t.destination,d.dests)}</select></div></div>
+   <details class="more"><summary class="fl">${esc(d.more)}</summary>
+    <div class="row2"><div><label class="fl" for="ePe">${esc(d.placeEn)}</label><input class="inp" id="ePe"></div><div><label class="fl" for="ePa">${esc(d.placeAr)}</label><input class="inp" id="ePa" dir="rtl"></div></div>
+    <div class="row2"><div><label class="fl" for="eLe">${esc(d.lenEn)}</label><input class="inp" id="eLe"></div><div><label class="fl" for="eLa">${esc(d.lenAr)}</label><input class="inp" id="eLa" dir="rtl"></div></div>
+    <label class="fl" for="eHe">${esc(d.hlEn)}</label><textarea class="inp" id="eHe" rows="3"></textarea>
+    <label class="fl" for="eHa">${esc(d.hlAr)}</label><textarea class="inp" id="eHa" rows="3" dir="rtl"></textarea>
+   </details>`:""}
   <div class="row2"><div><label class="fl">${esc(d.price)}</label><input class="inp" id="ePr" type="number" inputmode="decimal" min="0" step="1" value="${esc(num(t.price)||"")}" required style="font-size:26px;font-weight:800"></div>
   <div><label class="fl">${esc(d.cur)}</label><select class="inp" id="eCur">${opt(["EUR","USD"],String(t.currency||"USD").toUpperCase(),{EUR:"€ EUR",USD:"$ USD"})}</select></div></div>
   <label class="fl">${esc(d.unit)}</label><select class="inp" id="eUnit">${opt(["pp","car"],t.unit==="car"?"car":"pp",{pp:d.pp,car:d.car})}</select>
@@ -448,7 +457,9 @@ function editTrip(t){
   const rec={id:t.id,price:String(num($("ePr").value)),currency:$("eCur").value,unit:$("eUnit").value,active:$("eAct").checked?"yes":"no",popular:$("ePop").checked?"yes":""};
   if(isNew){const te=$("eTe").value.trim();if(!te||!$("ePr").value){toast(d.needTitle);return}
    let id="ta-"+te.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40);if(id==="ta-")id="ta-trip";let k=id,i=2;while(S.trips.some(x=>x.id===k))k=id+"-"+i++;
-   Object.assign(rec,{id:k,title_en:te,title_ar:$("eTa").value.trim(),category:$("eCat").value,destination:$("eDest").value,duration:"day",image:"redsea"})}
+   const lines=id=>$(id).value.split("\n").map(x=>x.replace(/\|/g,"/").trim()).filter(Boolean).join("|");
+   Object.assign(rec,{id:k,title_en:te,title_ar:$("eTa").value.trim(),category:$("eCat").value,destination:$("eDest").value,duration:"day",image:"redsea",
+    place_en:$("ePe").value.trim(),place_ar:$("ePa").value.trim(),length_en:$("eLe").value.trim(),length_ar:$("eLa").value.trim(),highlights_en:lines("eHe"),highlights_ar:lines("eHa")})}
   $("eSave").disabled=true;
   try{const up=pics.filter(p=>/^data:image\//.test(p)).length;let n=0;
    for(let i=0;i<pics.length;i++){if(!/^data:image\//.test(pics[i]))continue;

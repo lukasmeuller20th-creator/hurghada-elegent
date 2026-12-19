@@ -14,7 +14,7 @@ const SEED = require("./_seed-trips.json");
 
 const STATUSES = ["New", "Confirmed", "Paid", "Cancelled"];
 const BOOK_TEXT = ["trip_id", "trip", "trip_date", "currency", "name", "phone", "email", "country", "hotel", "notes", "language"];
-const TRIP_EDITABLE = ["active","popular","price","currency","unit","category","destination","duration","image","images","title_en","title_ar","place_en","length_en","highlights_en","deleted"];
+const TRIP_EDITABLE = ["active","popular","price","currency","unit","category","destination","duration","image","images","title_en","title_ar","place_en","place_ar","length_en","length_ar","highlights_en","highlights_ar","deleted"];
 const ACCESS = "private";
 let BASE = ""; /* this backend's own address, so photo links work from any site */
 
@@ -92,9 +92,25 @@ function cairoNow() {
   const g = t => (p.find(x => x.type === t) || {}).value;
   return `${g("year")}-${g("month")}-${g("day")} ${g("hour") === "24" ? "00" : g("hour")}:${g("minute")}`;
 }
-async function addBooking(d) {
+/* spam guard for the public booking form: a few bookings per visitor, a daily ceiling, and only real-looking bookings.
+   This keeps the free storage allowance (about 2,000 saves a month) for real customers. */
+const RATE = new Map(); /* visitor -> times of recent bookings (kept per server instance) */
+const RATE_MAX = 5, RATE_WIN = 10 * 60 * 1000, DAY_MAX = 60;
+function tooMany(ip) {
+  const now = Date.now(), list = (RATE.get(ip) || []).filter(t => now - t < RATE_WIN);
+  if (list.length >= RATE_MAX) { RATE.set(ip, list); return true; }
+  list.push(now); RATE.set(ip, list);
+  if (RATE.size > 5000) RATE.clear();
+  return false;
+}
+async function addBooking(d, ip) {
   const ref = String(d.ref || "");
   if (!/^TAT-[A-Z0-9]{5}$/.test(ref)) return { error: "bad_ref" };
+  if (d.website) return { ok: true }; /* filled hidden field = robot: answer ok, save nothing */
+  const phoneDigits = String(d.phone || "").replace(/\D/g, "").length;
+  if (str(d.name, 300).length < 2 || phoneDigits < 6 || phoneDigits > 20 || !/^[a-z0-9-]{2,80}$/.test(String(d.trip_id || ""))) return { error: "bad_booking" };
+  if (!/^\d{4}-\d{2}-\d{2}/.test(String(d.trip_date || ""))) return { error: "bad_booking" };
+  if (tooMany(ip || "?")) return { error: "too_many" };
   const row = { timestamp: cairoNow(), ref };
   for (const k of BOOK_TEXT) row[k] = str(d[k], k === "notes" ? 1500 : 300);
   row.trip_date = row.trip_date.slice(0, 10);
@@ -102,6 +118,11 @@ async function addBooking(d) {
   row.status = "New";
   return update("db/bookings.json", () => [], list => {
     if (list.some(b => b.ref === ref)) return { ok: true, dup: true, skip: true };
+    /* the same person sending the same trip and date again (for example after going back) is not a new booking */
+    const same = list.find(b => b.status === "New" && b.trip_id === row.trip_id && b.trip_date === row.trip_date && b.phone === row.phone && b.adults === row.adults && b.children === row.children);
+    if (same) return { ok: true, dup: true, ref: same.ref, skip: true };
+    const today = row.timestamp.slice(0, 10);
+    if (list.filter(b => String(b.timestamp || "").slice(0, 10) === today).length >= DAY_MAX) return { error: "too_many", skip: true };
     list.push(row);
   });
 }
@@ -189,7 +210,8 @@ module.exports = async (req, res) => {
     if (req.method !== "POST") return send(res, 405, { error: "method" });
     let d; try { d = JSON.parse(await body(req)); } catch (e) { return send(res, 400, { error: "bad_request" }); }
     if (!d || typeof d !== "object") return send(res, 400, { error: "bad_request" });
-    const out = d.admin ? await admin(d) : await addBooking(d);
+    const ip = String(req.headers["x-real-ip"] || req.headers["x-forwarded-for"] || "").split(",")[0].trim();
+    const out = d.admin ? await admin(d) : await addBooking(d, ip);
     if (out) { delete out.skip; delete out.done; }
     return send(res, 200, out);
   } catch (e) {

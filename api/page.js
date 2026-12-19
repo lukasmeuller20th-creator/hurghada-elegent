@@ -5,7 +5,8 @@
  *   /ar, /de, /fr, /ru, /zh                              -> the home page in that language.
  *   /sitemap.xml                                         -> every page, every language.
  * Trip texts come from the ROWS list inside index.html, so there is one place to edit trips.
- * Nothing here reads the Blob store (no cost); the page itself still applies the owner's dashboard changes.
+ * The owner's dashboard changes (db/trips.json in the Blob store) are read at most every 5 minutes per server
+ * and put into the page, so trip pages show the new price at once and trips added in the dashboard get a real page.
  */
 const fs = require("fs");
 const path = require("path");
@@ -14,6 +15,7 @@ const vm = require("vm");
 const ORIGIN = "https://topagencytravel.com";
 const LANGS = ["en", "ar", "de", "fr", "ru", "zh"];
 let CACHE = null;
+let OVER = { at: 0, data: {} };
 
 function load() {
   if (CACHE) return CACHE;
@@ -41,11 +43,49 @@ function load() {
   return CACHE;
 }
 
+/* dashboard changes, cached in memory; any problem = no changes, the page still works */
+async function overrides() {
+  if (Date.now() - OVER.at < 300000) return OVER.data;
+  try {
+    const { get } = require("@vercel/blob");
+    const r = await Promise.race([get("db/trips.json", { access: "private" }), new Promise(ok => setTimeout(() => ok(null), 1500))]);
+    if (r && r.statusCode === 200) OVER = { at: Date.now(), data: JSON.parse(await new Response(r.stream).text()) || {} };
+    else OVER = { at: Date.now(), data: OVER.data };
+  } catch (e) { OVER = { at: Date.now(), data: OVER.data }; }
+  return OVER.data;
+}
+const isOff = o => String((o && o.active) || "yes").toLowerCase() === "no";
+const bars = v => String(v || "").split("|").map(x => x.trim()).filter(Boolean);
+/* the built-in trips with the owner's changes on top, plus the trips the owner added */
+function tripsWith(over) {
+  const { trips } = load();
+  const out = {};
+  for (const id of Object.keys(trips)) {
+    const o = over[id];
+    if (isOff(o)) continue;
+    const b = trips[id];
+    out[id] = !o ? b : {
+      img: o.image && /^[a-z_0-9]+$/.test(o.image) ? o.image : b.img,
+      en: { t: o.title_en || b.en.t, len: o.length_en || b.en.len, hl: bars(o.highlights_en).length ? bars(o.highlights_en) : b.en.hl },
+      ar: { t: o.title_ar || b.ar.t, len: o.length_ar || b.ar.len, hl: bars(o.highlights_ar).length ? bars(o.highlights_ar) : b.ar.hl }
+    };
+  }
+  for (const id of Object.keys(over)) {
+    const o = over[id];
+    if (trips[id] || isOff(o) || !o.title_en || o.price === "" || isNaN(+o.price) || !/^[a-z0-9-]{1,80}$/.test(id)) continue;
+    const en = { t: o.title_en, len: o.length_en || "", hl: bars(o.highlights_en) };
+    out[id] = { img: "redsea", en, ar: { t: o.title_ar || en.t, len: o.length_ar || en.len, hl: bars(o.highlights_ar).length ? bars(o.highlights_ar) : en.hl } };
+  }
+  return out;
+}
+
 const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const pagePath = (lang, id) => (lang === "en" ? "" : "/" + lang) + (id ? "/trips/" + id : "") || "/";
 
-function render(lang, id) {
-  const { html, trips, T, W } = load();
+function render(lang, id, over) {
+  over = over || {};
+  const { html, T, W } = load();
+  const trips = tripsWith(over);
   const d = T[lang] || T.en;
   const t = id ? trips[id] : null;
   if (!html || !d) return { status: 500, body: html || "" };
@@ -75,11 +115,14 @@ function render(lang, id) {
   if (lang === "ar")
     out = out.replace('<link rel="preload" as="font"', '<link rel="preload" as="font" type="font/woff2" href="/fonts/cairo-arabic.woff2" crossorigin>\n<link rel="preload" as="font"');
   if (id && !t) out = out.replace("<head>", '<head>\n<meta name="robots" content="noindex">');
+  /* the owner's dashboard changes, so the page shows them from the first paint (read by index.html) */
+  const rows = Object.keys(over).map(k => Object.assign({}, over[k], { id: k }));
+  if (rows.length) { const data = JSON.stringify(rows).replace(/</g, "\\u003c"); out = out.replace("<script>", () => '<script type="application/json" id="tat-trips">' + data + "</script>\n<script>"); }
   return { status: id && !t ? 404 : 200, body: out };
 }
 
-function sitemap() {
-  const { trips } = load();
+function sitemap(over) {
+  const trips = tripsWith(over || {});
   const urls = [""].concat(Object.keys(trips));
   const items = [];
   for (const id of urls) for (const l of LANGS) {
@@ -89,17 +132,19 @@ function sitemap() {
   return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + items.join("\n") + "\n</urlset>\n";
 }
 
-module.exports = (req, res) => {
+module.exports = async (req, res) => {
   const q = new URL(req.url, "http://x").searchParams;
-  res.setHeader("Cache-Control", "public, max-age=0, s-maxage=86400, stale-while-revalidate=604800");
+  /* kept 10 minutes at Vercel's edge, so a dashboard change reaches the page within about 15 minutes */
+  res.setHeader("Cache-Control", "public, max-age=0, s-maxage=600, stale-while-revalidate=86400");
+  const over = await overrides();
   if (q.get("sitemap")) {
     res.setHeader("Content-Type", "application/xml; charset=utf-8");
-    res.end(sitemap());
+    res.end(sitemap(over));
     return;
   }
   const lang = LANGS.includes(q.get("lang")) ? q.get("lang") : "en";
   const id = /^[a-z0-9-]{1,80}$/.test(q.get("id") || "") ? q.get("id") : "";
-  const r = render(lang, id);
+  const r = render(lang, id, over);
   res.statusCode = r.status;
   res.setHeader("Content-Type", "text/html; charset=utf-8");
   res.end(r.body);
