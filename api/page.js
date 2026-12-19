@@ -33,7 +33,7 @@ function load() {
     const ctx = {};
     vm.runInNewContext(html.slice(a, b) + "\n;this.ROWS=ROWS;\n" + html.slice(c, d) + "\n;this.T=T;", ctx, { timeout: 1000 });
     for (const r of ctx.ROWS) {
-      trips[r[0]] = { img: r[4], en: { t: r[6], len: r[10], hl: r[12] }, ar: { t: r[7], len: r[11], hl: r[13] } };
+      trips[r[0]] = { img: r[4], price: r[5], unit: (r[14] && r[14].unit) || "pp", en: { t: r[6], len: r[10], hl: r[12] }, ar: { t: r[7], len: r[11], hl: r[13] } };
     }
     for (const l of LANGS) T[l] = ctx.T[l];
   } catch (e) { console.error("page data", e); }
@@ -71,6 +71,7 @@ function tripsWith(over) {
     const b = trips[id];
     out[id] = !o ? b : {
       img: o.image && /^[a-z_0-9]+$/.test(o.image) ? o.image : b.img,
+      price: o.price !== undefined && o.price !== "" && !isNaN(+o.price) ? +o.price : b.price, unit: o.unit || b.unit,
       en: { t: o.title_en || b.en.t, len: o.length_en || b.en.len, hl: bars(o.highlights_en).length ? bars(o.highlights_en) : b.en.hl },
       ar: { t: o.title_ar || b.ar.t, len: o.length_ar || b.ar.len, hl: bars(o.highlights_ar).length ? bars(o.highlights_ar) : b.ar.hl }
     };
@@ -79,7 +80,7 @@ function tripsWith(over) {
     const o = over[id];
     if (trips[id] || isOff(o) || !o.title_en || o.price === "" || isNaN(+o.price) || !/^[a-z0-9-]{1,80}$/.test(id)) continue;
     const en = { t: o.title_en, len: o.length_en || "", hl: bars(o.highlights_en) };
-    out[id] = { img: "redsea", en, ar: { t: o.title_ar || en.t, len: o.length_ar || en.len, hl: bars(o.highlights_ar).length ? bars(o.highlights_ar) : en.hl } };
+    out[id] = { img: "redsea", price: +o.price, unit: o.unit || "pp", en, ar: { t: o.title_ar || en.t, len: o.length_ar || en.len, hl: bars(o.highlights_ar).length ? bars(o.highlights_ar) : en.hl } };
   }
   return out;
 }
@@ -119,6 +120,16 @@ function render(lang, id, over) {
       `<link rel="preload" as="image" id="pl-hero" href="/img/${img}.webp" imagesrcset="/img/${img}-s.webp 480w, /img/${img}.webp ${W[img] || 1000}w" imagesizes="(max-width:900px) 100vw, 760px" fetchpriority="high">`);
   if (lang === "ar")
     out = out.replace('<link rel="preload" as="font"', '<link rel="preload" as="font" type="font/woff2" href="/fonts/cairo-arabic.woff2" crossorigin>\n<link rel="preload" as="font"');
+  if (t) {
+    /* the trip's own words are in the page itself, not only added later by the page script, so search engines read them in every language */
+    const x = lang === "ar" ? t.ar : t.en;
+    out = out.replace('<h1 id="bTitle">Trip</h1>', () => `<h1 id="bTitle">${esc(x.t)}</h1>`)
+      .replace('<ul class="list ok" id="bHl"></ul>', () => `<ul class="list ok" id="bHl">${x.hl.map(h => `<li>${esc(h)}</li>`).join("")}</ul>`);
+    const ld = { "@context": "https://schema.org", "@type": "TouristTrip", name: x.t, description: desc, url, image: `${ORIGIN}/img/${img}.webp`, inLanguage: lang,
+      provider: { "@type": "TravelAgency", name: "Top Agency Travel", url: ORIGIN, telephone: "+201098563744" } };
+    if (t.price > 0) ld.offers = { "@type": "Offer", price: String(t.price), priceCurrency: "EUR", availability: "https://schema.org/InStock", url };
+    out = out.replace("</head>", () => '<script type="application/ld+json">' + JSON.stringify(ld).replace(/</g, "\\u003c") + "</script>\n</head>");
+  }
   if (id && !t) out = out.replace("<head>", '<head>\n<meta name="robots" content="noindex">');
   /* the owner's dashboard changes, so the page shows them from the first paint (read by index.html) */
   const rows = Object.keys(over).map(k => Object.assign({}, over[k], { id: k }));

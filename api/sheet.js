@@ -106,6 +106,8 @@ function tooMany(ip) {
   return false;
 }
 async function addBooking(d, ip) {
+  /* Arabic and Persian digits in the phone become 0-9 */
+  if (d.phone) d.phone = String(d.phone).replace(/[٠-٩]/g, c => c.charCodeAt(0) - 1632).replace(/[۰-۹]/g, c => c.charCodeAt(0) - 1776);
   const ref = String(d.ref || "");
   if (!/^TAT-[A-Z0-9]{5}$/.test(ref)) return { error: "bad_ref" };
   if (d.website) return { ok: true }; /* filled hidden field = robot: answer ok, save nothing */
