@@ -145,6 +145,7 @@ export default async function handler(req, res) {
       posts: posts.slice(0, 10), analysis, notes
     });
   } catch (e) {
+    console.error("stats failed", e);
     send(res, 502, { error: "meta", msg: plainError(e) });
   }
 }

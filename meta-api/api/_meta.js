@@ -59,7 +59,7 @@ export async function gpost(path, params = {}, token) {
 
 // Run without throwing; returns null on failure and records why.
 export async function soft(fn, notes, label) {
-  try { return await fn(); } catch (e) { notes.push(label + ": " + plainError(e)); return null; }
+  try { return await fn(); } catch (e) { if (Array.isArray(notes)) notes.push(label + ": " + plainError(e)); return null; }
 }
 
 export function plainError(e) {
