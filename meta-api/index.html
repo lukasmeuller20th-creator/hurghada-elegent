@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة Meta · مكتب Hurghada Elegant</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4efe6,#0c141c);--ink:light-dark(#14212c,#eef3f7);--deep:#0d1b27;--gold:#e0a526;--sea:light-dark(#0b5c8c,#5fb4e6);--mut:light-dark(#5d6b77,#9fb0bf);--card:light-dark(#fffdf9,#132230);--line:light-dark(#e2d6c0,#243748);--ok:#1f9e6e;--warn:#c98a00;--bad:#c0392b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+header{background:var(--deep);color:#fff;padding:20px 16px}
+.w{max-width:1100px;margin:0 auto;padding:0 16px}
+header .w{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:0}
+header h1{font-size:clamp(22px,4vw,32px);margin-inline-end:auto}
+header p{margin:4px 0 0;color:#c9d9e6;font-size:14px}
+.seg{display:flex;gap:6px}
+.seg button,.btn{border:1px solid #2c5577;background:#16324a;color:#fff;border-radius:10px;min-height:44px;padding:0 14px}
+.seg button[aria-pressed=true]{background:var(--gold);color:#14212c;border-color:var(--gold);font-weight:700}
+.btn.g{background:var(--gold);border-color:var(--gold);color:#14212c;font-weight:700}
+.btn.l{background:transparent;color:var(--ink);border-color:var(--line)}
+main{padding:20px 0 48px}
+section{margin-bottom:26px}
+h2{font-size:22px;margin-bottom:10px}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.kpi b{display:block;font-size:30px;line-height:1.1;color:var(--sea)}
+.kpi span{color:var(--mut);font-size:14px}
+.an{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.an li{background:var(--card);border:1px solid var(--line);border-inline-start:6px solid var(--c,var(--sea));border-radius:12px;padding:10px 14px}
+.who{display:flex;align-items:center;gap:10px;margin-bottom:10px;color:var(--mut);font-size:14px}
+.av{width:36px;height:36px;border-radius:50%;background:#3d7fd9;color:#fff;display:grid;place-items:center;font-weight:700}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;font-size:15px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:start;white-space:nowrap}
+th{color:var(--mut);font-weight:600;font-size:13px}
+td:first-child{white-space:normal;min-width:160px}
+.posts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px}
+.post a{color:var(--sea)}
+form.ad{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:640px){form.ad{grid-template-columns:minmax(0,1fr)}}
+form.ad label{display:grid;gap:4px;font-weight:600;font-size:14px}
+form.ad .full{grid-column:1/-1}
+input,textarea,select{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;min-height:44px;font-size:16px;width:100%}
+textarea{min-height:110px;resize:vertical}
+.note{color:var(--mut);font-size:14px}
+.safe{background:light-dark(#eaf6ef,#12302a);border:1px solid var(--ok);border-radius:12px;padding:10px 14px;font-size:15px}
+.drafts{display:grid;gap:8px}
+.dr{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.pill{display:inline-block;border-radius:999px;padding:0 10px;font-size:13px;font-weight:700;background:var(--c);color:#fff}
+.err{background:light-dark(#fdecea,#3a1714);border:1px solid var(--bad);border-radius:12px;padding:10px 14px}
+#login{max-width:420px;margin:40px auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:10px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="w">
+  <div><h1>لوحة Meta</h1><p>المحلل بيقرا أرقام الصفحة وإنستجرام والإعلانات، ويكتب التحليل ويجهّز إعلانات متوقفة.</p></div>
+  <div class="seg" id="seg" hidden><button data-d="7" aria-pressed="true">آخر 7 أيام</button><button data-d="30" aria-pressed="false">آخر 30 يوم</button><button class="btn" id="out">خروج</button></div>
+</div></header>
+
+<form id="login" hidden>
+  <h2>ادخل اللوحة</h2>
+  <label for="pw">كلمة سر المكتب (اللي حطيتها في Vercel باسم OFFICE_PASSWORD)</label>
+  <input id="pw" type="password" autocomplete="current-password" required minlength="8">
+  <button class="btn g" type="submit">دخول</button>
+  <p class="note" id="lmsg" aria-live="polite"></p>
+</form>
+
+<main class="w" id="app" hidden>
+  <p class="note" id="stamp" aria-live="polite">بنجيب الأرقام…</p>
+  <div id="errs"></div>
+  <section><div class="kpi" id="kpi"></div></section>
+  <section>
+    <h2>تحليل المحلل</h2>
+    <div class="who"><span class="av">م</span><span>محلل · المنافسين والإعلانات</span><button class="btn l" id="copy" type="button">انسخ التحليل</button></div>
+    <ul class="an" id="an"></ul>
+  </section>
+  <section><h2>الحملات</h2><div class="scroll"><table id="camps"></table></div></section>
+  <section><h2>بوستات إنستجرام في الفترة دي</h2><div class="posts" id="posts"></div></section>
+  <section>
+    <h2>جهّز إعلان جديد</h2>
+    <p class="safe">الإعلان بيتعمل <b>متوقف</b>، ومش بيصرف ولا جنيه. انتا اللي بتراجعه وتشغّله بنفسك من Ads Manager.</p>
+    <form class="ad" id="adf">
+      <label class="full">اسم الإعلان<input id="a_name" maxlength="80" placeholder="أورانج باي · فرنسا"></label>
+      <label class="full">كلام الإعلان<textarea id="a_text" maxlength="1500" required placeholder="Excursion Orange Bay depuis Hurghada à 35€ ✔ Transfert hôtel inclus. Réservez sur WhatsApp en 1 minute."></textarea></label>
+      <label>العنوان<input id="a_head" maxlength="120" placeholder="Orange Bay à 35€"></label>
+      <label>اللينك (الموقع أو wa.me)<input id="a_link" type="url" required placeholder="https://www.hurghada-elegant.com"></label>
+      <label>لينك صورة (اختياري)<input id="a_img" type="url" placeholder="https://…jpg"></label>
+      <label>الدول<select id="a_geo"><option value="FR,BE,CH">فرنسا وبلجيكا وسويسرا</option><option value="FR">فرنسا بس</option><option value="DE,AT">ألمانيا والنمسا</option><option value="EG">مصر (السياح اللي في الغردقة)</option><option value="RO">رومانيا</option></select></label>
+      <label>السن من<input id="a_min" type="number" min="18" max="65" value="25"></label>
+      <label>السن لحد<input id="a_max" type="number" min="18" max="65" value="60"></label>
+      <label>ميزانية يومية (بعملة حساب الإعلانات)<input id="a_bud" type="number" min="1" max="1000" step="1" value="5"></label>
+      <div class="full" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><button class="btn g" type="submit" id="a_go">جهّز الإعلان متوقف</button><span class="note" id="amsg" aria-live="polite"></span></div>
+    </form>
+  </section>
+  <section><h2>مسودات الإعلانات</h2><div class="drafts" id="drafts"><p class="note">لسه مفيش.</p></div></section>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const K='he-meta-key';let key='';try{key=localStorage.getItem(K)||''}catch(e){}
+let days=7,cur='',last=null;
+const n=(v,d=0)=>v==null?'—':Number(v).toLocaleString('en',{maximumFractionDigits:d});
+async function api(p,o={}){const r=await fetch(p,{...o,headers:{'x-office-key':key,'Content-Type':'application/json',...(o.headers||{})}});const j=await r.json().catch(()=>({msg:'السيرفر مردش.'}));if(r.status===401){logout(j.msg);throw new Error(j.msg)}if(!r.ok)throw new Error(j.msg||'حصل خطأ');return j}
+function show(){const on=!!key;$('login').hidden=on;$('app').hidden=!on;$('seg').hidden=!on;if(on)load()}
+function logout(m){key='';try{localStorage.removeItem(K)}catch(e){}$('lmsg').textContent=m||'';show()}
+$('login').addEventListener('submit',e=>{e.preventDefault();key=$('pw').value;try{localStorage.setItem(K,key)}catch(x){}$('pw').value='';show()});
+$('out').addEventListener('click',()=>logout(''));
+$('seg').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;days=+b.dataset.d;for(const x of $('seg').querySelectorAll('[data-d]'))x.setAttribute('aria-pressed',x===b);load()});
+const C={good:'var(--ok)',warn:'var(--warn)',bad:'var(--bad)',tip:'var(--gold)',info:'var(--sea)'};
+async function load(){
+ $('stamp').textContent='بنجيب الأرقام من Meta…';
+ try{
+  const d=await api('/api/stats?days='+days);last=d;cur=d.account?.currency||'';
+  const t=d.totals||{};
+  const tiles=[[n(t.spend,2)+(cur?' '+cur:''),'صرف الإعلانات'],[n(t.result?.count),t.result?.label?'نتايج ('+t.result.label+')':'نتايج'],[t.cpr?n(t.cpr,2)+' '+cur:'—','تكلفة النتيجة'],[n(t.reach),'وصول الإعلانات'],[t.ctr?n(t.ctr,2)+'%':'—','نسبة الضغط'],[n(d.instagram?.followers),'متابعين إنستجرام'],[n(d.instagram?.reach),'وصول إنستجرام'],[n(d.page?.followers??d.page?.fans),'متابعين فيسبوك']];
+  $('kpi').innerHTML=tiles.map(x=>`<div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('');
+  $('an').innerHTML=d.analysis.map(a=>`<li style="--c:${C[a.k]||C.info}">${esc(a.t)}</li>`).join('');
+  $('camps').innerHTML=d.campaigns.length?'<thead><tr><th>الحملة</th><th>صرف</th><th>نتايج</th><th>تكلفة النتيجة</th><th>ضغط</th><th>تكرار</th></tr></thead><tbody>'+d.campaigns.map(c=>`<tr><td>${esc(c.name)}</td><td>${n(c.spend,2)}</td><td>${n(c.result.count)}</td><td>${c.cpr?n(c.cpr,2):'—'}</td><td>${n(c.ctr,2)}%</td><td>${n(c.frequency,1)}</td></tr>`).join('')+'</tbody>':'<tbody><tr><td>مفيش حملات صرفت في الفترة دي.</td></tr></tbody>';
+  $('posts').innerHTML=d.posts.length?d.posts.map(p=>`<div class="post"><b>${n(p.likes)} لايك · ${n(p.comments)} كومنت</b><p style="margin:6px 0">${esc(p.caption.slice(0,140))}</p>${/^https:\/\//.test(p.url)?`<a href="${esc(p.url)}" target="_blank" rel="noopener">افتح البوست</a>`:''}</div>`).join(''):'<p class="note">مفيش بوستات في الفترة دي.</p>';
+  $('errs').innerHTML=d.notes.length?`<div class="err"><b>حاجات محتاجة تتظبط:</b><ul>${d.notes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:'';
+  $('stamp').textContent=`من ${d.range.since} لـ ${d.range.until} · اتحدثت ${new Date(d.at).toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})}`;
+ }catch(e){$('stamp').textContent='';$('errs').innerHTML=`<div class="err">${esc(e.message)}</div>`}
+ drafts();
+}
+async function drafts(){
+ try{const d=await api('/api/drafts');$('drafts').innerHTML=d.drafts.length?d.drafts.map(x=>{const paused=x.status==='PAUSED';return `<div class="dr"><b>${esc(x.name)}</b> <span class="pill" style="--c:${paused?'var(--warn)':'var(--ok)'}">${paused?'متوقف، مستني موافقتك':'شغال'}</span><p style="margin:6px 0">${esc(x.text.slice(0,200))}</p><p class="note">${x.daily?esc(x.daily+' '+cur+' في اليوم · '):''}${esc(x.countries.join('، '))}</p><a class="btn l" style="display:inline-grid;place-items:center;text-decoration:none" href="${esc(x.review)}" target="_blank" rel="noopener">راجعه في Ads Manager</a></div>`}).join(''):'<p class="note">لسه مفيش.</p>'}catch(e){}
+}
+$('adf').addEventListener('submit',async e=>{e.preventDefault();const b=$('a_go');b.disabled=true;$('amsg').textContent='بنجهّز الإعلان متوقف…';
+ try{const r=await api('/api/draft',{method:'POST',body:JSON.stringify({name:$('a_name').value,text:$('a_text').value,headline:$('a_head').value,link:$('a_link').value,image_url:$('a_img').value,countries:$('a_geo').value.split(','),age_min:$('a_min').value,age_max:$('a_max').value,daily_budget:$('a_bud').value})});
+  $('amsg').textContent=r.status==='PAUSED'?'اتجهّز ومتوقف. راجعه وشغّله من Ads Manager لما توافق.':'اتجهّز.';$('adf').reset();drafts()}
+ catch(x){$('amsg').textContent=x.message}finally{b.disabled=false}});
+$('copy').addEventListener('click',async()=>{if(!last)return;const txt='تحليل المحلل ('+last.range.since+' لـ '+last.range.until+'):\n'+last.analysis.map(a=>'- '+a.t).join('\n');try{await navigator.clipboard.writeText(txt);$('copy').textContent='اتنسخ'}catch(e){$('copy').textContent='انسخ يدوي'}});
+show();
+}
+</script>
+</body>
+</html>

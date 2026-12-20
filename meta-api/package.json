@@ -1,0 +1,6 @@
+{
+  "name": "hurghada-elegant-meta-office",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" }
+}
