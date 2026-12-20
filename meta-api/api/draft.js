@@ -21,7 +21,7 @@ export default async function handler(req, res) {
   const daily = Number(b.daily_budget);
   if (!text || !/^https:\/\//.test(link)) return send(res, 400, { error: "input", msg: "اكتب كلام الإعلان، ولينك يبدأ بـ https:// (الموقع أو wa.me)." });
   if (!countries.length) return send(res, 400, { error: "input", msg: "اختار دولة واحدة على الأقل." });
-  if (!(daily >= 1 && daily <= 1000)) return send(res, 400, { error: "input", msg: "الميزانية اليومية لازم تبقى بين 1 و1000." });
+  if (!(daily >= 1 && daily <= 20000)) return send(res, 400, { error: "input", msg: "الميزانية اليومية لازم تبقى بين 1 و20000." });
 
   const made = {};
   try {

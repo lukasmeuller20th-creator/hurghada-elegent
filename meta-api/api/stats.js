@@ -74,7 +74,7 @@ function analyze({ days, cur, prev, camps, currency, ig, igPrev, page, top }) {
       A.push({ k: "good", t: `أحسن حملة: «${best.name}»، النتيجة فيها بـ ${money(best.cpr)}. ممكن تزوّد ميزانيتها 20% بس، مش أكتر مرة واحدة.` });
     }
     for (const c of live) {
-      if (!c.result.count && c.spend >= 10) A.push({ k: "bad", t: `«${c.name}» صرفت ${money(c.spend)} ومجابتش أي نتيجة. أنصح نوقفها أو نغيّر الإعلان فيها.` });
+      if (!c.result.count && c.spend >= (currency === "EGP" ? 300 : 10)) A.push({ k: "bad", t: `«${c.name}» صرفت ${money(c.spend)} ومجابتش أي نتيجة. أنصح نوقفها أو نغيّر الإعلان فيها.` });
       else if (c.frequency > 3.5) A.push({ k: "warn", t: `«${c.name}» نفس الناس شافتها ${c.frequency.toFixed(1)} مرة. الجمهور زهق، غيّر الإعلان أو وسّع الجمهور.` });
     }
   }
