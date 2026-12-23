@@ -191,6 +191,7 @@ html[dir="rtl"] .flip{transform:scaleX(-1)}
 @media(max-width:900px){.book-grid{grid-template-columns:1fr}}
 .panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:16px}
 .panel h2{font-size:20px;font-weight:800;color:var(--navy);margin-bottom:12px}
+.tdesc p{margin:0 0 10px;line-height:1.75}.tdesc p:last-child{margin-bottom:0}
 .trip-hero{border-radius:12px;overflow:hidden;height:clamp(220px,40vw,380px);margin-bottom:16px}
 .trip-hero img{width:100%;height:100%;object-fit:cover}
 .trip-hero{position:relative;touch-action:pan-y}
@@ -366,6 +367,7 @@ footer a{color:#fff}
    <div>
     <div class="trip-hero" id="bHero"><img id="bImg" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><button type="button" class="hnav prev" id="bPrev" aria-label="Previous photo">&lsaquo;</button><button type="button" class="hnav next" id="bNext" aria-label="Next photo">&rsaquo;</button><div class="hdots" id="bDots"></div></div>
     <div class="trip-title"><h1 id="bTitle">Trip</h1><div class="meta" id="bMeta"></div></div>
+    <div class="panel tdesc hide" id="bDescP"><div id="bDesc"></div></div>
     <div class="panel two">
      <div><h2 data-t="highlights">Highlights</h2><ul class="list ok" id="bHl"></ul></div>
      <div><h2 data-t="included">Included</h2><ul class="list ok" id="bInc"></ul></div>
@@ -564,7 +566,7 @@ const ROWS=[
 const GOES={"ta-cairo-bus":"cairo","ta-cairo-plane":"cairo","ta-cairo-private":"cairo","ta-luxor-bus":"luxor","ta-luxor-private":"luxor","ta-luxor-tut":"luxor","ta-sharm-naga":"sharm"};
 const inDest=t=>!S.dest||t.dest===S.dest||GOES[t.id]===S.dest;
 const TRIPS=ROWS.map(r=>{const o=r[14]||{},inc=o.inc||INC[r[2]];return{id:r[0],dest:r[1],cat:r[2],dur:r[3],img:r[4],price:r[5],cur:"€",usd:r[5],unit:o.unit||"pp",tag:o.tag,
- en:{t:r[6],loc:r[8],len:r[10],hl:r[12],inc:inc.en,info:(o.info&&o.info.en)||[]},ar:{t:r[7],loc:r[9],len:r[11],hl:r[13],inc:inc.ar,info:(o.info&&o.info.ar)||[]}}});
+ en:{t:r[6],loc:r[8],len:r[10],hl:r[12],inc:inc.en,info:(o.info&&o.info.en)||[],desc:""},ar:{t:r[7],loc:r[9],len:r[11],hl:r[13],inc:inc.ar,info:(o.info&&o.info.ar)||[],desc:""}}});
 const DESTS=[{id:"cairo",img:"cairo"},{id:"alexandria",img:"alex"},{id:"luxor",img:"luxor"},{id:"aswan",img:"aswan"},{id:"hurghada",img:"redsea"},{id:"sharm",img:"sharm"},{id:"desert",img:"desert"}];
 
 const T={
@@ -741,7 +743,7 @@ const cents=n=>Math.round(n*100)/100;
 /* tomorrow by Egypt's clock (the team works on Cairo time), whatever the visitor's time zone */
 const tomorrow=(()=>{try{return new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Cairo",year:"numeric",month:"2-digit",day:"2-digit"}).format(Date.now()+864e5)}catch(e){const d=new Date();d.setDate(d.getDate()+1);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}})();
 const wa=t=>"https://wa.me/"+WA+"?text="+encodeURIComponent(t);
-const tr=t=>{if(S.lang==="en"||S.lang==="ar")return t[S.lang];const e=t.en;return{t:tx(e.t),loc:tx(e.loc),len:tx(e.len),hl:e.hl.map(tx),inc:e.inc.map(tx),info:(e.info||[]).map(tx)}};
+const tr=t=>{if(S.lang==="en"||S.lang==="ar")return t[S.lang];const e=t.en;return{t:tx(e.t),loc:tx(e.loc),len:tx(e.len),hl:e.hl.map(tx),inc:e.inc.map(tx),info:(e.info||[]).map(tx),desc:String(e.desc||"").split("\n").map(tx).join("\n")}};
 const imgOf=t=>IMG[t.img]||(/^(https?:\/\/|\/api\/sheet\?photo=)/.test(t.img||"")?t.img:IMG.redsea);
 /* small copy (480px) of the site's own photos, and srcset so phones get a screen-sized file */
 const small=u=>/^\/img\/[a-z_0-9]+\.webp$/.test(u)?u.replace(/\.webp$/,"-s.webp"):u;
@@ -833,6 +835,8 @@ function paintBook(){
  const t=S.trip,x=tr(t),d=L();
  if(paintHero.id!==t.id){HI=0;paintHero.id=t.id}paintHero();$("bImg").alt=x.t;$("bTitle").textContent=x.t;
  $("bMeta").innerHTML=`<span><svg><use href="#i-pin"/></svg>${esc(x.loc)}</span><span><svg><use href="#i-clock"/></svg>${esc(x.len)}</span><span><svg><use href="#i-tag"/></svg>${esc(d.from)} ${money(t.cur,t.price)} ${esc(t.unit==="car"?d.perCar:d.perPerson)}</span>`;
+ /* the owner's own description of the trip (dashboard), one paragraph per line */
+ const ds=String(x.desc||"").split("\n").map(s=>s.trim()).filter(Boolean);$("bDescP").classList.toggle("hide",!ds.length);$("bDesc").innerHTML=ds.map(p=>`<p>${esc(p)}</p>`).join("");
  $("bHl").innerHTML=x.hl.map(i=>`<li><svg><use href="#i-check"/></svg>${esc(i)}</li>`).join("");
  $("bInc").innerHTML=x.inc.map(i=>`<li><svg><use href="#i-check"/></svg>${esc(i)}</li>`).join("");
  const info=x.info||[];$("bInfoP").classList.toggle("hide",!info.length);
@@ -1006,6 +1010,11 @@ function applySheet(rows){
   if(r.highlights_ar)t.ar.hl=String(r.highlights_ar).split("|").map(s=>s.trim()).filter(Boolean);
   if(t.fromSheet){if(r.category&&INC[r.category]){t.en.inc=INC[t.cat].en;t.ar.inc=INC[t.cat].ar}
    t.ar.t=t.ar.t||t.en.t;t.ar.loc=t.ar.loc||t.en.loc;t.ar.len=t.ar.len||t.en.len;if(!t.ar.hl.length)t.ar.hl=t.en.hl}
+  /* description and "included" written in the dashboard; an empty box keeps the site's own text */
+  if(r.desc_en)t.en.desc=String(r.desc_en).trim();if(r.desc_ar)t.ar.desc=String(r.desc_ar).trim();
+  const inc=v=>String(v||"").split("|").map(s=>s.trim()).filter(Boolean);
+  if(inc(r.inc_en).length)t.en.inc=inc(r.inc_en);if(inc(r.inc_ar).length)t.ar.inc=inc(r.inc_ar);
+  if(t.fromSheet){t.ar.desc=t.ar.desc||t.en.desc;if(!inc(r.inc_ar).length&&inc(r.inc_en).length)t.ar.inc=t.en.inc}
   t.usd=t.price;
  }
 }

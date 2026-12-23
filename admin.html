@@ -118,6 +118,8 @@ main{max-width:760px;margin:0 auto;padding:16px 14px 90px}
 select.inp{appearance:none}
 textarea.inp{padding:12px 16px;min-height:96px;font-family:inherit}
 details.more{margin-top:6px}details.more summary{cursor:pointer;display:list-item;color:var(--navy)}
+.tog .tl{display:flex;align-items:center;gap:8px}.tog svg{width:24px;height:24px;flex:none}
+.txt{background:var(--bg);border-radius:16px;padding:4px 14px 14px;margin-top:16px}.txt h4{margin:12px 0 2px;font-size:18px;color:var(--navy)}.txt .phint{margin-top:4px}
 .cancel{background:var(--bg);color:var(--ink)}
 /* stats page */
 .box{background:var(--card);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
@@ -200,6 +202,7 @@ ar:{dir:"rtl",other:"English",title:"لوحة المالك",login:"دخول",log
  price:"السعر",cur:"العملة",unit:"السعر لكل",pp:"فرد",car:"عربية",shown:"ظاهرة على الموقع",popular:"رحلة مميزة",
  titleEn:"اسم الرحلة (إنجليزي)",titleAr:"اسم الرحلة (عربي)",more:"تفاصيل الرحلة (اختياري)",placeEn:"المكان (إنجليزي)",placeAr:"المكان (عربي)",lenEn:"المدة (إنجليزي) مثال: 8 hours",lenAr:"المدة (عربي) مثال: 8 ساعات",hlEn:"أهم ما في الرحلة (إنجليزي) – سطر لكل نقطة",hlAr:"أهم ما في الرحلة (عربي) – سطر لكل نقطة",cat:"النوع",dest:"المكان",save:"حفظ",cancel:"إلغاء",hidden:"مخفية",
  needTitle:"اكتب اسم الرحلة بالإنجليزي والسعر",photo:"صورة الرحلة",newPhoto:"صورة جديدة",sitePhotos:"من صور الموقع",del:"حذف الرحلة",sure:"متأكد؟ اضغط تاني للحذف",deleted:"اتحذفت ✓",uploading:"بنرفع الصورة...",badImg:"الصورة دي مش هتنفع. جرّب صورة تانية.",
+ txtH:"وصف الرحلة",txtHint:"الكلام ده بيظهر في صفحة الرحلة على الموقع. لو فضّيت أي خانة، الموقع يرجع للنص الأصلي.",descAr:"الوصف (عربي)",descEn:"الوصف (إنجليزي)",incAr:"الرحلة تشمل (عربي) – سطر لكل نقطة",incEn:"الرحلة تشمل (إنجليزي) – سطر لكل نقطة",
  photos:"صور الرحلة",addPhotos:"ضيف صور",cover:"الغلاف",photoHint:"أول صورة هي الغلاف. دوس ⭐ على أي صورة تخليها الغلاف.",maxPhotos:"أقصى حاجة 10 صور للرحلة",uploadingN:"بنرفع الصور",
  sStatus:"الحجوزات حسب الحالة",sMoney:"الفلوس",sPaid:"اتدفع فعلاً",sExp:"مؤكد ولسه متدفعش",sTop:"أكتر الرحلات حجزاً",s30:"حجوزات آخر 30 يوم",sNone:"لسه مفيش حجوزات",
  cats:{day:"رحلات يومية",package:"باقات",cruise:"نيلية",safari:"سفاري",sea:"بحرية",shore:"موانئ",fun:"عروض وأكوا بارك",transfer:"توصيل مطار"},
@@ -216,6 +219,7 @@ en:{dir:"ltr",other:"عربي",title:"Owner dashboard",login:"Log in",loginH:"Ow
  price:"Price",cur:"Currency",unit:"Price per",pp:"person",car:"car",shown:"Shown on the site",popular:"Featured trip",
  titleEn:"Trip name (English)",titleAr:"Trip name (Arabic)",more:"Trip details (optional)",placeEn:"Place (English)",placeAr:"Place (Arabic)",lenEn:"Length (English), e.g. 8 hours",lenAr:"Length (Arabic), e.g. 8 ساعات",hlEn:"Highlights (English), one per line",hlAr:"Highlights (Arabic), one per line",cat:"Type",dest:"Place",save:"Save",cancel:"Cancel",hidden:"Hidden",
  needTitle:"Enter the English name and the price",photo:"Trip photo",newPhoto:"New photo",sitePhotos:"Site photos",del:"Delete trip",sure:"Sure? Tap again to delete",deleted:"Deleted ✓",uploading:"Uploading the photo...",badImg:"This photo can't be used. Try another one.",
+ txtH:"Trip description",txtHint:"This text shows on the trip page of the site. Empty a box to bring back the site's original text.",descAr:"Description (Arabic)",descEn:"Description (English)",incAr:"Included (Arabic), one per line",incEn:"Included (English), one per line",
  photos:"Trip photos",addPhotos:"Add photos",cover:"Cover",photoHint:"The first photo is the cover. Tap ⭐ on any photo to make it the cover.",maxPhotos:"10 photos per trip at most",uploadingN:"Uploading photos",
  sStatus:"Bookings by status",sMoney:"Money",sPaid:"Paid",sExp:"Confirmed, not paid yet",sTop:"Most booked trips",s30:"Bookings in the last 30 days",sNone:"No bookings yet",
  cats:{day:"Day tours",package:"Packages",cruise:"Nile cruises",safari:"Safari",sea:"Sea trips",shore:"Shore excursions",fun:"Shows & aqua parks",transfer:"Airport transfers"},
@@ -369,16 +373,27 @@ async function setStatus(ref,st,el){
 }
 
 /* ===== photos ===== */
-let IMGS=null;
-async function loadImgs(){
- if(IMGS)return IMGS;IMGS={};
- try{const h=await (await fetch("/",{cache:"force-cache"})).text();const i=h.indexOf("const IMG={");
-  if(i>=0){const line=h.slice(i,h.indexOf("\n",i));const re=/([a-z_0-9]+):"(data:image\/[a-z]+;base64,[^"]+|\/img\/[a-z_0-9]+\.webp)"/g;let m;while(m=re.exec(line))IMGS[m[1]]=m[2].replace(/^(\/img\/[a-z_0-9]+)\.webp$/,"$1-s.webp")}}catch(_){}
- return IMGS;
+let IMGS=null,BASE={},IMGP=null;
+/* reads the site's page once: its photos (key -> small file) and each built-in trip's texts, so the editor can show them */
+function loadImgs(){
+ if(IMGP)return IMGP;
+ IMGP=(async()=>{const m={};
+  try{const h=await (await fetch("/",{cache:"no-cache"})).text();const i=h.indexOf("const IMG={");
+   if(i>=0){const line=h.slice(i,h.indexOf("\n",i));const re=/([a-z_0-9]+):"(data:image\/[a-z]+;base64,[^"]+|\/img\/[a-z_0-9]+\.webp)"/g;let x;while(x=re.exec(line))m[x[1]]=x[2].replace(/^(\/img\/[a-z_0-9]+)\.webp$/,"$1-s.webp")}
+   try{const a=h.indexOf("const INC={"),b=h.indexOf("const TRIPS=");
+    if(a>=0&&b>a){const D=new Function(h.slice(a,b)+";return{ROWS,INC}")(),j=v=>(v||[]).join("|");
+     for(const r of D.ROWS){const o=r[14]||{},inc=o.inc||D.INC[r[2]]||{en:[],ar:[]};
+      BASE[r[0]]={place_en:r[8],place_ar:r[9],length_en:r[10],length_ar:r[11],highlights_en:j(r[12]),highlights_ar:j(r[13]),inc_en:j(inc.en),inc_ar:j(inc.ar),desc_en:"",desc_ar:""}}}}catch(_){}
+  }catch(_){}
+  IMGS=m;if(!Object.keys(m).length)IMGP=null; /* try again next time */
+  return m})();
+ return IMGP;
 }
 const MAXP=10;
 const picsOf=t=>[t.image,...String(t.images||"").split("|")].map(s=>String(s||"").trim()).filter(Boolean);
-const imgSrc=k=>{k=String(k||"").trim();if(/^https:\/\//.test(k)||/^data:image\//.test(k)||/^\/api\/sheet\?photo=/.test(k))return k;return(IMGS&&IMGS[k])||""};
+const imgSrc=k=>{k=String(k||"").trim();if(/^https:\/\//.test(k)||/^data:image\//.test(k)||/^\/api\/sheet\?photo=/.test(k))return k;
+ /* a site photo key: its small file, even before (or without) the site page being read */
+ return(IMGS&&IMGS[k])||(/^[a-z_0-9]+$/.test(k)?"/img/"+k+"-s.webp":"")};
 async function shrink(file){
  const url=URL.createObjectURL(file),img=new Image();
  await new Promise((r,j)=>{img.onload=r;img.onerror=j;img.src=url});
@@ -388,6 +403,15 @@ async function shrink(file){
 }
 
 /* ===== trips ===== */
+/* the trip page's texts the owner can change; list boxes hold one point per line (saved separated by |) */
+const TXT=[{k:"desc_ar",id:"eDa",lab:"descAr",rows:5},{k:"desc_en",id:"eDe",lab:"descEn",rows:5},
+ {k:"highlights_ar",id:"eHa",lab:"hlAr",rows:4,list:1},{k:"highlights_en",id:"eHe",lab:"hlEn",rows:4,list:1},
+ {k:"inc_ar",id:"eIa",lab:"incAr",rows:4,list:1},{k:"inc_en",id:"eIe",lab:"incEn",rows:4,list:1}];
+/* what the box shows: the owner's saved text, or else the site's own */
+const txtOf=(t,k)=>{const v=t&&t[k]!==undefined&&String(t[k]).trim()!==""?t[k]:((t&&BASE[t.id])||{})[k];const f=TXT.find(x=>x.k===k);
+ return f&&f.list?String(v||"").split("|").map(x=>x.trim()).filter(Boolean).join("\n"):String(v||"")};
+const txtVal=(f,v)=>f.list?String(v||"").split("\n").map(x=>x.replace(/\|/g,"/").trim()).filter(Boolean).join("|")
+ :String(v||"").replace(/\r/g,"").split("\n").map(x=>x.trim()).join("\n").replace(/\n{3,}/g,"\n\n").trim();
 function vTrips(){
  const d=L(),q=S.tq.trim().toLowerCase();
  const list=S.trips.filter(t=>String(t.deleted).toLowerCase()!=="yes"&&(!q||[t.id,t.title_en,t.title_ar].join(" ").toLowerCase().includes(q)));
@@ -402,7 +426,8 @@ function vTrips(){
  document.querySelectorAll("[data-t]").forEach(el=>el.onclick=()=>editTrip(S.trips.find(t=>t.id===el.dataset.t)));
  if(!IMGS)loadImgs().then(m=>{if(Object.keys(m).length&&S.view==="trips"&&!$("fT"))vTrips()});
 }
-function editTrip(t){
+async function editTrip(t){
+ if(t&&!Object.keys(BASE).length){$("layer").innerHTML='<div class="back"><div class="spin"><div></div></div></div>';await Promise.race([loadImgs(),new Promise(r=>setTimeout(r,4000))]);$("layer").innerHTML=""}
  const d=L(),isNew=!t;t=t||{id:"",title_en:"",title_ar:"",price:"",currency:"EUR",unit:"pp",category:"day",destination:"hurghada",active:"yes",popular:""};
  const opt=(arr,cur,lab)=>arr.map(v=>`<option value="${v}" ${v===cur?"selected":""}>${esc(lab?lab[v]:v)}</option>`).join("");
  const yes=v=>String(v||"").toLowerCase()==="yes";
@@ -418,14 +443,15 @@ function editTrip(t){
    <details class="more"><summary class="fl">${esc(d.more)}</summary>
     <div class="row2"><div><label class="fl" for="ePe">${esc(d.placeEn)}</label><input class="inp" id="ePe"></div><div><label class="fl" for="ePa">${esc(d.placeAr)}</label><input class="inp" id="ePa" dir="rtl"></div></div>
     <div class="row2"><div><label class="fl" for="eLe">${esc(d.lenEn)}</label><input class="inp" id="eLe"></div><div><label class="fl" for="eLa">${esc(d.lenAr)}</label><input class="inp" id="eLa" dir="rtl"></div></div>
-    <label class="fl" for="eHe">${esc(d.hlEn)}</label><textarea class="inp" id="eHe" rows="3"></textarea>
-    <label class="fl" for="eHa">${esc(d.hlAr)}</label><textarea class="inp" id="eHa" rows="3" dir="rtl"></textarea>
    </details>`:""}
   <div class="row2"><div><label class="fl">${esc(d.price)}</label><input class="inp" id="ePr" type="number" inputmode="decimal" min="0" step="1" value="${esc(num(t.price)||"")}" required style="font-size:26px;font-weight:800"></div>
   <div><label class="fl">${esc(d.cur)}</label><select class="inp" id="eCur">${opt(["EUR"],"EUR",{EUR:"€ EUR"})}</select></div></div>
   <label class="fl">${esc(d.unit)}</label><select class="inp" id="eUnit">${opt(["pp","car"],t.unit==="car"?"car":"pp",{pp:d.pp,car:d.car})}</select>
-  <label class="tog">${esc(d.shown)}<input type="checkbox" id="eAct" ${yes(t.active||"yes")?"checked":""}><span class="sw"></span></label>
-  <label class="tog">${ic("star","var(--gold)")} ${esc(d.popular)}<input type="checkbox" id="ePop" ${yes(t.popular)?"checked":""}><span class="sw"></span></label>
+  <label class="tog"><span class="tl">${esc(d.shown)}</span><input type="checkbox" id="eAct" ${yes(t.active||"yes")?"checked":""}><span class="sw"></span></label>
+  <label class="tog"><span class="tl">${ic("star","var(--gold)")}${esc(d.popular)}</span><input type="checkbox" id="ePop" ${yes(t.popular)?"checked":""}><span class="sw"></span></label>
+  <div class="txt"><h4>${esc(d.txtH)}</h4><p class="phint">${esc(d.txtHint)}</p>
+   ${TXT.map(f=>`<label class="fl" for="${f.id}">${esc(d[f.lab])}</label><textarea class="inp" id="${f.id}" rows="${f.rows}" dir="${f.k.endsWith("_ar")?"rtl":"ltr"}">${esc(txtOf(t,f.k))}</textarea>`).join("")}
+  </div>
   <div class="row2"><button class="btn cancel" type="button" id="eCancel">${esc(d.cancel)}</button><button class="btn" type="submit" id="eSave">${ic("check")}${esc(d.save)}</button></div>
   ${isNew?"":`<button class="btn del" type="button" id="eDel">${ic("trash")}${esc(d.del)}</button>`}
  </form></div>`;
@@ -457,9 +483,9 @@ function editTrip(t){
   const rec={id:t.id,price:String(num($("ePr").value)),currency:"EUR",unit:$("eUnit").value,active:$("eAct").checked?"yes":"no",popular:$("ePop").checked?"yes":""};
   if(isNew){const te=$("eTe").value.trim();if(!te||!$("ePr").value){toast(d.needTitle);return}
    let id="ta-"+te.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40);if(id==="ta-")id="ta-trip";let k=id,i=2;while(S.trips.some(x=>x.id===k))k=id+"-"+i++;
-   const lines=id=>$(id).value.split("\n").map(x=>x.replace(/\|/g,"/").trim()).filter(Boolean).join("|");
    Object.assign(rec,{id:k,title_en:te,title_ar:$("eTa").value.trim(),category:$("eCat").value,destination:$("eDest").value,duration:"day",image:"redsea",
-    place_en:$("ePe").value.trim(),place_ar:$("ePa").value.trim(),length_en:$("eLe").value.trim(),length_ar:$("eLa").value.trim(),highlights_en:lines("eHe"),highlights_ar:lines("eHa")})}
+    place_en:$("ePe").value.trim(),place_ar:$("ePa").value.trim(),length_en:$("eLe").value.trim(),length_ar:$("eLa").value.trim()})}
+  for(const f of TXT){const v=txtVal(f,$(f.id).value);if(isNew?v:v!==txtVal(f,txtOf(t,f.k)))rec[f.k]=v}
   $("eSave").disabled=true;
   try{const up=pics.filter(p=>/^data:image\//.test(p)).length;let n=0;
    for(let i=0;i<pics.length;i++){if(!/^data:image\//.test(pics[i]))continue;

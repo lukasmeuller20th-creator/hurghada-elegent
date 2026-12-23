@@ -61,6 +61,9 @@ async function overrides(host) {
 }
 const isOff = o => String((o && o.active) || "yes").toLowerCase() === "no";
 const bars = v => String(v || "").split("|").map(x => x.trim()).filter(Boolean);
+/* the owner's trip description: paragraphs separated by new lines */
+const txt = v => String(v || "").split("\n").map(x => x.trim()).filter(Boolean).join("\n");
+const clip = (s, n) => s.length <= n ? s : s.slice(0, s.lastIndexOf(" ", n - 1) > n / 2 ? s.lastIndexOf(" ", n - 1) : n - 1) + "…";
 /* the built-in trips with the owner's changes on top, plus the trips the owner added */
 function tripsWith(over) {
   const { trips } = load();
@@ -72,15 +75,15 @@ function tripsWith(over) {
     out[id] = !o ? b : {
       img: o.image && /^[a-z_0-9]+$/.test(o.image) ? o.image : b.img,
       price: o.price !== undefined && o.price !== "" && !isNaN(+o.price) ? +o.price : b.price, unit: o.unit || b.unit,
-      en: { t: o.title_en || b.en.t, len: o.length_en || b.en.len, hl: bars(o.highlights_en).length ? bars(o.highlights_en) : b.en.hl },
-      ar: { t: o.title_ar || b.ar.t, len: o.length_ar || b.ar.len, hl: bars(o.highlights_ar).length ? bars(o.highlights_ar) : b.ar.hl }
+      en: { t: o.title_en || b.en.t, len: o.length_en || b.en.len, hl: bars(o.highlights_en).length ? bars(o.highlights_en) : b.en.hl, desc: txt(o.desc_en) },
+      ar: { t: o.title_ar || b.ar.t, len: o.length_ar || b.ar.len, hl: bars(o.highlights_ar).length ? bars(o.highlights_ar) : b.ar.hl, desc: txt(o.desc_ar) }
     };
   }
   for (const id of Object.keys(over)) {
     const o = over[id];
     if (trips[id] || isOff(o) || !o.title_en || o.price === "" || isNaN(+o.price) || !/^[a-z0-9-]{1,80}$/.test(id)) continue;
-    const en = { t: o.title_en, len: o.length_en || "", hl: bars(o.highlights_en) };
-    out[id] = { img: "redsea", price: +o.price, unit: o.unit || "pp", en, ar: { t: o.title_ar || en.t, len: o.length_ar || en.len, hl: bars(o.highlights_ar).length ? bars(o.highlights_ar) : en.hl } };
+    const en = { t: o.title_en, len: o.length_en || "", hl: bars(o.highlights_en), desc: txt(o.desc_en) };
+    out[id] = { img: "redsea", price: +o.price, unit: o.unit || "pp", en, ar: { t: o.title_ar || en.t, len: o.length_ar || en.len, hl: bars(o.highlights_ar).length ? bars(o.highlights_ar) : en.hl, desc: txt(o.desc_ar) || en.desc } };
   }
   return out;
 }
@@ -99,7 +102,8 @@ function render(lang, id, over) {
   if (t) {
     const x = lang === "ar" ? t.ar : t.en; /* de/fr/ru/zh trip texts are translated in the browser */
     title = x.t + " – Top Agency Travel";
-    desc = [x.t + ": " + x.hl.slice(0, 3).join(lang === "ar" ? "، " : ", ") + ".", x.len ? x.len + "." : "", d.descTail].filter(Boolean).join(" ");
+    desc = (lang === "en" || lang === "ar") && x.desc ? clip(x.desc.replace(/\s+/g, " "), 160)
+      : [x.t + ": " + x.hl.slice(0, 3).join(lang === "ar" ? "، " : ", ") + ".", x.len ? x.len + "." : "", d.descTail].filter(Boolean).join(" ");
     if (/^[a-z_0-9]+$/.test(t.img)) img = t.img;
   }
   const url = ORIGIN + pagePath(lang, t ? id : "");
@@ -125,6 +129,8 @@ function render(lang, id, over) {
     const x = lang === "ar" ? t.ar : t.en;
     out = out.replace('<h1 id="bTitle">Trip</h1>', () => `<h1 id="bTitle">${esc(x.t)}</h1>`)
       .replace('<ul class="list ok" id="bHl"></ul>', () => `<ul class="list ok" id="bHl">${x.hl.map(h => `<li>${esc(h)}</li>`).join("")}</ul>`);
+    if (x.desc && (lang === "en" || lang === "ar"))
+      out = out.replace('<div class="panel tdesc hide" id="bDescP"><div id="bDesc"></div></div>', () => `<div class="panel tdesc" id="bDescP"><div id="bDesc">${x.desc.split("\n").map(p => `<p>${esc(p)}</p>`).join("")}</div></div>`);
     const ld = { "@context": "https://schema.org", "@type": "TouristTrip", name: x.t, description: desc, url, image: `${ORIGIN}/img/${img}.webp`, inLanguage: lang,
       provider: { "@type": "TravelAgency", name: "Top Agency Travel", url: ORIGIN, telephone: "+201098563744" } };
     if (t.price > 0) ld.offers = { "@type": "Offer", price: String(t.price), priceCurrency: "EUR", availability: "https://schema.org/InStock", url };

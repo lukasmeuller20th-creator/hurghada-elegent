@@ -14,7 +14,9 @@ const SEED = require("./_seed-trips.json");
 
 const STATUSES = ["New", "Confirmed", "Paid", "Cancelled"];
 const BOOK_TEXT = ["trip_id", "trip", "trip_date", "currency", "name", "phone", "email", "country", "hotel", "notes", "language"];
-const TRIP_EDITABLE = ["active","popular","price","currency","unit","category","destination","duration","image","images","title_en","title_ar","place_en","place_ar","length_en","length_ar","highlights_en","highlights_ar","deleted"];
+const TRIP_EDITABLE = ["active","popular","price","currency","unit","category","destination","duration","image","images","title_en","title_ar","place_en","place_ar","length_en","length_ar","highlights_en","highlights_ar","deleted","desc_en","desc_ar","inc_en","inc_ar"];
+/* longer texts: photo list, the trip description, highlights and what is included */
+const MAXLEN = { images: 5000, desc_en: 4000, desc_ar: 4000, highlights_en: 2000, highlights_ar: 2000, inc_en: 2000, inc_ar: 2000 };
 const ACCESS = "private";
 let BASE = ""; /* this backend's own address, so photo links work from any site */
 
@@ -153,7 +155,7 @@ async function admin(d) {
     if (!/^[a-z0-9-]{2,60}$/.test(id)) return { error: "bad_id" };
     return update("db/trips.json", () => ({}), over => {
       const o = over[id] || (over[id] = {});
-      for (const k of TRIP_EDITABLE) if (t[k] !== undefined) o[k] = k === "price" ? String(Number(t[k]) || 0) : str(t[k], k === "images" ? 5000 : 600);
+      for (const k of TRIP_EDITABLE) if (t[k] !== undefined) o[k] = k === "price" ? String(Number(t[k]) || 0) : str(t[k], MAXLEN[k] || 600);
       if (o.currency !== undefined) o.currency = "EUR";
     });
   }
