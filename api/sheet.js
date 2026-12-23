@@ -14,7 +14,7 @@ const SEED = require("./_seed-trips.json");
 
 const STATUSES = ["New", "Confirmed", "Paid", "Cancelled"];
 const BOOK_TEXT = ["trip_id", "trip", "trip_date", "currency", "name", "phone", "email", "country", "hotel", "notes", "language"];
-const TRIP_EDITABLE = ["active","popular","price","currency","unit","category","destination","duration","image","images","title_en","title_ar","place_en","place_ar","length_en","length_ar","highlights_en","highlights_ar","deleted","desc_en","desc_ar","inc_en","inc_ar"];
+const TRIP_EDITABLE = ["active","popular","price","currency","unit","category","destination","duration","image","images","title_en","title_ar","place_en","place_ar","length_en","length_ar","highlights_en","highlights_ar","deleted","desc_en","desc_ar","inc_en","inc_ar","child_price"];
 /* longer texts: photo list, the trip description, highlights and what is included */
 const MAXLEN = { images: 5000, desc_en: 4000, desc_ar: 4000, highlights_en: 2000, highlights_ar: 2000, inc_en: 2000, inc_ar: 2000 };
 const ACCESS = "private";
@@ -49,6 +49,8 @@ async function update(path, empty, fn) {
   }
   throw new Error("busy");
 }
+/* the owner's child price for a trip: a number of euros, or "" = the site's usual rule (half the adult price) */
+const childPrice = v => { const x = String(v == null ? "" : v).trim(); const n = Number(x); return x === "" || !isFinite(n) || n < 0 ? "" : String(Math.round(n * 100) / 100); };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const str = (v, max) => String(v == null ? "" : v).slice(0, max || 600).trim();
 
@@ -155,7 +157,7 @@ async function admin(d) {
     if (!/^[a-z0-9-]{2,60}$/.test(id)) return { error: "bad_id" };
     return update("db/trips.json", () => ({}), over => {
       const o = over[id] || (over[id] = {});
-      for (const k of TRIP_EDITABLE) if (t[k] !== undefined) o[k] = k === "price" ? String(Number(t[k]) || 0) : str(t[k], MAXLEN[k] || 600);
+      for (const k of TRIP_EDITABLE) if (t[k] !== undefined) o[k] = k === "price" ? String(Number(t[k]) || 0) : k === "child_price" ? childPrice(t[k]) : str(t[k], MAXLEN[k] || 600);
       if (o.currency !== undefined) o.currency = "EUR";
     });
   }

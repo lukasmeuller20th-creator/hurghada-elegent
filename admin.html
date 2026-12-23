@@ -76,6 +76,7 @@ main{max-width:760px;margin:0 auto;padding:16px 14px 90px}
 .trip .tt b{display:block;font-size:16px;line-height:1.35}
 .trip .tt span{color:var(--muted);font-size:14px}
 .trip .pr{font-weight:800;font-size:20px;font-family:"Outfit","Cairo",sans-serif;white-space:nowrap}
+.trip .pr small{display:block;font-size:12px;font-weight:600;color:var(--muted);text-align:end}
 .trip.off{opacity:.5}
 .trip svg{width:22px;height:22px;color:var(--muted);flex:none}
 .addbtn{margin:0 0 14px}
@@ -199,7 +200,7 @@ ar:{dir:"rtl",other:"English",title:"لوحة المالك",login:"دخول",log
  search:"ابحث بالاسم أو الرقم أو الرحلة",none:"مفيش حجوزات هنا",adults:"كبار",kids:"أطفال",
  wa:"واتساب",call:"اتصال",saved:"اتحفظ ✓",failed:"محصلش حفظ. جرّب تاني.",
  tripSearch:"ابحث عن رحلة",addTrip:"إضافة رحلة جديدة",editTrip:"تعديل الرحلة",newTrip:"رحلة جديدة",
- price:"السعر",cur:"العملة",unit:"السعر لكل",pp:"فرد",car:"عربية",shown:"ظاهرة على الموقع",popular:"رحلة مميزة",
+ price:"السعر",cur:"العملة",childPrice:"سعر الطفل (من 4 لـ 11 سنة)",childHint:"لو سبتها فاضية، الطفل بنص سعر الكبير.",child:"طفل",unit:"السعر لكل",pp:"فرد",car:"عربية",shown:"ظاهرة على الموقع",popular:"رحلة مميزة",
  titleEn:"اسم الرحلة (إنجليزي)",titleAr:"اسم الرحلة (عربي)",more:"تفاصيل الرحلة (اختياري)",placeEn:"المكان (إنجليزي)",placeAr:"المكان (عربي)",lenEn:"المدة (إنجليزي) مثال: 8 hours",lenAr:"المدة (عربي) مثال: 8 ساعات",hlEn:"أهم ما في الرحلة (إنجليزي) – سطر لكل نقطة",hlAr:"أهم ما في الرحلة (عربي) – سطر لكل نقطة",cat:"النوع",dest:"المكان",save:"حفظ",cancel:"إلغاء",hidden:"مخفية",
  needTitle:"اكتب اسم الرحلة بالإنجليزي والسعر",photo:"صورة الرحلة",newPhoto:"صورة جديدة",sitePhotos:"من صور الموقع",del:"حذف الرحلة",sure:"متأكد؟ اضغط تاني للحذف",deleted:"اتحذفت ✓",uploading:"بنرفع الصورة...",badImg:"الصورة دي مش هتنفع. جرّب صورة تانية.",
  txtH:"وصف الرحلة",txtHint:"الكلام ده بيظهر في صفحة الرحلة على الموقع. لو فضّيت أي خانة، الموقع يرجع للنص الأصلي.",descAr:"الوصف (عربي)",descEn:"الوصف (إنجليزي)",incAr:"الرحلة تشمل (عربي) – سطر لكل نقطة",incEn:"الرحلة تشمل (إنجليزي) – سطر لكل نقطة",
@@ -216,7 +217,7 @@ en:{dir:"ltr",other:"عربي",title:"Owner dashboard",login:"Log in",loginH:"Ow
  search:"Search name, code or trip",none:"No bookings here",adults:"adults",kids:"kids",
  wa:"WhatsApp",call:"Call",saved:"Saved ✓",failed:"Not saved. Try again.",
  tripSearch:"Search trips",addTrip:"Add a new trip",editTrip:"Edit trip",newTrip:"New trip",
- price:"Price",cur:"Currency",unit:"Price per",pp:"person",car:"car",shown:"Shown on the site",popular:"Featured trip",
+ price:"Price",cur:"Currency",childPrice:"Child price (4–11 years)",childHint:"Leave it empty and a child pays half the adult price.",child:"child",unit:"Price per",pp:"person",car:"car",shown:"Shown on the site",popular:"Featured trip",
  titleEn:"Trip name (English)",titleAr:"Trip name (Arabic)",more:"Trip details (optional)",placeEn:"Place (English)",placeAr:"Place (Arabic)",lenEn:"Length (English), e.g. 8 hours",lenAr:"Length (Arabic), e.g. 8 ساعات",hlEn:"Highlights (English), one per line",hlAr:"Highlights (Arabic), one per line",cat:"Type",dest:"Place",save:"Save",cancel:"Cancel",hidden:"Hidden",
  needTitle:"Enter the English name and the price",photo:"Trip photo",newPhoto:"New photo",sitePhotos:"Site photos",del:"Delete trip",sure:"Sure? Tap again to delete",deleted:"Deleted ✓",uploading:"Uploading the photo...",badImg:"This photo can't be used. Try another one.",
  txtH:"Trip description",txtHint:"This text shows on the trip page of the site. Empty a box to bring back the site's original text.",descAr:"Description (Arabic)",descEn:"Description (English)",incAr:"Included (Arabic), one per line",incEn:"Included (English), one per line",
@@ -420,7 +421,7 @@ function vTrips(){
   ${list.map((t,i)=>{const off=String(t.active||"yes").toLowerCase()==="no";return`<button class="trip ${off?"off":""}" data-t="${esc(t.id)}">
    ${imgSrc(t.image)?`<img class="thumb" src="${esc(imgSrc(t.image))}" alt="">`:`<span class="thumb" style="display:grid;place-items:center">${ic("boat")}</span>`}
    <div class="tt"><b>${String(t.popular).toLowerCase()==="yes"?"⭐ ":""}${esc(tripTitle(t))}</b><span>${off?esc(d.hidden)+" · ":""}${esc((d.cats[t.category]||""))}${picsOf(t).length>1?` · 📷 ${picsOf(t).length}`:""}</span></div>
-   <div class="pr">${fmtMoney("EUR",num(t.price))}</div></button>`}).join("")}`;
+   <div class="pr">${fmtMoney("EUR",num(t.price))}${String(t.child_price??"").trim()!==""&&t.unit!=="car"?`<small>${esc(d.child)} ${fmtMoney("EUR",num(t.child_price))}</small>`:""}</div></button>`}).join("")}`;
  $("bAdd").onclick=()=>editTrip(null);
  $("iTQ").oninput=e=>{S.tq=e.target.value;const pos=e.target.selectionStart;vTrips();$("iTQ").focus();$("iTQ").setSelectionRange(pos,pos)};
  document.querySelectorAll("[data-t]").forEach(el=>el.onclick=()=>editTrip(S.trips.find(t=>t.id===el.dataset.t)));
@@ -447,6 +448,7 @@ async function editTrip(t){
   <div class="row2"><div><label class="fl">${esc(d.price)}</label><input class="inp" id="ePr" type="number" inputmode="decimal" min="0" step="1" value="${esc(num(t.price)||"")}" required style="font-size:26px;font-weight:800"></div>
   <div><label class="fl">${esc(d.cur)}</label><select class="inp" id="eCur">${opt(["EUR"],"EUR",{EUR:"€ EUR"})}</select></div></div>
   <label class="fl">${esc(d.unit)}</label><select class="inp" id="eUnit">${opt(["pp","car"],t.unit==="car"?"car":"pp",{pp:d.pp,car:d.car})}</select>
+  <div id="eChW" class="${t.unit==="car"?"hide":""}"><label class="fl" for="eCh">${esc(d.childPrice)}</label><input class="inp" id="eCh" type="number" inputmode="decimal" min="0" step="0.01" value="${esc(String(t.child_price??"").trim())}"><p class="phint">${esc(d.childHint)}</p></div>
   <label class="tog"><span class="tl">${esc(d.shown)}</span><input type="checkbox" id="eAct" ${yes(t.active||"yes")?"checked":""}><span class="sw"></span></label>
   <label class="tog"><span class="tl">${ic("star","var(--gold)")}${esc(d.popular)}</span><input type="checkbox" id="ePop" ${yes(t.popular)?"checked":""}><span class="sw"></span></label>
   <div class="txt"><h4>${esc(d.txtH)}</h4><p class="phint">${esc(d.txtHint)}</p>
@@ -477,6 +479,10 @@ async function editTrip(t){
  if($("eDel"))$("eDel").onclick=async()=>{const b=$("eDel");if(!b.classList.contains("sure")){b.classList.add("sure");b.lastChild.textContent=d.sure;return}
   b.disabled=true;try{const j=await api({admin:"trip",trip:{id:t.id,active:"no",deleted:"yes"}});if(!j.ok)throw 0;
    Object.assign(t,{active:"no",deleted:"yes"});close();vTrips();toast(d.deleted)}catch(_){b.disabled=false;toast(d.failed)}};
+ /* child price box: the placeholder shows what a child pays if it stays empty (half the adult price) */
+ const chPh=()=>{const p=num($("ePr").value);$("eCh").placeholder=p?fmtMoney("EUR",p/2):""};chPh();
+ $("ePr").addEventListener("input",chPh);
+ $("eUnit").addEventListener("change",()=>$("eChW").classList.toggle("hide",$("eUnit").value==="car"));
  const close=()=>$("layer").innerHTML="";
  $("bk").onclick=e=>{if(e.target.id==="bk")close()};$("eCancel").onclick=close;
  $("fT").onsubmit=async e=>{e.preventDefault();
@@ -485,6 +491,8 @@ async function editTrip(t){
    let id="ta-"+te.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40);if(id==="ta-")id="ta-trip";let k=id,i=2;while(S.trips.some(x=>x.id===k))k=id+"-"+i++;
    Object.assign(rec,{id:k,title_en:te,title_ar:$("eTa").value.trim(),category:$("eCat").value,destination:$("eDest").value,duration:"day",image:"redsea",
     place_en:$("ePe").value.trim(),place_ar:$("ePa").value.trim(),length_en:$("eLe").value.trim(),length_ar:$("eLa").value.trim()})}
+  const chV=$("eCh").value.trim(),ch=chV===""?"":String(Math.round(num(chV)*100)/100);
+  if(isNew?ch:ch!==String(t.child_price??"").trim())rec.child_price=ch;
   for(const f of TXT){const v=txtVal(f,$(f.id).value);if(isNew?v:v!==txtVal(f,txtOf(t,f.k)))rec[f.k]=v}
   $("eSave").disabled=true;
   try{const up=pics.filter(p=>/^data:image\//.test(p)).length;let n=0;
