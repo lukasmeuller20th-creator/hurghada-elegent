@@ -209,6 +209,7 @@ html[dir="rtl"] .flip{transform:scaleX(-1)}
 .list li{display:flex;gap:8px;align-items:flex-start}
 .list svg{width:18px;height:18px;flex:none;margin-top:3px}
 .list.ok svg{color:var(--ok)}
+.list.no svg{color:var(--err)}.exch{margin-top:18px}
 .form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .form .full{grid-column:1/-1}
 @media(max-width:600px){.form{grid-template-columns:1fr}}
@@ -370,7 +371,7 @@ footer a{color:#fff}
     <div class="panel tdesc hide" id="bDescP"><div id="bDesc"></div></div>
     <div class="panel two">
      <div><h2 data-t="highlights">Highlights</h2><ul class="list ok" id="bHl"></ul></div>
-     <div><h2 data-t="included">Included</h2><ul class="list ok" id="bInc"></ul></div>
+     <div><h2 data-t="included">Included</h2><ul class="list ok" id="bInc"></ul><div class="hide" id="bExcW"><h2 data-t="notIncluded" class="exch">Not included</h2><ul class="list no" id="bExc"></ul></div></div>
     </div>
     <div class="panel hide" id="bInfoP"><h2 data-t="goodToKnow">Good to know</h2><ul class="list ok" id="bInfo"></ul></div>
     <form class="panel" id="detailsForm" novalidate>
@@ -566,7 +567,7 @@ const ROWS=[
 const GOES={"ta-cairo-bus":"cairo","ta-cairo-plane":"cairo","ta-cairo-private":"cairo","ta-luxor-bus":"luxor","ta-luxor-private":"luxor","ta-luxor-tut":"luxor","ta-sharm-naga":"sharm"};
 const inDest=t=>!S.dest||t.dest===S.dest||GOES[t.id]===S.dest;
 const TRIPS=ROWS.map(r=>{const o=r[14]||{},inc=o.inc||INC[r[2]];return{id:r[0],dest:r[1],cat:r[2],dur:r[3],img:r[4],price:r[5],cur:"€",usd:r[5],unit:o.unit||"pp",tag:o.tag,
- en:{t:r[6],loc:r[8],len:r[10],hl:r[12],inc:inc.en,info:(o.info&&o.info.en)||[],desc:""},ar:{t:r[7],loc:r[9],len:r[11],hl:r[13],inc:inc.ar,info:(o.info&&o.info.ar)||[],desc:""}}});
+ en:{t:r[6],loc:r[8],len:r[10],hl:r[12],inc:inc.en,info:(o.info&&o.info.en)||[],desc:"",exc:[]},ar:{t:r[7],loc:r[9],len:r[11],hl:r[13],inc:inc.ar,info:(o.info&&o.info.ar)||[],desc:"",exc:[]}}});
 const DESTS=[{id:"cairo",img:"cairo"},{id:"alexandria",img:"alex"},{id:"luxor",img:"luxor"},{id:"aswan",img:"aswan"},{id:"hurghada",img:"redsea"},{id:"sharm",img:"sharm"},{id:"desert",img:"desert"}];
 
 const T={
@@ -581,7 +582,7 @@ en:{dir:"ltr",lang:"العربية",help:"Help",findUs:"Find us on",addr:"Sherat
  found:n=>n+(n===1?" program":" programs"),none:"No trips match your filters.",clear:"Clear filters",
  from:"From",perPerson:"per person",bookNow:"Check availability",resNote:"Our team confirms availability and pickup time on WhatsApp.",carNote:"This price is per car, not per person. Tell us how many people and bags, and our team confirms the right vehicle on WhatsApp.",goodToKnow:"Good to know",siteTitle:"Top Agency Travel – Book Egypt Tours",metaDesc:"Day tours, sea trips, safaris, Nile cruises and airport transfers in Egypt with Top Agency Travel, Hurghada. Clear prices; our team confirms on WhatsApp.",descTail:"Book with Top Agency Travel; our team confirms on WhatsApp.",newTag:"Popular",
  t1:"Clear prices per person",t2:"No online payment needed",t3:"Professional tour guides",t4:"Fast reply on WhatsApp",
- backResults:"Back to results",highlights:"Highlights",included:"Included",yourDetails:"Your details",tripDate:"Trip date",fullName:"Full name",country:"Country",phone:"Phone / WhatsApp",email:"Email",hotel:"Hotel name (for pickup)",notes:"Special requests",
+ backResults:"Back to results",highlights:"Highlights",included:"Included",notIncluded:"Not included",yourDetails:"Your details",tripDate:"Trip date",fullName:"Full name",country:"Country",phone:"Phone / WhatsApp",email:"Email",hotel:"Hotel name (for pickup)",notes:"Special requests",
  errDate:"Choose a trip date.",errName:"Enter your full name.",errPhone:"Enter a phone number with country code.",errEmail:"Enter a valid email address.",
  priceSummary:"Price summary",total:"Total",noPay:"No payment now. Our team confirms your booking on WhatsApp.",continue:"Continue",
  editDetails:"Edit details",confTitle:"Review and send your booking",refLbl:"Request number",sendWa:"Confirm booking on WhatsApp",sendMail:"Send by email instead",
@@ -601,7 +602,7 @@ ar:{dir:"rtl",lang:"English",help:"مساعدة",findUs:"تابعنا على",ad
  found:n=>n+" برنامج",none:"لا توجد رحلات مطابقة.",clear:"إزالة التصفية",
  from:"يبدأ من",perPerson:"للفرد",bookNow:"اعرف المتاح",resNote:"فريقنا يؤكد المواعيد المتاحة وميعاد الاستلام على واتساب.",carNote:"السعر للسيارة وليس للفرد. اكتب لنا عدد الأفراد والحقائب، وفريقنا يؤكد السيارة المناسبة على واتساب.",goodToKnow:"معلومات مهمة",siteTitle:"Top Agency Travel – احجز رحلاتك في مصر",metaDesc:"رحلات يومية ورحلات بحرية وسفاري ورحلات نيلية وتوصيل مطارات في مصر مع Top Agency Travel في الغردقة. أسعار واضحة، وفريقنا يؤكد الحجز على واتساب.",descTail:"احجز مع Top Agency Travel، وفريقنا يؤكد الحجز على واتساب.",newTag:"الأكثر طلبًا",
  t1:"أسعار واضحة للفرد",t2:"بدون دفع أونلاين",t3:"مرشدون سياحيون محترفون",t4:"رد سريع على واتساب",
- backResults:"العودة للنتائج",highlights:"أبرز المحطات",included:"يشمل",yourDetails:"بياناتك",tripDate:"تاريخ الرحلة",fullName:"الاسم بالكامل",country:"الدولة",phone:"الهاتف / واتساب",email:"البريد الإلكتروني",hotel:"اسم الفندق (للاستلام)",notes:"طلبات خاصة",
+ backResults:"العودة للنتائج",highlights:"أبرز المحطات",included:"يشمل",notIncluded:"لا يشمل",yourDetails:"بياناتك",tripDate:"تاريخ الرحلة",fullName:"الاسم بالكامل",country:"الدولة",phone:"الهاتف / واتساب",email:"البريد الإلكتروني",hotel:"اسم الفندق (للاستلام)",notes:"طلبات خاصة",
  errDate:"اختر تاريخ الرحلة.",errName:"اكتب اسمك بالكامل.",errPhone:"اكتب رقم الهاتف مع كود الدولة.",errEmail:"اكتب بريدًا إلكترونيًا صحيحًا.",
  priceSummary:"ملخص السعر",total:"الإجمالي",noPay:"لا دفع الآن. فريقنا يؤكد حجزك على واتساب.",continue:"متابعة",
  editDetails:"تعديل البيانات",confTitle:"راجع حجزك وأرسله",refLbl:"رقم الطلب",sendWa:"أكّد الحجز على واتساب",sendMail:"أرسل بالبريد بدلًا من ذلك",
@@ -623,7 +624,7 @@ T.de={dir:"ltr",lang:"Deutsch",help:"Hilfe",findUs:"Finden Sie uns auf",addr:"Sh
  found:n=>n+(n===1?" Programm":" Programme"),none:"Keine Reisen entsprechen Ihren Filtern.",clear:"Filter zurücksetzen",
  from:"Ab",perPerson:"pro Person",bookNow:"Verfügbarkeit prüfen",resNote:"Unser Team bestätigt Verfügbarkeit und Abholzeit per WhatsApp.",carNote:"Der Preis gilt pro Auto, nicht pro Person. Nennen Sie uns Personen- und Gepäckzahl, unser Team bestätigt das passende Fahrzeug per WhatsApp.",goodToKnow:"Gut zu wissen",siteTitle:"Top Agency Travel – Ägypten-Ausflüge buchen",metaDesc:"Tagesausflüge, Bootstouren, Safaris, Nilkreuzfahrten und Flughafentransfers in Ägypten mit Top Agency Travel, Hurghada. Klare Preise, Bestätigung per WhatsApp.",descTail:"Buchen bei Top Agency Travel, Bestätigung per WhatsApp.",newTag:"Beliebt",
  t1:"Klare Preise pro Person",t2:"Keine Online-Zahlung nötig",t3:"Professionelle Reiseleiter",t4:"Schnelle Antwort per WhatsApp",
- backResults:"Zurück zu den Ergebnissen",highlights:"Höhepunkte",included:"Inklusive",yourDetails:"Ihre Daten",tripDate:"Reisedatum",fullName:"Vollständiger Name",country:"Land",phone:"Telefon / WhatsApp",email:"E-Mail",hotel:"Hotelname (für die Abholung)",notes:"Besondere Wünsche",
+ backResults:"Zurück zu den Ergebnissen",highlights:"Höhepunkte",included:"Inklusive",notIncluded:"Nicht inklusive",yourDetails:"Ihre Daten",tripDate:"Reisedatum",fullName:"Vollständiger Name",country:"Land",phone:"Telefon / WhatsApp",email:"E-Mail",hotel:"Hotelname (für die Abholung)",notes:"Besondere Wünsche",
  errDate:"Wählen Sie ein Reisedatum.",errName:"Geben Sie Ihren vollständigen Namen ein.",errPhone:"Geben Sie eine Telefonnummer mit Ländervorwahl ein.",errEmail:"Geben Sie eine gültige E-Mail-Adresse ein.",
  priceSummary:"Preisübersicht",total:"Gesamt",noPay:"Jetzt keine Zahlung. Unser Team bestätigt Ihre Buchung per WhatsApp.",continue:"Weiter",
  editDetails:"Daten ändern",confTitle:"Buchung prüfen und senden",refLbl:"Anfragenummer",sendWa:"Buchung per WhatsApp bestätigen",sendMail:"Stattdessen per E-Mail senden",
@@ -644,7 +645,7 @@ T.fr={dir:"ltr",lang:"Français",help:"Aide",findUs:"Retrouvez-nous sur",addr:"S
  found:n=>n+(n===1?" programme":" programmes"),none:"Aucune excursion ne correspond à vos filtres.",clear:"Effacer les filtres",
  from:"À partir de",perPerson:"par personne",bookNow:"Voir les disponibilités",resNote:"Notre équipe confirme la disponibilité et l'heure de prise en charge sur WhatsApp.",carNote:"Ce prix est par voiture, pas par personne. Indiquez le nombre de personnes et de bagages, notre équipe confirme le véhicule adapté sur WhatsApp.",goodToKnow:"Bon à savoir",siteTitle:"Top Agency Travel – Réservez vos excursions en Égypte",metaDesc:"Excursions, sorties en mer, safaris, croisières sur le Nil et transferts aéroport en Égypte avec Top Agency Travel, Hurghada. Prix clairs, confirmation sur WhatsApp.",descTail:"Réservez avec Top Agency Travel, confirmation sur WhatsApp.",newTag:"Populaire",
  t1:"Prix clairs par personne",t2:"Aucun paiement en ligne",t3:"Guides professionnels",t4:"Réponse rapide sur WhatsApp",
- backResults:"Retour aux résultats",highlights:"Points forts",included:"Inclus",yourDetails:"Vos informations",tripDate:"Date de l'excursion",fullName:"Nom complet",country:"Pays",phone:"Téléphone / WhatsApp",email:"E-mail",hotel:"Nom de l'hôtel (pour la prise en charge)",notes:"Demandes particulières",
+ backResults:"Retour aux résultats",highlights:"Points forts",included:"Inclus",notIncluded:"Non inclus",yourDetails:"Vos informations",tripDate:"Date de l'excursion",fullName:"Nom complet",country:"Pays",phone:"Téléphone / WhatsApp",email:"E-mail",hotel:"Nom de l'hôtel (pour la prise en charge)",notes:"Demandes particulières",
  errDate:"Choisissez une date.",errName:"Saisissez votre nom complet.",errPhone:"Saisissez un numéro avec l'indicatif du pays.",errEmail:"Saisissez une adresse e-mail valide.",
  priceSummary:"Récapitulatif du prix",total:"Total",noPay:"Aucun paiement maintenant. Notre équipe confirme votre réservation sur WhatsApp.",continue:"Continuer",
  editDetails:"Modifier",confTitle:"Vérifiez et envoyez votre réservation",refLbl:"Numéro de demande",sendWa:"Confirmer sur WhatsApp",sendMail:"Envoyer plutôt par e-mail",
@@ -665,7 +666,7 @@ T.ru={dir:"ltr",lang:"Русский",help:"Помощь",findUs:"Мы на",add
  found:n=>"Программ: "+n,none:"Нет экскурсий по выбранным фильтрам.",clear:"Сбросить фильтры",
  from:"От",perPerson:"за человека",bookNow:"Проверить наличие",resNote:"Наша команда подтвердит наличие мест и время трансфера в WhatsApp.",carNote:"Цена указана за автомобиль, а не за человека. Укажите число людей и чемоданов, и мы подтвердим подходящую машину в WhatsApp.",goodToKnow:"Полезно знать",siteTitle:"Top Agency Travel – экскурсии по Египту",metaDesc:"Экскурсии, морские прогулки, сафари, круизы по Нилу и трансферы в Египте с Top Agency Travel, Хургада. Понятные цены, подтверждение в WhatsApp.",descTail:"Бронируйте в Top Agency Travel, подтверждение в WhatsApp.",newTag:"Популярное",
  t1:"Понятные цены за человека",t2:"Без онлайн-оплаты",t3:"Профессиональные гиды",t4:"Быстрый ответ в WhatsApp",
- backResults:"Назад к результатам",highlights:"Главное",included:"Включено",yourDetails:"Ваши данные",tripDate:"Дата поездки",fullName:"Полное имя",country:"Страна",phone:"Телефон / WhatsApp",email:"Эл. почта",hotel:"Название отеля (для трансфера)",notes:"Особые пожелания",
+ backResults:"Назад к результатам",highlights:"Главное",included:"Включено",notIncluded:"Не включено",yourDetails:"Ваши данные",tripDate:"Дата поездки",fullName:"Полное имя",country:"Страна",phone:"Телефон / WhatsApp",email:"Эл. почта",hotel:"Название отеля (для трансфера)",notes:"Особые пожелания",
  errDate:"Выберите дату поездки.",errName:"Введите полное имя.",errPhone:"Введите номер телефона с кодом страны.",errEmail:"Введите правильный адрес эл. почты.",
  priceSummary:"Стоимость",total:"Итого",noPay:"Оплата сейчас не нужна. Наша команда подтвердит бронь в WhatsApp.",continue:"Продолжить",
  editDetails:"Изменить данные",confTitle:"Проверьте и отправьте бронь",refLbl:"Номер заявки",sendWa:"Подтвердить в WhatsApp",sendMail:"Отправить по эл. почте",
@@ -686,7 +687,7 @@ T.zh={dir:"ltr",lang:"中文",help:"帮助",findUs:"关注我们",addr:"赫尔�
  found:n=>"共 "+n+" 个项目",none:"没有符合筛选条件的行程。",clear:"清除筛选",
  from:"起价",perPerson:"每人",bookNow:"查询空位",resNote:"我们的团队会通过 WhatsApp 确认空位和接送时间。",carNote:"价格按车计算，不按人计算。请告诉我们人数和行李数量，我们的团队会通过 WhatsApp 确认合适的车型。",goodToKnow:"须知",siteTitle:"Top Agency Travel – 预订埃及行程",metaDesc:"Top Agency Travel（赫尔格达）提供埃及一日游、出海、沙漠探险、尼罗河游轮和机场接送。价格清晰，团队通过 WhatsApp 确认。",descTail:"在 Top Agency Travel 预订，团队通过 WhatsApp 确认。",newTag:"热门",
  t1:"每人价格清晰",t2:"无需在线付款",t3:"专业导游",t4:"WhatsApp 快速回复",
- backResults:"返回结果",highlights:"行程亮点",included:"费用包含",yourDetails:"您的信息",tripDate:"出行日期",fullName:"姓名",country:"国家",phone:"电话 / WhatsApp",email:"电子邮箱",hotel:"酒店名称（用于接送）",notes:"特殊要求",
+ backResults:"返回结果",highlights:"行程亮点",included:"费用包含",notIncluded:"费用不含",yourDetails:"您的信息",tripDate:"出行日期",fullName:"姓名",country:"国家",phone:"电话 / WhatsApp",email:"电子邮箱",hotel:"酒店名称（用于接送）",notes:"特殊要求",
  errDate:"请选择出行日期。",errName:"请输入姓名。",errPhone:"请输入带国家区号的电话号码。",errEmail:"请输入有效的电子邮箱。",
  priceSummary:"价格明细",total:"总价",noPay:"现在无需付款。我们的团队会通过 WhatsApp 确认您的预订。",continue:"继续",
  editDetails:"修改信息",confTitle:"核对并发送预订",refLbl:"申请编号",sendWa:"通过 WhatsApp 确认预订",sendMail:"改用电子邮件发送",
@@ -743,7 +744,7 @@ const cents=n=>Math.round(n*100)/100;
 /* tomorrow by Egypt's clock (the team works on Cairo time), whatever the visitor's time zone */
 const tomorrow=(()=>{try{return new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Cairo",year:"numeric",month:"2-digit",day:"2-digit"}).format(Date.now()+864e5)}catch(e){const d=new Date();d.setDate(d.getDate()+1);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}})();
 const wa=t=>"https://wa.me/"+WA+"?text="+encodeURIComponent(t);
-const tr=t=>{if(S.lang==="en"||S.lang==="ar")return t[S.lang];const e=t.en;return{t:tx(e.t),loc:tx(e.loc),len:tx(e.len),hl:e.hl.map(tx),inc:e.inc.map(tx),info:(e.info||[]).map(tx),desc:String(e.desc||"").split("\n").map(tx).join("\n")}};
+const tr=t=>{if(S.lang==="en"||S.lang==="ar")return t[S.lang];const e=t.en;return{t:tx(e.t),loc:tx(e.loc),len:tx(e.len),hl:e.hl.map(tx),inc:e.inc.map(tx),info:(e.info||[]).map(tx),exc:(e.exc||[]).map(tx),desc:String(e.desc||"").split("\n").map(tx).join("\n")}};
 const imgOf=t=>IMG[t.img]||(/^(https?:\/\/|\/api\/sheet\?photo=)/.test(t.img||"")?t.img:IMG.redsea);
 /* small copy (480px) of the site's own photos, and srcset so phones get a screen-sized file */
 const small=u=>/^\/img\/[a-z_0-9]+\.webp$/.test(u)?u.replace(/\.webp$/,"-s.webp"):u;
@@ -841,6 +842,7 @@ function paintBook(){
  const ds=String(x.desc||"").split("\n").map(s=>s.trim()).filter(Boolean);$("bDescP").classList.toggle("hide",!ds.length);$("bDesc").innerHTML=ds.map(p=>`<p>${esc(p)}</p>`).join("");
  $("bHl").innerHTML=x.hl.map(i=>`<li><svg><use href="#i-check"/></svg>${esc(i)}</li>`).join("");
  $("bInc").innerHTML=x.inc.map(i=>`<li><svg><use href="#i-check"/></svg>${esc(i)}</li>`).join("");
+ const exc=x.exc||[];$("bExcW").classList.toggle("hide",!exc.length);$("bExc").innerHTML=exc.map(i=>`<li><svg><use href="#i-x"/></svg>${esc(i)}</li>`).join("");
  const info=x.info||[];$("bInfoP").classList.toggle("hide",!info.length);
  $("bInfo").innerHTML=info.map(i=>`<li><svg><use href="#i-check"/></svg>${esc(i)}</li>`).join("");
  /* per-car price: no child discount text, and a note that the team confirms the vehicle */
@@ -1017,7 +1019,9 @@ function applySheet(rows){
   if(r.desc_en)t.en.desc=String(r.desc_en).trim();if(r.desc_ar)t.ar.desc=String(r.desc_ar).trim();
   const inc=v=>String(v||"").split("|").map(s=>s.trim()).filter(Boolean);
   if(inc(r.inc_en).length)t.en.inc=inc(r.inc_en);if(inc(r.inc_ar).length)t.ar.inc=inc(r.inc_ar);
-  if(t.fromSheet){t.ar.desc=t.ar.desc||t.en.desc;if(!inc(r.inc_ar).length&&inc(r.inc_en).length)t.ar.inc=t.en.inc}
+  /* not included: shown only when the owner wrote it */
+  if(r.exc_en!==undefined)t.en.exc=inc(r.exc_en);if(r.exc_ar!==undefined)t.ar.exc=inc(r.exc_ar);
+  if(t.fromSheet){t.ar.desc=t.ar.desc||t.en.desc;if(!inc(r.inc_ar).length&&inc(r.inc_en).length)t.ar.inc=t.en.inc;if(!(t.ar.exc||[]).length)t.ar.exc=t.en.exc||[]}
   t.usd=t.price;
  }
 }

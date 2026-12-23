@@ -14,9 +14,9 @@ const SEED = require("./_seed-trips.json");
 
 const STATUSES = ["New", "Confirmed", "Paid", "Cancelled"];
 const BOOK_TEXT = ["trip_id", "trip", "trip_date", "currency", "name", "phone", "email", "country", "hotel", "notes", "language"];
-const TRIP_EDITABLE = ["active","popular","price","currency","unit","category","destination","duration","image","images","title_en","title_ar","place_en","place_ar","length_en","length_ar","highlights_en","highlights_ar","deleted","desc_en","desc_ar","inc_en","inc_ar","child_price"];
+const TRIP_EDITABLE = ["active","popular","price","currency","unit","category","destination","duration","image","images","title_en","title_ar","place_en","place_ar","length_en","length_ar","highlights_en","highlights_ar","deleted","desc_en","desc_ar","inc_en","inc_ar","exc_en","exc_ar","child_price"];
 /* longer texts: photo list, the trip description, highlights and what is included */
-const MAXLEN = { images: 5000, desc_en: 4000, desc_ar: 4000, highlights_en: 2000, highlights_ar: 2000, inc_en: 2000, inc_ar: 2000 };
+const MAXLEN = { images: 5000, desc_en: 4000, desc_ar: 4000, highlights_en: 2000, highlights_ar: 2000, inc_en: 2000, inc_ar: 2000, exc_en: 2000, exc_ar: 2000 };
 const ACCESS = "private";
 let BASE = ""; /* this backend's own address, so photo links work from any site */
 

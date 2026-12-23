@@ -203,7 +203,7 @@ ar:{dir:"rtl",other:"English",title:"لوحة المالك",login:"دخول",log
  price:"السعر",cur:"العملة",childPrice:"سعر الطفل (من 4 لـ 11 سنة)",childHint:"لو سبتها فاضية، الطفل بنص سعر الكبير.",child:"طفل",unit:"السعر لكل",pp:"فرد",car:"عربية",shown:"ظاهرة على الموقع",popular:"رحلة مميزة",
  titleEn:"اسم الرحلة (إنجليزي)",titleAr:"اسم الرحلة (عربي)",more:"تفاصيل الرحلة (اختياري)",placeEn:"المكان (إنجليزي)",placeAr:"المكان (عربي)",lenEn:"المدة (إنجليزي) مثال: 8 hours",lenAr:"المدة (عربي) مثال: 8 ساعات",hlEn:"أهم ما في الرحلة (إنجليزي) – سطر لكل نقطة",hlAr:"أهم ما في الرحلة (عربي) – سطر لكل نقطة",cat:"النوع",dest:"المكان",save:"حفظ",cancel:"إلغاء",hidden:"مخفية",
  needTitle:"اكتب اسم الرحلة بالإنجليزي والسعر",photo:"صورة الرحلة",newPhoto:"صورة جديدة",sitePhotos:"من صور الموقع",del:"حذف الرحلة",sure:"متأكد؟ اضغط تاني للحذف",deleted:"اتحذفت ✓",uploading:"بنرفع الصورة...",badImg:"الصورة دي مش هتنفع. جرّب صورة تانية.",
- txtH:"وصف الرحلة",txtHint:"الكلام ده بيظهر في صفحة الرحلة على الموقع. لو فضّيت أي خانة، الموقع يرجع للنص الأصلي.",descAr:"الوصف (عربي)",descEn:"الوصف (إنجليزي)",incAr:"الرحلة تشمل (عربي) – سطر لكل نقطة",incEn:"الرحلة تشمل (إنجليزي) – سطر لكل نقطة",
+ txtH:"وصف الرحلة",txtHint:"الكلام ده بيظهر في صفحة الرحلة على الموقع. لو فضّيت أي خانة، الموقع يرجع للنص الأصلي.",descAr:"الوصف (عربي)",descEn:"الوصف (إنجليزي)",incAr:"الرحلة تشمل (عربي) – سطر لكل نقطة",incEn:"الرحلة تشمل (إنجليزي) – سطر لكل نقطة",excAr:"الرحلة لا تشمل (عربي) – سطر لكل نقطة",excEn:"الرحلة لا تشمل (إنجليزي) – سطر لكل نقطة",
  photos:"صور الرحلة",addPhotos:"ضيف صور",cover:"الغلاف",photoHint:"أول صورة هي الغلاف. دوس ⭐ على أي صورة تخليها الغلاف.",maxPhotos:"أقصى حاجة 10 صور للرحلة",uploadingN:"بنرفع الصور",
  sStatus:"الحجوزات حسب الحالة",sMoney:"الفلوس",sPaid:"اتدفع فعلاً",sExp:"مؤكد ولسه متدفعش",sTop:"أكتر الرحلات حجزاً",s30:"حجوزات آخر 30 يوم",sNone:"لسه مفيش حجوزات",
  cats:{day:"رحلات يومية",package:"باقات",cruise:"نيلية",safari:"سفاري",sea:"بحرية",shore:"موانئ",fun:"عروض وأكوا بارك",transfer:"توصيل مطار"},
@@ -220,7 +220,7 @@ en:{dir:"ltr",other:"عربي",title:"Owner dashboard",login:"Log in",loginH:"Ow
  price:"Price",cur:"Currency",childPrice:"Child price (4–11 years)",childHint:"Leave it empty and a child pays half the adult price.",child:"child",unit:"Price per",pp:"person",car:"car",shown:"Shown on the site",popular:"Featured trip",
  titleEn:"Trip name (English)",titleAr:"Trip name (Arabic)",more:"Trip details (optional)",placeEn:"Place (English)",placeAr:"Place (Arabic)",lenEn:"Length (English), e.g. 8 hours",lenAr:"Length (Arabic), e.g. 8 ساعات",hlEn:"Highlights (English), one per line",hlAr:"Highlights (Arabic), one per line",cat:"Type",dest:"Place",save:"Save",cancel:"Cancel",hidden:"Hidden",
  needTitle:"Enter the English name and the price",photo:"Trip photo",newPhoto:"New photo",sitePhotos:"Site photos",del:"Delete trip",sure:"Sure? Tap again to delete",deleted:"Deleted ✓",uploading:"Uploading the photo...",badImg:"This photo can't be used. Try another one.",
- txtH:"Trip description",txtHint:"This text shows on the trip page of the site. Empty a box to bring back the site's original text.",descAr:"Description (Arabic)",descEn:"Description (English)",incAr:"Included (Arabic), one per line",incEn:"Included (English), one per line",
+ txtH:"Trip description",txtHint:"This text shows on the trip page of the site. Empty a box to bring back the site's original text.",descAr:"Description (Arabic)",descEn:"Description (English)",incAr:"Included (Arabic), one per line",incEn:"Included (English), one per line",excAr:"Not included (Arabic), one per line",excEn:"Not included (English), one per line",
  photos:"Trip photos",addPhotos:"Add photos",cover:"Cover",photoHint:"The first photo is the cover. Tap ⭐ on any photo to make it the cover.",maxPhotos:"10 photos per trip at most",uploadingN:"Uploading photos",
  sStatus:"Bookings by status",sMoney:"Money",sPaid:"Paid",sExp:"Confirmed, not paid yet",sTop:"Most booked trips",s30:"Bookings in the last 30 days",sNone:"No bookings yet",
  cats:{day:"Day tours",package:"Packages",cruise:"Nile cruises",safari:"Safari",sea:"Sea trips",shore:"Shore excursions",fun:"Shows & aqua parks",transfer:"Airport transfers"},
@@ -407,7 +407,8 @@ async function shrink(file){
 /* the trip page's texts the owner can change; list boxes hold one point per line (saved separated by |) */
 const TXT=[{k:"desc_ar",id:"eDa",lab:"descAr",rows:5},{k:"desc_en",id:"eDe",lab:"descEn",rows:5},
  {k:"highlights_ar",id:"eHa",lab:"hlAr",rows:4,list:1},{k:"highlights_en",id:"eHe",lab:"hlEn",rows:4,list:1},
- {k:"inc_ar",id:"eIa",lab:"incAr",rows:4,list:1},{k:"inc_en",id:"eIe",lab:"incEn",rows:4,list:1}];
+ {k:"inc_ar",id:"eIa",lab:"incAr",rows:4,list:1},{k:"inc_en",id:"eIe",lab:"incEn",rows:4,list:1},
+ {k:"exc_ar",id:"eXa",lab:"excAr",rows:3,list:1},{k:"exc_en",id:"eXe",lab:"excEn",rows:3,list:1}];
 /* what the box shows: the owner's saved text, or else the site's own */
 const txtOf=(t,k)=>{const v=t&&t[k]!==undefined&&String(t[k]).trim()!==""?t[k]:((t&&BASE[t.id])||{})[k];const f=TXT.find(x=>x.k===k);
  return f&&f.list?String(v||"").split("|").map(x=>x.trim()).filter(Boolean).join("\n"):String(v||"")};
