@@ -198,7 +198,7 @@ ar:{dir:"rtl",other:"English",title:"لوحة المالك",login:"دخول",log
  tB:"الحجوزات",tT:"الرحلات والأسعار",tS:"الإحصائيات",tR:"تحديث",logout:"خروج",
  st:{New:"جديد",Confirmed:"مؤكد",Paid:"مدفوع",Cancelled:"ملغي"},all:"الكل",
  search:"ابحث بالاسم أو الرقم أو الرحلة",none:"مفيش حجوزات هنا",adults:"كبار",kids:"أطفال",
- wa:"واتساب",call:"اتصال",saved:"اتحفظ ✓",failed:"محصلش حفظ. جرّب تاني.",
+ wa:"واتساب",call:"اتصال",saved:"اتحفظ ✓",failed:"محصلش حفظ. جرّب تاني.",upFail:"الصورة مترفعتش. اتأكد من النت ودوس حفظ تاني، والصور اللي اترفعت مش هتضيع.",upLimit:"مساحة التخزين المجانية وصلت للحد.",
  tripSearch:"ابحث عن رحلة",addTrip:"إضافة رحلة جديدة",editTrip:"تعديل الرحلة",newTrip:"رحلة جديدة",
  price:"السعر",cur:"العملة",childPrice:"سعر الطفل (من 4 لـ 11 سنة)",childHint:"لو سبتها فاضية، الطفل بنص سعر الكبير.",child:"طفل",unit:"السعر لكل",pp:"فرد",car:"عربية",shown:"ظاهرة على الموقع",popular:"رحلة مميزة",
  titleEn:"اسم الرحلة (إنجليزي)",titleAr:"اسم الرحلة (عربي)",more:"تفاصيل الرحلة (اختياري)",placeEn:"المكان (إنجليزي)",placeAr:"المكان (عربي)",lenEn:"المدة (إنجليزي) مثال: 8 hours",lenAr:"المدة (عربي) مثال: 8 ساعات",hlEn:"أهم ما في الرحلة (إنجليزي) – سطر لكل نقطة",hlAr:"أهم ما في الرحلة (عربي) – سطر لكل نقطة",cat:"النوع",dest:"المكان",save:"حفظ",cancel:"إلغاء",hidden:"مخفية",
@@ -215,7 +215,7 @@ en:{dir:"ltr",other:"عربي",title:"Owner dashboard",login:"Log in",loginH:"Ow
  tB:"Bookings",tT:"Trips & prices",tS:"Stats",tR:"Refresh",logout:"Log out",
  st:{New:"New",Confirmed:"Confirmed",Paid:"Paid",Cancelled:"Cancelled"},all:"All",
  search:"Search name, code or trip",none:"No bookings here",adults:"adults",kids:"kids",
- wa:"WhatsApp",call:"Call",saved:"Saved ✓",failed:"Not saved. Try again.",
+ wa:"WhatsApp",call:"Call",saved:"Saved ✓",failed:"Not saved. Try again.",upFail:"A photo didn't upload. Check the internet and tap save again; photos already uploaded are kept.",upLimit:"The free storage limit is reached.",
  tripSearch:"Search trips",addTrip:"Add a new trip",editTrip:"Edit trip",newTrip:"New trip",
  price:"Price",cur:"Currency",childPrice:"Child price (4–11 years)",childHint:"Leave it empty and a child pays half the adult price.",child:"child",unit:"Price per",pp:"person",car:"car",shown:"Shown on the site",popular:"Featured trip",
  titleEn:"Trip name (English)",titleAr:"Trip name (Arabic)",more:"Trip details (optional)",placeEn:"Place (English)",placeAr:"Place (Arabic)",lenEn:"Length (English), e.g. 8 hours",lenAr:"Length (Arabic), e.g. 8 ساعات",hlEn:"Highlights (English), one per line",hlAr:"Highlights (Arabic), one per line",cat:"Type",dest:"Place",save:"Save",cancel:"Cancel",hidden:"Hidden",
@@ -271,7 +271,7 @@ function demoApi(b){
 const errText=e=>({wrong_password:L().wrong,locked:L().locked,no_password_set:L().noPass,no_storage:L().noStore}[e]||L().net);
 
 /* ===== chrome ===== */
-function toast(t){const el=document.createElement("div");el.className="toast";el.textContent=t;document.body.appendChild(el);setTimeout(()=>el.remove(),2200)}
+function toast(t){const el=document.createElement("div");el.className="toast";el.textContent=t;document.body.appendChild(el);setTimeout(()=>el.remove(),t.length>45?6000:2200)}
 function header(){
  const d=L();document.documentElement.lang=S.lang;document.documentElement.dir=d.dir;
  $("bLang").innerHTML=ic("globe")+esc(d.other);
@@ -400,7 +400,20 @@ async function shrink(file){
  await new Promise((r,j)=>{img.onload=r;img.onerror=j;img.src=url});
  const k=Math.min(1,1600/Math.max(img.width,img.height)),c=document.createElement("canvas");
  c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext("2d").drawImage(img,0,0,c.width,c.height);
- URL.revokeObjectURL(url);return c.toDataURL("image/jpeg",.82);
+ URL.revokeObjectURL(url);
+ /* keep each photo light enough for a phone connection and under the server's limit */
+ let q=.82,o=c.toDataURL("image/jpeg",q);while(o.length>1500000&&q>.45){q-=.12;o=c.toDataURL("image/jpeg",q)}
+ if(!/^data:image\/jpeg;base64,.{100}/.test(o))throw 0;return o;
+}
+
+/* one photo to the server; a dropped connection or a busy server is tried again by itself */
+async function sendPhoto(id,data){
+ let err="network";
+ for(let i=0;i<4;i++){
+  if(i)await new Promise(r=>setTimeout(r,800*i));
+  try{const p=await api({admin:"photo",id,data});if(p.ok&&p.url)return p.url;err=p.error||"server"}catch(_){err="network"}
+  if(!["network","server","busy"].includes(err))break}
+ throw{up:1,code:err};
 }
 
 /* ===== trips ===== */
@@ -467,15 +480,16 @@ async function editTrip(t){
   $("eGal").querySelectorAll("img").forEach(i=>i.classList.toggle("on",pics.includes(i.dataset.k)));
  };
  paintPics();
- $("ePhs").onclick=e=>{const b=e.target.closest("button");if(!b)return;
+ let saving=false; /* while saving, the photo list can't change, so no photo is skipped */
+ $("ePhs").onclick=e=>{const b=e.target.closest("button");if(!b||saving)return;
   if(b.dataset.rm!==undefined)pics.splice(+b.dataset.rm,1);
   else if(b.dataset.cov!==undefined)pics.unshift(pics.splice(+b.dataset.cov,1)[0]);
   paintPics()};
- $("eFile").onchange=async e=>{const fs=[...e.target.files];e.target.value="";
+ $("eFile").onchange=async e=>{const fs=[...e.target.files];e.target.value="";if(saving)return;$("eSave").disabled=true;
   for(const f of fs){if(pics.length>=MAXP){toast(d.maxPhotos);break}try{pics.push(await shrink(f))}catch(_){toast(d.badImg)}}
-  paintPics()};
+  $("eSave").disabled=false;paintPics()};
  $("eGalB").onclick=()=>$("eGal").classList.toggle("hide");
- $("eGal").onclick=e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k)return;const i=pics.indexOf(k);
+ $("eGal").onclick=e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k||saving)return;const i=pics.indexOf(k);
   if(i>=0)pics.splice(i,1);else if(pics.length>=MAXP){toast(d.maxPhotos);return}else pics.push(k);paintPics()};
  if($("eDel"))$("eDel").onclick=async()=>{const b=$("eDel");if(!b.classList.contains("sure")){b.classList.add("sure");b.lastChild.textContent=d.sure;return}
   b.disabled=true;try{const j=await api({admin:"trip",trip:{id:t.id,active:"no",deleted:"yes"}});if(!j.ok)throw 0;
@@ -495,15 +509,16 @@ async function editTrip(t){
   const chV=$("eCh").value.trim(),ch=chV===""?"":String(Math.round(num(chV)*100)/100);
   if(isNew?ch:ch!==String(t.child_price??"").trim())rec.child_price=ch;
   for(const f of TXT){const v=txtVal(f,$(f.id).value);if(isNew?v:v!==txtVal(f,txtOf(t,f.k)))rec[f.k]=v}
-  $("eSave").disabled=true;
+  $("eSave").disabled=true;saving=true;
   try{const up=pics.filter(p=>/^data:image\//.test(p)).length;let n=0;
    for(let i=0;i<pics.length;i++){if(!/^data:image\//.test(pics[i]))continue;
     toast(up>1?`${d.uploadingN} ${++n}/${up}`:d.uploading);
-    const p=await api({admin:"photo",id:rec.id,data:pics[i]});if(!p.ok||!p.url)throw 0;pics[i]=p.url}
+    pics[i]=await sendPhoto(rec.id,pics[i])}
    if(isNew||pics.join("|")!==pics0){rec.image=pics[0]||(isNew?"redsea":"");rec.images=pics.slice(1).join("|")}
-   const j=await api({admin:"trip",trip:rec});if(!j.ok)throw 0;
+   const j=await api({admin:"trip",trip:rec});if(!j.ok)throw{code:j.error};
    const ex=S.trips.find(x=>x.id===rec.id);if(ex)Object.assign(ex,rec);else S.trips.push(rec);close();vTrips();toast(d.saved)}
-  catch(_){$("eSave").disabled=false;toast(d.failed)}};
+  catch(e){saving=false;$("eSave").disabled=false;const c=e&&e.code;
+   toast((c==="storage_limit"?d.upLimit:e&&e.up?d.upFail:d.failed)+(c?` (${c})`:""))}};
 }
 
 /* ===== stats ===== */

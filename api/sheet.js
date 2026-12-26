@@ -22,10 +22,11 @@ let BASE = ""; /* this backend's own address, so photo links work from any site 
 
 /* ---------- blob helpers ---------- */
 async function readJson(path, fresh) {
-  const r = await get(path, { access: ACCESS, useCache: !fresh });
+  /* identity: a compressed answer carries a weak version tag (W/"..."), which the store then refuses on save */
+  const r = await get(path, { access: ACCESS, useCache: !fresh, headers: { "accept-encoding": "identity" } });
   if (!r || r.statusCode !== 200) return { data: null, etag: null };
   const text = await new Response(r.stream).text();
-  return { data: JSON.parse(text), etag: r.blob.etag };
+  return { data: JSON.parse(text), etag: String(r.blob.etag || "").replace(/^W\//, "") || null };
 }
 async function writeJson(path, data, etag) {
   const opts = { access: ACCESS, contentType: "application/json", addRandomSuffix: false, cacheControlMaxAge: 60 };
@@ -56,16 +57,24 @@ const str = (v, max) => String(v == null ? "" : v).slice(0, max || 600).trim();
 
 /* ---------- trips ---------- */
 async function tripOverrides(fresh) { return (await readJson("db/trips.json", fresh)).data || {}; }
+/* a photo field holds site photo names or links only; a photo's raw data (cut short when saved by mistake) is dropped */
+const photoList = v => String(v == null ? "" : v).split("|").map(x => x.trim()).filter(x => x && !/^data:/i.test(x)).join("|");
+function cleanPhotos(o) {
+  const r = Object.assign({}, o);
+  if (r.images !== undefined) r.images = photoList(r.images);
+  if (/^data:/i.test(String(r.image || ""))) delete r.image; /* back to the site's own cover */
+  return r;
+}
 /* every trip is priced in euro, whatever an older dashboard save says */
 const EUR = { currency: "EUR" };
 function mergedTrips(over) {
-  const rows = SEED.map(r => Object.assign({}, r, over[r.id] || {}, EUR));
-  for (const id of Object.keys(over)) if (!SEED.some(r => r.id === id)) rows.push(Object.assign({ id }, over[id], EUR));
+  const rows = SEED.map(r => Object.assign({}, r, cleanPhotos(over[r.id]), EUR));
+  for (const id of Object.keys(over)) if (!SEED.some(r => r.id === id)) rows.push(Object.assign({ id }, cleanPhotos(over[id]), EUR));
   return rows;
 }
 /* the website only needs the trips the owner changed; the rest is already in the page */
 function publicTrips(over) {
-  return Object.keys(over).map(id => Object.assign({}, SEED.find(r => r.id === id) || {}, over[id], { id }, EUR));
+  return Object.keys(over).map(id => Object.assign({}, SEED.find(r => r.id === id) || {}, cleanPhotos(over[id]), { id }, EUR));
 }
 
 /* ---------- password ---------- */
@@ -155,6 +164,7 @@ async function admin(d) {
   if (a === "trip") {
     const t = d.trip || {}, id = String(t.id || "").trim();
     if (!/^[a-z0-9-]{2,60}$/.test(id)) return { error: "bad_id" };
+    if (/(^|\|)\s*data:/i.test(String(t.image || "") + "|" + String(t.images || ""))) return { error: "photo_not_uploaded" };
     return update("db/trips.json", () => ({}), over => {
       const o = over[id] || (over[id] = {});
       for (const k of TRIP_EDITABLE) if (t[k] !== undefined) o[k] = k === "price" ? String(Number(t[k]) || 0) : k === "child_price" ? childPrice(t[k]) : str(t[k], MAXLEN[k] || 600);
@@ -226,6 +236,8 @@ module.exports = async (req, res) => {
   } catch (e) {
     const noStore = /No blob credentials|store.*not.*found/i.test(String(e && e.message));
     console.error(e);
-    return send(res, 200, { error: noStore ? "no_storage" : "server" });
+    const full = /suspended|quota|limit/i.test(String(e && e.name) + " " + String(e && e.message));
+    const busy = String(e && e.message) === "busy" || isConflict(e);
+    return send(res, 200, { error: noStore ? "no_storage" : full ? "storage_limit" : busy ? "busy" : "server" });
   }
 };
