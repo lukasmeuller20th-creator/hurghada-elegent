@@ -1,11 +1,17 @@
 {
+  "redirects": [
+    { "source": "/ar", "destination": "/", "permanent": true },
+    { "source": "/ar/", "destination": "/", "permanent": true },
+    { "source": "/ar/trips/:id", "destination": "/trips/:id", "permanent": true },
+    { "source": "/ar/trips/:id/", "destination": "/trips/:id", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/admin", "destination": "/admin.html" },
     { "source": "/sitemap.xml", "destination": "/api/page?sitemap=1" },
     { "source": "/trips/:id", "destination": "/api/page?id=:id" },
-    { "source": "/:lang(ar|de|fr|ru|zh)", "destination": "/api/page?lang=:lang" },
-    { "source": "/:lang(ar|de|fr|ru|zh)/", "destination": "/api/page?lang=:lang" },
-    { "source": "/:lang(ar|de|fr|ru|zh)/trips/:id", "destination": "/api/page?lang=:lang&id=:id" }
+    { "source": "/:lang(de|fr|ru|zh|it|es|pl|cs|ro|nl)", "destination": "/api/page?lang=:lang" },
+    { "source": "/:lang(de|fr|ru|zh|it|es|pl|cs|ro|nl)/", "destination": "/api/page?lang=:lang" },
+    { "source": "/:lang(de|fr|ru|zh|it|es|pl|cs|ro|nl)/trips/:id", "destination": "/api/page?lang=:lang&id=:id" }
   ],
   "functions": {
     "api/page.js": { "includeFiles": "index.html" }
@@ -13,6 +19,7 @@
   "headers": [
     { "source": "/admin", "headers": [{ "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }] },
     { "source": "/admin.html", "headers": [{ "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }] },
+    { "source": "/admin-ar.json", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] },
     { "source": "/img/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000" }] },
     { "source": "/fonts/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] }
   ]

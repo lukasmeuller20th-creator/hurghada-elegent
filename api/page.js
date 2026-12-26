@@ -1,10 +1,11 @@
 /**
  * Top Agency Travel – pages with their own address, for Google and link previews.
- *   /trips/<id>, /ar/trips/<id>, /de/… /fr/… /ru/… /zh/…  -> the same index.html, with this trip's
+ *   /trips/<id>, /de/trips/<id>, /fr/… and 8 more      -> the same index.html, with this trip's
  *   title, description, canonical link, language and photo already in the <head>.
- *   /ar, /de, /fr, /ru, /zh                              -> the home page in that language.
+ *   /de, /fr, /ru, /zh, /it, /es, /pl, /cs, /ro, /nl      -> the home page in that language.
  *   /sitemap.xml                                         -> every page, every language.
- * Trip texts come from the ROWS list inside index.html, so there is one place to edit trips.
+ * English is the main language. Trip texts come from the ROWS list inside index.html, their translations from i18n/<lang>.js.
+ * Old Arabic addresses (/ar, /ar/trips/<id>) are redirected to the English page in vercel.json.
  * The owner's dashboard changes are read from /api/sheet?a=trips (kept 1 minute at Vercel's edge, so the Blob store is
  * read at most about once a minute) and put into the page: a dashboard change shows within about 2 minutes,
  * the new price shows from the first paint, and trips added in the dashboard get a real page.
@@ -14,7 +15,13 @@ const path = require("path");
 const vm = require("vm");
 
 const ORIGIN = "https://topagencytravel.com";
-const LANGS = ["en", "ar", "de", "fr", "ru", "zh"];
+/* written out one by one so that Vercel puts these files next to the function */
+const I18N = {
+  de: require("../i18n/de.js"), fr: require("../i18n/fr.js"), ru: require("../i18n/ru.js"), zh: require("../i18n/zh.js"),
+  it: require("../i18n/it.js"), es: require("../i18n/es.js"), pl: require("../i18n/pl.js"), cs: require("../i18n/cs.js"),
+  ro: require("../i18n/ro.js"), nl: require("../i18n/nl.js")
+};
+const LANGS = ["en"].concat(Object.keys(I18N));
 let CACHE = null;
 let OVER = { at: 0, data: {} };
 
@@ -33,9 +40,10 @@ function load() {
     const ctx = {};
     vm.runInNewContext(html.slice(a, b) + "\n;this.ROWS=ROWS;\n" + html.slice(c, d) + "\n;this.T=T;", ctx, { timeout: 1000 });
     for (const r of ctx.ROWS) {
-      trips[r[0]] = { img: r[4], price: r[5], unit: (r[14] && r[14].unit) || "pp", en: { t: r[6], len: r[10], hl: r[12] }, ar: { t: r[7], len: r[11], hl: r[13] } };
+      trips[r[0]] = { img: r[4], price: r[5], unit: (r[14] && r[14].unit) || "pp", en: { t: r[6], len: r[10], hl: r[12] } };
     }
-    for (const l of LANGS) T[l] = ctx.T[l];
+    T.en = ctx.T.en;
+    for (const l in I18N) T[l] = I18N[l].ui;
   } catch (e) { console.error("page data", e); }
   const W = {};
   const m = /const IMGW=\{([^}]*)\}/.exec(html);
@@ -75,20 +83,24 @@ function tripsWith(over) {
     out[id] = !o ? b : {
       img: o.image && /^[a-z_0-9]+$/.test(o.image) ? o.image : b.img,
       price: o.price !== undefined && o.price !== "" && !isNaN(+o.price) ? +o.price : b.price, unit: o.unit || b.unit,
-      en: { t: o.title_en || b.en.t, len: o.length_en || b.en.len, hl: bars(o.highlights_en).length ? bars(o.highlights_en) : b.en.hl, desc: txt(o.desc_en) },
-      ar: { t: o.title_ar || b.ar.t, len: o.length_ar || b.ar.len, hl: bars(o.highlights_ar).length ? bars(o.highlights_ar) : b.ar.hl, desc: txt(o.desc_ar) }
+      en: { t: o.title_en || b.en.t, len: o.length_en || b.en.len, hl: bars(o.highlights_en).length ? bars(o.highlights_en) : b.en.hl, desc: txt(o.desc_en) }
     };
   }
   for (const id of Object.keys(over)) {
     const o = over[id];
     if (trips[id] || isOff(o) || !o.title_en || o.price === "" || isNaN(+o.price) || !/^[a-z0-9-]{1,80}$/.test(id)) continue;
     const en = { t: o.title_en, len: o.length_en || "", hl: bars(o.highlights_en), desc: txt(o.desc_en) };
-    out[id] = { img: "redsea", price: +o.price, unit: o.unit || "pp", en, ar: { t: o.title_ar || en.t, len: o.length_ar || en.len, hl: bars(o.highlights_ar).length ? bars(o.highlights_ar) : en.hl, desc: txt(o.desc_ar) || en.desc } };
+    out[id] = { img: "redsea", price: +o.price, unit: o.unit || "pp", en };
   }
   return out;
 }
 
 const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+/* the trip's words in this language; a text with no translation yet (the owner's own) stays in English here and is translated live in the browser */
+function words(lang, t) {
+  const m = I18N[lang], f = s => (m && m.x[s]) || s;
+  return { t: f(t.en.t), len: f(t.en.len), hl: t.en.hl.map(f), desc: t.en.desc };
+}
 const pagePath = (lang, id) => (lang === "en" ? "" : "/" + lang) + (id ? "/trips/" + id : "") || "/";
 
 function render(lang, id, over) {
@@ -100,10 +112,10 @@ function render(lang, id, over) {
   if (!html || !d) return { status: 500, body: html || "" };
   let title = d.siteTitle, desc = d.metaDesc, img = "s_pyrgroup";
   if (t) {
-    const x = lang === "ar" ? t.ar : t.en; /* de/fr/ru/zh trip texts are translated in the browser */
+    const x = words(lang, t), dot = d.dot || ".";
     title = x.t + " – Top Agency Travel";
-    desc = (lang === "en" || lang === "ar") && x.desc ? clip(x.desc.replace(/\s+/g, " "), 160)
-      : [x.t + ": " + x.hl.slice(0, 3).join(lang === "ar" ? "، " : ", ") + ".", x.len ? x.len + "." : "", d.descTail].filter(Boolean).join(" ");
+    desc = lang === "en" && x.desc ? clip(x.desc.replace(/\s+/g, " "), 160)
+      : [x.t + ": " + x.hl.slice(0, 3).join(d.sep || ", ") + dot, x.len ? x.len + dot : "", d.descTail].filter(Boolean).join(" ");
     if (/^[a-z_0-9]+$/.test(t.img)) img = t.img;
   }
   const url = ORIGIN + pagePath(lang, t ? id : "");
@@ -122,14 +134,16 @@ function render(lang, id, over) {
   if (t) /* on a trip page the big photo is the trip's own, not the home slideshow */
     out = out.replace(/<link rel="preload" as="image" id="pl-hero"[^>]*>/,
       `<link rel="preload" as="image" id="pl-hero" href="/img/${img}.webp" imagesrcset="/img/${img}-s.webp 480w, /img/${img}.webp ${W[img] || 1000}w" imagesizes="(max-width:900px) 100vw, 760px" fetchpriority="high">`);
-  if (lang === "ar")
-    out = out.replace('<link rel="preload" as="font"', '<link rel="preload" as="font" type="font/woff2" href="/fonts/cairo-arabic.woff2" crossorigin>\n<link rel="preload" as="font"');
+  if (lang !== "en") /* the site's own words in this language are in the page itself, before any script runs */
+    out = out.replace(/(data-t="(\w+)"[^>]*>)[^<]*(?=<)/g, (m, a, k) => typeof d[k] === "string" ? a + esc(d[k]) : m);
+  if (lang === "pl" || lang === "cs" || lang === "ro") /* letters like ł, ř, ș */
+    out = out.replace('<link rel="preload" as="font"', '<link rel="preload" as="font" type="font/woff2" href="/fonts/outfit-latin-ext.woff2" crossorigin>\n<link rel="preload" as="font"');
   if (t) {
     /* the trip's own words are in the page itself, not only added later by the page script, so search engines read them in every language */
-    const x = lang === "ar" ? t.ar : t.en;
+    const x = words(lang, t);
     out = out.replace('<h1 id="bTitle">Trip</h1>', () => `<h1 id="bTitle">${esc(x.t)}</h1>`)
       .replace('<ul class="list ok" id="bHl"></ul>', () => `<ul class="list ok" id="bHl">${x.hl.map(h => `<li>${esc(h)}</li>`).join("")}</ul>`);
-    if (x.desc && (lang === "en" || lang === "ar"))
+    if (x.desc && lang === "en")
       out = out.replace('<div class="panel tdesc hide" id="bDescP"><div id="bDesc"></div></div>', () => `<div class="panel tdesc" id="bDescP"><div id="bDesc">${x.desc.split("\n").map(p => `<p>${esc(p)}</p>`).join("")}</div></div>`);
     const ld = { "@context": "https://schema.org", "@type": "TouristTrip", name: x.t, description: desc, url, image: `${ORIGIN}/img/${img}.webp`, inLanguage: lang,
       provider: { "@type": "TravelAgency", name: "Top Agency Travel", url: ORIGIN, telephone: "+201098563744" } };
@@ -138,8 +152,11 @@ function render(lang, id, over) {
   }
   if (id && !t) out = out.replace("<head>", '<head>\n<meta name="robots" content="noindex">');
   /* the owner's dashboard changes, so the page shows them from the first paint (read by index.html) */
-  const rows = Object.keys(over).map(k => Object.assign({}, over[k], { id: k }));
-  if (rows.length) { const data = JSON.stringify(rows).replace(/</g, "\\u003c"); out = out.replace("<script>", () => '<script type="application/json" id="tat-trips">' + data + "</script>\n<script>"); }
+  const rows = Object.keys(over).map(k => { const o = Object.assign({}, over[k], { id: k }); for (const f of Object.keys(o)) if (f.endsWith("_ar")) delete o[f]; return o; });
+  let add = "";
+  if (I18N[lang]) add += "<script>(self.TATL=self.TATL||{})." + lang + "=(" + I18N[lang].src + ")()</script>\n";
+  if (rows.length) { const data = JSON.stringify(rows).replace(/</g, "\\u003c"); add += '<script type="application/json" id="tat-trips">' + data + "</script>\n"; }
+  if (add) out = out.replace("<script>", () => add + "<script>");
   return { status: id && !t ? 404 : 200, body: out };
 }
 
