@@ -383,8 +383,8 @@ function loadImgs(){
    if(i>=0){const line=h.slice(i,h.indexOf("\n",i));const re=/([a-z_0-9]+):"(data:image\/[a-z]+;base64,[^"]+|\/img\/[a-z_0-9]+\.webp)"/g;let x;while(x=re.exec(line))m[x[1]]=x[2].replace(/^(\/img\/[a-z_0-9]+)\.webp$/,"$1-s.webp")}
    try{const a=h.indexOf("const INC={"),b=h.indexOf("const TRIPS=");
     if(a>=0&&b>a){const D=new Function(h.slice(a,b)+";return{ROWS,INC}")(),j=v=>(v||[]).join("|");
-     for(const r of D.ROWS){const o=r[14]||{},inc=o.inc||D.INC[r[2]]||{en:[],ar:[]};
-      BASE[r[0]]={place_en:r[8],place_ar:r[9],length_en:r[10],length_ar:r[11],highlights_en:j(r[12]),highlights_ar:j(r[13]),inc_en:j(inc.en),inc_ar:j(inc.ar),desc_en:"",desc_ar:""}}}}catch(_){}
+     for(const r of D.ROWS){const o=r[14]||{},inc=o.inc||D.INC[r[2]]||{en:[],ar:[]},exc=o.exc||{en:[],ar:[]};
+      BASE[r[0]]={place_en:r[8],place_ar:r[9],length_en:r[10],length_ar:r[11],highlights_en:j(r[12]),highlights_ar:j(r[13]),inc_en:j(inc.en),inc_ar:j(inc.ar),exc_en:j(exc.en),exc_ar:j(exc.ar),desc_en:"",desc_ar:""}}}}catch(_){}
   }catch(_){}
   IMGS=m;if(!Object.keys(m).length)IMGP=null; /* try again next time */
   return m})();

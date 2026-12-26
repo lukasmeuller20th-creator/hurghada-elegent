@@ -259,6 +259,26 @@ footer{background:var(--navy);color:#B7C5D3;font-size:14px;padding:26px 0;margin
 footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
 footer a{color:#fff}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* floating buttons: WhatsApp on the left, message box on the right (same sides in every language) */
+.fab{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));z-index:42;width:56px;height:56px;border:0;border-radius:50%;display:grid;place-items:center;color:#fff;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.28)}
+.fab svg{width:32px;height:32px}
+.fab-wa{left:16px;background:var(--wa)}.fab-chat{right:16px;background:#D92B2B}
+.chat{position:fixed;right:16px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:43;width:min(340px,calc(100vw - 32px));max-height:calc(100vh - 170px);max-height:calc(100dvh - 170px);overflow:auto;background:#fff;color:var(--ink);border-radius:16px;box-shadow:0 14px 44px rgba(0,0,0,.3);padding:16px}
+.chat-h{display:flex;align-items:center;justify-content:space-between;gap:8px}.chat h2{font-size:18px;color:var(--navy)}
+.chat-x{width:44px;height:44px;margin:-8px;border:0;background:none;cursor:pointer;display:grid;place-items:center;color:var(--muted)}.chat-x svg{width:20px;height:20px}
+.chat p{margin:6px 0 10px;font-size:14px;color:var(--muted)}
+.chat-q{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chat-q button{min-height:38px;padding:4px 12px;border-radius:19px;border:1.5px solid var(--line);background:#fff;color:var(--navy);font-size:14px;font-weight:600;cursor:pointer;text-align:start}
+.chat textarea{width:100%;min-height:76px;border:1.5px solid var(--line);border-radius:10px;padding:10px;font-size:16px;resize:vertical;margin-bottom:10px}
+.chat-o{display:flex;justify-content:center;gap:20px;margin-top:8px;font-size:14px;font-weight:600}.chat-o a{color:var(--navy);padding:8px 4px}
+footer{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+@media(max-width:900px){
+  body.bookv .fab{bottom:calc(88px + env(safe-area-inset-bottom))}
+  body.bookv .chat{bottom:calc(154px + env(safe-area-inset-bottom));max-height:calc(100vh - 240px);max-height:calc(100dvh - 240px)}
+  body.bookv footer{padding-bottom:calc(158px + env(safe-area-inset-bottom))}
+  /* out of the way of the booking form and its buttons */
+  body.bookv.inform .fab,body.confv .fab{display:none}
+}
 </style>
 </head>
 <body>
@@ -272,6 +292,7 @@ footer a{color:#fff}
  <symbol id="i-back" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6-6-6 6 6 6"/></symbol>
  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="m20 20-4-4"/></symbol>
  <symbol id="i-shield" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+ <symbol id="i-smile" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5c-5.5 0-10 3.8-10 8.6 0 2.7 1.4 5.1 3.7 6.7L5 21.5l4.3-2c.9.2 1.8.3 2.7.3 5.5 0 10-3.9 10-8.7S17.5 2.5 12 2.5Z"/><path fill="none" stroke="#D92B2B" stroke-width="1.9" stroke-linecap="round" d="M7.8 11.8c1.9 3.3 6.5 3.3 8.4 0"/></symbol>
  <symbol id="i-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 5h16v11H9l-5 4V5Z"/></symbol>
  <symbol id="i-guide" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 7a3 3 0 1 0 0-.1M4 21v-2a5 5 0 0 1 10 0v2M16 3v8m0-8 4 2-4 2"/></symbol>
  <symbol id="i-tag" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 12V3h9l9 9-9 9-9-9Z"/><circle cx="7.5" cy="7.5" r="1.5" fill="currentColor"/></symbol>
@@ -434,6 +455,17 @@ footer a{color:#fff}
  <a href="https://topagencytravel.com/">topagencytravel.com</a>
 </div></footer>
 
+<a class="fab fab-wa" id="fabWa" href="https://wa.me/201098563744" target="_blank" rel="noopener" aria-label="WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
+<button type="button" class="fab fab-chat" id="fabChat" aria-expanded="false" aria-controls="chatBox"><svg aria-hidden="true"><use href="#i-smile"/></svg></button>
+<section class="chat hide" id="chatBox" role="dialog" aria-labelledby="chatT">
+ <div class="chat-h"><h2 id="chatT" data-t="chatT">Send us a message</h2><button type="button" class="chat-x" id="chatX"><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
+ <p data-t="chatNote">Write your question here. It opens in WhatsApp, and our team answers you there.</p>
+ <div class="chat-q" id="chatQ"></div>
+ <textarea id="chatM"></textarea>
+ <a class="btn btn-wa btn-block" id="chatWa" href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-t="chatSend">Send on WhatsApp</span></a>
+ <div class="chat-o"><a id="chatMail" href="#" data-t="chatMail">Email</a><a href="tel:+20653451059" data-t="chatCall">Call us</a></div>
+</section>
+
 <script>
 const IMG={selfie:"/img/selfie.webp",s_pyrgroup:"/img/s_pyrgroup.webp",s_gem:"/img/s_gem.webp",s_girls:"/img/s_girls.webp",s_boat:"/img/s_boat.webp",s_nile:"/img/s_nile.webp",s_marina:"/img/s_marina.webp",s_sea:"/img/s_sea.webp",s_gement:"/img/s_gement.webp",aqua:"/img/aqua.webp",jeep:"/img/jeep.webp",lantern:"/img/lantern.webp",snorkel:"/img/snorkel.webp",hero:"/img/hero.webp",cairo:"/img/cairo.webp",luxor:"/img/luxor.webp",aswan:"/img/aswan.webp",redsea:"/img/redsea.webp",dive:"/img/dive.webp",nile:"/img/nile.webp",balloon:"/img/balloon.webp",desert:"/img/desert.webp",siwa:"/img/siwa.webp",pyr:"/img/pyr.webp",alex:"/img/alex.webp",sinai:"/img/sinai.webp",sharm:"/img/sharm.webp",quad:"/img/quad.webp",mosque:"/img/mosque.webp",yacht:"/img/yacht.webp",car:"/img/car.webp",felucca:"/img/felucca.webp"};
 const IMGW={selfie:1000,s_pyrgroup:1000,s_gem:720,s_girls:720,s_boat:720,s_nile:720,s_marina:720,s_sea:720,s_gement:720,aqua:900,jeep:900,lantern:900,snorkel:900,hero:1000,cairo:900,luxor:900,aswan:900,redsea:900,dive:900,nile:900,balloon:900,desert:900,siwa:900,pyr:900,alex:900,sinai:900,sharm:900,quad:900,mosque:900,yacht:900,car:900,felucca:900};
@@ -566,8 +598,181 @@ const ROWS=[
 /* trips that start in Hurghada also show under the city they go to */
 const GOES={"ta-cairo-bus":"cairo","ta-cairo-plane":"cairo","ta-cairo-private":"cairo","ta-luxor-bus":"luxor","ta-luxor-private":"luxor","ta-luxor-tut":"luxor","ta-sharm-naga":"sharm"};
 const inDest=t=>!S.dest||t.dest===S.dest||GOES[t.id]===S.dest;
-const TRIPS=ROWS.map(r=>{const o=r[14]||{},inc=o.inc||INC[r[2]];return{id:r[0],dest:r[1],cat:r[2],dur:r[3],img:r[4],price:r[5],cur:"€",usd:r[5],unit:o.unit||"pp",tag:o.tag,
- en:{t:r[6],loc:r[8],len:r[10],hl:r[12],inc:inc.en,info:(o.info&&o.info.en)||[],desc:"",exc:[]},ar:{t:r[7],loc:r[9],len:r[11],hl:r[13],inc:inc.ar,info:(o.info&&o.info.ar)||[],desc:"",exc:[]}}});
+/* ===== Included / not included per trip =====
+   LINES: key -> [English, Arabic]. LISTS: trip id -> [included keys, not-included keys].
+   An empty list keeps the trip's own text above. The owner can still rewrite any list in /admin. */
+const LINES={
+ pick:["Hotel pickup and drop-off","استلام وتوصيل من الفندق"],
+ airport:["Pickup from Cairo Airport and return","الاستلام من مطار القاهرة والعودة إليه"],
+ port:["Pickup from the port and return","الاستلام من الميناء والعودة إليه"],
+ ac:["Air-conditioned transfers","انتقالات بسيارات مكيفة"],
+ guide:["Professional tour guide","مرشد سياحي محترف"],
+ fees:["Entrance fees to the listed sites","رسوم دخول الأماكن المذكورة في البرنامج"],
+ tax:["Taxes and service charges","الضرائب ورسوم الخدمة"],
+ fly:["Domestic flights","تذاكر الطيران الداخلي"],
+ water:["Bottled water","مياه معدنية"],
+ lunch:["Lunch","وجبة الغداء"],
+ lunches:["Lunch during the tours","الغداء أثناء الجولات"],
+ buffet:["Open buffet dinner","عشاء بوفيه مفتوح"],
+ shows:["Oriental and folklore shows","عروض شرقية وفلكلورية"],
+ alexHotel:["3 nights in Alexandria with breakfast","3 ليالٍ في الإسكندرية مع الإفطار"],
+ alexDays:["One day tour in Alexandria and one in El Alamein","جولة يوم في الإسكندرية وجولة يوم في العلمين"],
+ aptBoth:["Airport pickup and return","الاستقبال من المطار والعودة إليه"],
+ balloon:["Hot air balloon flight (about 45 minutes)","رحلة بالون طائر (حوالي 45 دقيقة)"],
+ snack:["Light refreshments","مشروبات ووجبات خفيفة"],
+ nileBoat:["Motorboat to the West Bank","لانش إلى البر الغربي"],
+ cert:["Flight certificate","شهادة الطيران"],
+ aswanNight:["1 night in Aswan with breakfast","ليلة في أسوان مع الإفطار"],
+ simbelNight:["1 night in Abu Simbel with breakfast","ليلة في أبو سمبل مع الإفطار"],
+ cairoNight:["Hotel night in Cairo with breakfast","ليلة فندقية في القاهرة مع الإفطار"],
+ luxorNight:["Hotel night in Luxor with breakfast","ليلة فندقية في الأقصر مع الإفطار"],
+ felucca:["Private felucca","فلوكة خاصة"],
+ captain:["Local captain","قائد محلي"],
+ meet:["Hotel meeting point","نقطة اللقاء في الفندق"],
+ boatFees:["Boat and entrance fees","رسوم المركب والدخول"],
+ feluccaRide:["Felucca ride","رحلة بالفلوكة"],
+ localGuide:["Local guide","مرشد محلي"],
+ sixIslands:["Speedboat trip to the islands","رحلة بالسبيد بوت إلى الجزر"],
+ snorkel:["Snorkeling equipment","معدات السنوركل"],
+ vest:["Life vest","سترة نجاة"],
+ islandLunch:["Lunch on the island","الغداء على الجزيرة"],
+ boatLunch:["Lunch on board","الغداء على المركب"],
+ boat:["Boat trip and fees","رحلة المركب ورسومها"],
+ snorkelGuide:["Snorkeling guide","مرشد سنوركل"],
+ parkFees:["Ras Mohamed National Park entry fees","رسوم دخول محمية رأس محمد"],
+ drinks:["Water and soft drinks","مياه ومشروبات غازية"],
+ jeep:["4x4 jeep transfers","الانتقالات بسيارات جيب 4x4"],
+ camel:["Camel ride","ركوب الجمال"],
+ bedouin:["Bedouin village visit with tea","زيارة قرية بدوية مع الشاي"],
+ bbq:["Barbecue dinner with water and soft drinks","عشاء مشويات مع مياه ومشروبات غازية"],
+ quad:["Quad bike and helmet","موتوسيكل رباعي وخوذة"],
+ quadGuide:["Quad bike guide","مرشد للموتوسيكلات"],
+ rides3:["All three boat rides","جولات المراكب الثلاث"],
+ jackets:["Life jackets","سترات نجاة"],
+ aqua:["Aqua park entry and all games","دخول الأكوا بارك وكل الألعاب"],
+ aquaLunch:["Lunch at the park","الغداء داخل الأكوا بارك"],
+ showTicket:["Show ticket","تذكرة العرض"],
+ dinnerShow:["Dinner before the show","العشاء قبل العرض"],
+ cruise4:["4 nights on the cruise with full board","4 ليالٍ على الكروز بإقامة كاملة"],
+ cruise3:["3 nights on the cruise with full board","3 ليالٍ على الكروز بإقامة كاملة"],
+ cruise:["Nile cruise with full board","كروز نيلي بإقامة كاملة"],
+ dahab4:["4 nights on the dahabiya with full board","4 ليالٍ على الدهبية بإقامة كاملة"],
+ dahab3:["3 nights on the dahabiya with full board","3 ليالٍ على الدهبية بإقامة كاملة"],
+ visits:["Guided temple visits","زيارات المعابد بمرشد"],
+ cairoHotel:["Cairo hotel with breakfast","فندق في القاهرة مع الإفطار"],
+ cairo4:["4 nights in Cairo with breakfast","4 ليالٍ في القاهرة مع الإفطار"],
+ cairo3:["3 nights in Cairo with breakfast","3 ليالٍ في القاهرة مع الإفطار"],
+ cairo2:["2 nights in Cairo with breakfast","ليلتان في القاهرة مع الإفطار"],
+ hrg2:["2 nights in Hurghada with breakfast","ليلتان في الغردقة مع الإفطار"],
+ sharm3:["3 nights in Sharm El Sheikh with breakfast","3 ليالٍ في شرم الشيخ مع الإفطار"],
+ train:["1 night on the sleeper train with half board","ليلة في قطار النوم بنصف إقامة"],
+ cairoTour:["Cairo day tour: museum, Pyramids and Sphinx","جولة يوم في القاهرة: المتحف والأهرامات وأبو الهول"],
+ cairoTour2:["Day tour to Sakkara, Memphis and Old Cairo","جولة يوم في سقارة وممفيس والقاهرة القديمة"],
+ alexTour:["Alexandria day tour","جولة يوم في الإسكندرية"],
+ flyAswan:["Flight from Cairo to Aswan","طيران من القاهرة إلى أسوان"],
+ flySharm:["Flight from Luxor to Sharm El Sheikh","طيران من الأقصر إلى شرم الشيخ"],
+ busSharm:["Air-conditioned bus from Sharm to Cairo","أتوبيس مكيف من شرم إلى القاهرة"],
+ roadHrg:["Road transfers Luxor – Hurghada and Hurghada – Cairo","انتقالات برية: الأقصر – الغردقة والغردقة – القاهرة"],
+ allTr:["All transfers between the listed stops","كل الانتقالات بين محطات البرنامج"],
+ tours2:["Two guided day tours","جولتان بمرشد سياحي"],
+ oasis:["1 night in Bahariya with half board","ليلة في الواحات البحرية بنصف إقامة"],
+ camp:["1 night camping in the White Desert with full board","ليلة تخييم في الصحراء البيضاء بإقامة كاملة"],
+ gear:["Camping gear","معدات التخييم"],
+ t4x4:["4x4 transport in the desert","سيارات 4x4 داخل الصحراء"],
+ desertGuide:["Desert guide","مرشد صحراوي"],
+ mealsProg:["Meals listed in the program","الوجبات المذكورة في البرنامج"],
+ siwa4:["4 nights in Siwa with breakfast and dinner","4 ليالٍ في سيوة مع الإفطار والعشاء"],
+ siwaCar:["4x4 transport inside Siwa","سيارات 4x4 داخل سيوة"],
+ cairoPick:["Pickup from your Cairo hotel and return","الاستلام من فندقك في القاهرة والعودة إليه"],
+ papyrus:["Visit to a papyrus workshop","زيارة ورشة بردي"],
+ extras:["Anything not mentioned in the program","أي إضافات غير مذكورة في البرنامج"],
+ tips:["Tips","الإكراميات"],
+ personal:["Personal expenses","المصروفات الشخصية"],
+ optional:["Optional activities","الأنشطة الاختيارية"],
+ visa:["Egypt entry visa","تأشيرة دخول مصر"],
+ intl:["International flights","الطيران الدولي"],
+ flights:["International and domestic flights","الطيران الدولي والداخلي"],
+ xDrinks:["Drinks","المشروبات"],
+ mealDrinks:["Drinks during meals","المشروبات مع الوجبات"],
+ mealsX:["Meals and drinks","الوجبات والمشروبات"],
+ library:["Tickets to the Alexandria Library reading area","تذاكر قاعة القراءة في مكتبة الإسكندرية"],
+ monuments:["Entrance fees to monuments","رسوم دخول الآثار"],
+ farPick:["Pickup from Makadi, Safaga, El Gouna, Sahl Hasheesh or Soma Bay (extra charge)","الاستلام من مكادي أو سفاجا أو الجونة أو سهل حشيش أو سوما باي (بتكلفة إضافية)"],
+ simbelOpt:["Optional trip to Abu Simbel","رحلة أبو سمبل الاختيارية"],
+ siwaDrinks:["Soft drinks at the Siwa hotel","المشروبات الغازية في فندق سيوة"]
+};
+const LISTS={
+ "gem-pyramids":["pick ac guide fees tax","extras tips"],
+ "gem-only":["pick ac guide fees tax","extras tips"],
+ "cairo-layover":["airport ac guide fees tax","extras visa"],
+ "cairo-dinner-cruise":["pick ac buffet shows tax","xDrinks extras"],
+ "luxor-from-cairo":["fly ac guide fees tax","extras visa"],
+ "alex-from-cairo":["pick ac guide fees tax","extras"],
+ "alex-museum":["pick ac guide tax","library extras"],
+ "alex-local":["pick ac guide fees tax","extras"],
+ "alex-food":["","monuments"],
+ "alex-alamein-4d":["aptBoth alexHotel alexDays ac guide fees tax","intl visa xDrinks personal tips"],
+ "luxor-east-west":["pick ac guide fees tax","extras tips"],
+ "luxor-west":["pick ac guide fees tax","extras tips"],
+ "luxor-tut":["pick ac guide fees tax","extras tips"],
+ "karnak-sound-light":["pick ac guide fees tax","extras tips"],
+ "dendera-abydos":["pick ac guide fees tax","extras tips"],
+ "edfu-komombo-luxor":["pick ac guide fees tax","extras tips"],
+ "luxor-balloon":["pick ac nileBoat balloon snack cert tax","extras tips"],
+ "abusimbel-from-luxor":["pick aswanNight simbelNight lunches ac guide fees tax","optional personal tips"],
+ "aswan-philae":["pick ac guide fees tax","extras tips"],
+ "abusimbel-road":["pick ac guide fees tax","extras tips"],
+ "kalabsha-nubian":["pick ac guide fees tax","extras tips"],
+ "abusimbel-flight":["pick fly ac guide fees tax","personal optional tips"],
+ "aswan-felucca":["felucca captain meet guide boatFees tax","personal tips"],
+ "elephantine":["feluccaRide localGuide meet fees tax","extras tips"],
+ "hrg-6-islands":["pick sixIslands snorkel vest islandLunch guide fees","farPick optional"],
+ "cairo-2d-from-hrg":["pick fly cairoNight lunches ac guide fees tax","extras optional personal tips"],
+ "cairo-luxor-2d-hrg":["pick fly luxorNight lunches water ac guide fees tax","extras optional personal tips"],
+ "nile-cruise-hrg":["cruise4 visits ac guide fees tax","xDrinks personal simbelOpt tips"],
+ "hrg-aqua-park":["pick ac aqua aquaLunch tax","personal optional tips"],
+ "sharm-tiran":["pick ac boat snorkel snorkelGuide boatLunch water tax","extras tips"],
+ "sharm-ras-mohamed":["pick ac guide parkFees snorkel boatLunch drinks tax","extras optional personal tips"],
+ "sharm-dahab":["pick jeep guide snorkel lunch water tax","extras optional personal tips"],
+ "sharm-st-catherine":["pick ac guide tax","extras optional personal tips"],
+ "sharm-bedouin-stars":["pick ac camel bedouin bbq tax","extras optional personal tips"],
+ "cairo-from-sharm":["pick fly ac guide fees tax","extras optional personal tips"],
+ "sharm-quad":["pick ac quad quadGuide bedouin tax","extras optional personal tips"],
+ "sharm-boat-combo":["pick ac rides3 jackets water tax","extras tips"],
+ "sharm-aqua-park":["pick ac aqua aquaLunch tax","personal optional tips"],
+ "sharm-1001-nights":["pick ac showTicket dinnerShow tax","extras tips"],
+ "dahabiya-5d":["dahab4 visits ac guide fees tax","visa flights mealDrinks optional personal tips"],
+ "dahabiya-4d":["dahab3 visits ac guide tax","flights optional personal tips"],
+ "lake-nasser-4d":["cruise3 visits ac guide tax","flights optional personal tips"],
+ "pkg-7d-cairo-nile":["cairoHotel cruise cairoTour fly ac guide fees tax","intl visa xDrinks personal tips"],
+ "pkg-8d-cairo-alex-nile":["cairo4 cruise3 cairoTour alexTour fly ac guide fees tax","intl visa mealDrinks optional personal tips"],
+ "pkg-9d-cairo-nile-hrg":["cairo3 cruise3 hrg2 cairoTour flyAswan roadHrg guide fees tax","visa optional personal tips"],
+ "pkg-11d-cairo-nile-sharm":["cairo3 cruise3 sharm3 train cairoTour cairoTour2 flySharm busSharm allTr guide fees tax","visa optional personal tips"],
+ "pkg-3d-cairo-solo":["cairo2 tours2 ac guide fees tax","intl visa xDrinks personal tips"],
+ "white-desert-3d":["cairoPick oasis camp gear mealsProg t4x4 desertGuide fees tax","intl visa personal tips"],
+ "cairo-desert-6d":["cairo3 oasis camp gear mealsProg aptBoth ac t4x4 guide fees tax","intl visa personal tips"],
+ "siwa-5d":["cairoPick siwa4 lunches ac siwaCar guide fees","intl visa siwaDrinks optional personal tips"],
+ "shore-safaga-luxor":["port ac guide fees lunch water tax","personal tips"],
+ "shore-alex-pyramids":["port ac guide fees water tax","extras tips"],
+ "shore-portsaid-pyramids":["port ac guide fees water papyrus tax","mealsX optional personal visa tips"],
+ "shore-alex-city":["port ac guide fees water tax","extras tips"],
+ "tr-cairo":["","visa"],
+ "tr-hurghada":["","visa"],
+ "tr-luxor":["","visa"],
+ "tr-aswan":["","visa"],
+ "tr-sharm":["","visa"],
+ "tr-alex":["","visa"],
+ "ta-cairo-plane":["","extras tips"],
+ "ta-luxor-private":["","optional personal tips"],
+ "ta-quad":["","extras tips"],
+ "ta-jeep":["","extras optional personal tips"],
+ "ta-sindbad-sub":["","extras tips"],
+ "ta-fantasia":["","extras tips"]
+};
+ROWS.forEach(r=>{const l=LISTS[r[0]];if(!l)return;const o=r[14]={...r[14]},mk=s=>{const k=s.split(" ");return{en:k.map(x=>LINES[x][0]),ar:k.map(x=>LINES[x][1])}};if(l[0])o.inc=mk(l[0]);if(l[1])o.exc=mk(l[1])});
+
+const TRIPS=ROWS.map(r=>{const o=r[14]||{},inc=o.inc||INC[r[2]],exc=o.exc||{en:[],ar:[]};return{id:r[0],dest:r[1],cat:r[2],dur:r[3],img:r[4],price:r[5],cur:"€",usd:r[5],unit:o.unit||"pp",tag:o.tag,
+ en:{t:r[6],loc:r[8],len:r[10],hl:r[12],inc:inc.en,info:(o.info&&o.info.en)||[],desc:"",exc:exc.en},ar:{t:r[7],loc:r[9],len:r[11],hl:r[13],inc:inc.ar,info:(o.info&&o.info.ar)||[],desc:"",exc:exc.ar}}});
 const DESTS=[{id:"cairo",img:"cairo"},{id:"alexandria",img:"alex"},{id:"luxor",img:"luxor"},{id:"aswan",img:"aswan"},{id:"hurghada",img:"redsea"},{id:"sharm",img:"sharm"},{id:"desert",img:"desert"}];
 
 const T={
@@ -590,6 +795,7 @@ en:{dir:"ltr",lang:"العربية",help:"Help",findUs:"Find us on",addr:"Sherat
  flightF:"Flight number and arrival time",lbl:{flight:"Flight",code:"Code",trip:"Trip",date:"Date",travelers:"Travelers",name:"Name",phone:"Phone",email:"Email",country:"Country",hotel:"Hotel",notes:"Requests",total:"Total"},
  paxTxt:(a,c)=>a+(a===1?" adult":" adults")+(c?" · "+c+(c===1?" child":" children"):""),
  rowA:(a,p)=>a+" × adult ("+p+")",rowC:(c,p)=>c+" × child ("+p+")",
+ chatT:"Send us a message",chatNote:"Write your question here. It opens in WhatsApp, and our team answers you there.",chatQs:["Is this trip available on my date?", "What time is the hotel pickup?", "How do I pay?"],chatPh:"Your question",chatSend:"Send on WhatsApp",chatMail:"Email",chatCall:"Call us",chatX:"Close",
  waHelp:"Hello Top Agency Travel, I need help planning a trip.",waHead:"New booking request",mailSubj:"Booking request"},
 ar:{dir:"rtl",lang:"English",help:"مساعدة",findUs:"تابعنا على",addr:"شارع شيراتون، خلف سوق أبو عشرة (المبنى الذي به المسجد)، الغردقة",gReviews:"117 تقييم",step1:"اختر الرحلة",step2:"بياناتك",step3:"التأكيد",
  heroTitle:"ابحث واحجز رحلتك في مصر",heroLead:"رحلات يومية، رحلات نيلية، باقات سياحية، سفاري، رحلات الموانئ وتوصيل المطارات. أسعار واضحة وحجز في دقائق.",
@@ -610,6 +816,7 @@ ar:{dir:"rtl",lang:"English",help:"مساعدة",findUs:"تابعنا على",ad
  flightF:"رقم الرحلة وميعاد الوصول",lbl:{flight:"رقم الرحلة",code:"Code",trip:"الرحلة",date:"التاريخ",travelers:"المسافرون",name:"الاسم",phone:"الهاتف",email:"البريد",country:"الدولة",hotel:"الفندق",notes:"طلبات",total:"الإجمالي"},
  paxTxt:(a,c)=>(a===2?"بالغان":a+(a===1?" بالغ":" بالغين"))+(c?" · "+(c===2?"طفلان":c+(c===1?" طفل":" أطفال")):""),
  rowA:(a,p)=>a+" × بالغ ("+p+")",rowC:(c,p)=>c+" × طفل ("+p+")",
+ chatT:"أرسل لنا رسالة",chatNote:"اكتب سؤالك هنا، وسيُفتح في واتساب ليرد عليك فريقنا هناك.",chatQs:["هل الرحلة متاحة في تاريخي؟", "متى موعد الاستلام من الفندق؟", "ما طريقة الدفع؟"],chatPh:"سؤالك",chatSend:"إرسال على واتساب",chatMail:"إيميل",chatCall:"اتصل بنا",chatX:"إغلاق",
  waHelp:"مرحبًا Top Agency Travel، أحتاج مساعدة في تخطيط رحلة.",waHead:"طلب حجز جديد",mailSubj:"طلب حجز"}
 };
 
@@ -632,6 +839,7 @@ T.de={dir:"ltr",lang:"Deutsch",help:"Hilfe",findUs:"Finden Sie uns auf",addr:"Sh
  flightF:"Flugnummer und Ankunftszeit",lbl:{flight:"Flug",code:"Code",trip:"Reise",date:"Datum",travelers:"Reisende",name:"Name",phone:"Telefon",email:"E-Mail",country:"Land",hotel:"Hotel",notes:"Wünsche",total:"Gesamt"},
  paxTxt:(a,c)=>a+(a===1?" Erwachsener":" Erwachsene")+(c?" · "+c+(c===1?" Kind":" Kinder"):""),
  rowA:(a,p)=>a+" × Erwachsener ("+p+")",rowC:(c,p)=>c+" × Kind ("+p+")",
+ chatT:"Schreiben Sie uns",chatNote:"Stellen Sie hier Ihre Frage. Sie öffnet sich in WhatsApp, und unser Team antwortet Ihnen dort.",chatQs:["Ist dieser Ausflug an meinem Datum verfügbar?", "Wann ist die Abholung am Hotel?", "Wie bezahle ich?"],chatPh:"Ihre Frage",chatSend:"Per WhatsApp senden",chatMail:"E-Mail",chatCall:"Anrufen",chatX:"Schließen",
  waHelp:"Hallo Top Agency Travel, ich brauche Hilfe bei der Planung einer Reise.",waHead:"Neue Buchungsanfrage",mailSubj:"Buchungsanfrage"};
 
 T.fr={dir:"ltr",lang:"Français",help:"Aide",findUs:"Retrouvez-nous sur",addr:"Sheraton Street, derrière le marché Abu Ashara (immeuble avec la mosquée), Hurghada",gReviews:"117 avis",step1:"Choisir l'excursion",step2:"Vos informations",step3:"Confirmer",
@@ -653,6 +861,7 @@ T.fr={dir:"ltr",lang:"Français",help:"Aide",findUs:"Retrouvez-nous sur",addr:"S
  flightF:"Numéro de vol et heure d'arrivée",lbl:{flight:"Vol",code:"Code",trip:"Excursion",date:"Date",travelers:"Voyageurs",name:"Nom",phone:"Téléphone",email:"E-mail",country:"Pays",hotel:"Hôtel",notes:"Demandes",total:"Total"},
  paxTxt:(a,c)=>a+(a===1?" adulte":" adultes")+(c?" · "+c+(c===1?" enfant":" enfants"):""),
  rowA:(a,p)=>a+" × adulte ("+p+")",rowC:(c,p)=>c+" × enfant ("+p+")",
+ chatT:"Écrivez-nous",chatNote:"Posez votre question ici. Elle s'ouvre dans WhatsApp et notre équipe vous y répond.",chatQs:["Cette excursion est-elle disponible à ma date ?", "À quelle heure est la prise en charge à l'hôtel ?", "Comment payer ?"],chatPh:"Votre question",chatSend:"Envoyer sur WhatsApp",chatMail:"E-mail",chatCall:"Appeler",chatX:"Fermer",
  waHelp:"Bonjour Top Agency Travel, j'ai besoin d'aide pour organiser un voyage.",waHead:"Nouvelle demande de réservation",mailSubj:"Demande de réservation"};
 
 T.ru={dir:"ltr",lang:"Русский",help:"Помощь",findUs:"Мы на",addr:"Sheraton Street, за рынком Абу Ашара (здание с мечетью), Хургада",gReviews:"117 отзывов",step1:"Выбор экскурсии",step2:"Ваши данные",step3:"Подтверждение",
@@ -674,6 +883,7 @@ T.ru={dir:"ltr",lang:"Русский",help:"Помощь",findUs:"Мы на",add
  flightF:"Номер рейса и время прилёта",lbl:{flight:"Рейс",code:"Code",trip:"Экскурсия",date:"Дата",travelers:"Путешественники",name:"Имя",phone:"Телефон",email:"Эл. почта",country:"Страна",hotel:"Отель",notes:"Пожелания",total:"Итого"},
  paxTxt:(a,c)=>{const f=(n,o,f2,f5)=>{const m=n%10,h=n%100;return n+" "+(m===1&&h!==11?o:m>=2&&m<=4&&(h<12||h>14)?f2:f5)};return f(a,"взрослый","взрослых","взрослых")+(c?" · "+f(c,"ребёнок","ребёнка","детей"):"")},
  rowA:(a,p)=>a+" × взрослый ("+p+")",rowC:(c,p)=>c+" × ребёнок ("+p+")",
+ chatT:"Напишите нам",chatNote:"Напишите здесь свой вопрос. Он откроется в WhatsApp, и наша команда ответит вам там.",chatQs:["Доступна ли экскурсия на мою дату?", "Во сколько забирают из отеля?", "Как оплатить?"],chatPh:"Ваш вопрос",chatSend:"Отправить в WhatsApp",chatMail:"Эл. почта",chatCall:"Позвонить",chatX:"Закрыть",
  waHelp:"Здравствуйте, Top Agency Travel! Мне нужна помощь в планировании поездки.",waHead:"Новая заявка на бронирование",mailSubj:"Заявка на бронирование"};
 
 T.zh={dir:"ltr",lang:"中文",help:"帮助",findUs:"关注我们",addr:"赫尔格达 Sheraton 街，Abu Ashara 市场后面（有清真寺的大楼）",gReviews:"117 条评价",step1:"选择行程",step2:"填写信息",step3:"确认",
@@ -695,6 +905,7 @@ T.zh={dir:"ltr",lang:"中文",help:"帮助",findUs:"关注我们",addr:"赫尔�
  flightF:"航班号和到达时间",lbl:{flight:"航班",code:"Code",trip:"行程",date:"日期",travelers:"人数",name:"姓名",phone:"电话",email:"邮箱",country:"国家",hotel:"酒店",notes:"要求",total:"总价"},
  paxTxt:(a,c)=>a+" 位成人"+(c?" · "+c+" 位儿童":""),
  rowA:(a,p)=>a+" × 成人（"+p+"）",rowC:(c,p)=>c+" × 儿童（"+p+"）",
+ chatT:"给我们留言",chatNote:"在这里写下您的问题。它会在 WhatsApp 中打开，我们的团队会在那里回复您。",chatQs:["我的日期有这个行程吗？", "酒店几点接？", "怎么付款？"],chatPh:"您的问题",chatSend:"通过 WhatsApp 发送",chatMail:"电子邮件",chatCall:"致电我们",chatX:"关闭",
  waHelp:"您好 Top Agency Travel，我需要帮助规划行程。",waHead:"新的预订请求",mailSubj:"预订请求"};
 
 const LANGS=["en","ar","de","fr","ru","zh"];
@@ -764,12 +975,24 @@ function paintText(){
  const d=L();document.documentElement.lang=S.lang;document.documentElement.dir=d.dir;
  document.querySelectorAll("[data-t]").forEach(el=>{const v=d[el.dataset.t];if(typeof v==="string")el.textContent=v});
  $("langSel").value=S.lang;$("waTop").href=wa(d.waHelp);$("waTop").setAttribute("aria-label",d.help+" – WhatsApp");$("logoLink").href=homeUrl();
+ $("fabWa").href=wa(d.waHelp);$("fabWa").setAttribute("aria-label","WhatsApp");$("fabChat").setAttribute("aria-label",d.chatT);$("chatX").setAttribute("aria-label",d.chatX);
+ $("chatM").placeholder=d.chatPh;$("chatM").setAttribute("aria-label",d.chatPh);$("chatQ").innerHTML=d.chatQs.map(q=>`<button type="button">${esc(q)}</button>`).join("");
  $("sDest").innerHTML=`<option value="">${esc(d.anyDest)}</option>`+DESTS.map(x=>`<option value="${x.id}">${esc(d.dest[x.id])}</option>`).join("");
  $("sDest").value=S.dest;
  $("sort").innerHTML=Object.entries(d.sorts).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join("");$("sort").value=S.sort;
  $("sort").setAttribute("aria-label",d.sortBy);
  ["sDate","dDate"].forEach(i=>$(i).min=tomorrow);
 }
+/* message box: no live agent behind it, so it only prepares the visitor's message for WhatsApp or email */
+const formSeen=new Set();if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>{es.forEach(e=>formSeen[e.isIntersecting?"add":"delete"](e.target));document.body.classList.toggle("inform",formSeen.size>0)},{rootMargin:"0px 0px -70px 0px"});document.querySelectorAll("#v-book .form,#v-book .summary").forEach(e=>io.observe(e))}
+function chatText(){const m=$("chatM").value.trim()||L().waHelp;return(document.body.classList.contains("bookv")||!$("v-confirm").classList.contains("hide"))&&S.trip?tr(S.trip).t+"\n"+m:m}
+function chatOpen(on){$("chatBox").classList.toggle("hide",!on);$("fabChat").setAttribute("aria-expanded",String(on));if(on)$("chatX").focus({preventScroll:true});else $("fabChat").focus({preventScroll:true})}
+$("fabChat").addEventListener("click",()=>chatOpen($("chatBox").classList.contains("hide")));
+$("chatX").addEventListener("click",()=>chatOpen(false));
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("chatBox").classList.contains("hide"))chatOpen(false)});
+$("chatQ").addEventListener("click",e=>{const b=e.target.closest("button");if(b)$("chatM").value=b.textContent});
+$("chatWa").addEventListener("click",e=>{e.currentTarget.href=wa(chatText())});
+$("chatMail").addEventListener("click",e=>{e.currentTarget.href="mailto:"+MAIL+"?body="+encodeURIComponent(chatText())});
 function paintPax(){
  const d=L();$("paxBtn").textContent=d.paxTxt(S.a,S.c);
  ["pa","pa2"].forEach(i=>$(i).textContent=S.a);["pc","pc2"].forEach(i=>$(i).textContent=S.c);
@@ -910,7 +1133,7 @@ function setHead(t){
 
 /* ===== routing (3 pages) ===== */
 function show(view){
- ["results","book","confirm"].forEach(v=>$("v-"+v).classList.toggle("hide",v!==view));document.body.classList.toggle("bookv",view==="book");
+ ["results","book","confirm"].forEach(v=>$("v-"+v).classList.toggle("hide",v!==view));document.body.classList.toggle("bookv",view==="book");document.body.classList.toggle("confv",view==="confirm");if(view==="confirm")$("chatBox").classList.add("hide");
  $("stepsBar").classList.toggle("hide",view==="results");
  const n={results:1,book:2,confirm:3}[view];
  [1,2,3].forEach(i=>{const li=$("st"+i);li.className=i<n?"done":i===n?"on":""});
@@ -1019,8 +1242,7 @@ function applySheet(rows){
   if(r.desc_en)t.en.desc=String(r.desc_en).trim();if(r.desc_ar)t.ar.desc=String(r.desc_ar).trim();
   const inc=v=>String(v||"").split("|").map(s=>s.trim()).filter(Boolean);
   if(inc(r.inc_en).length)t.en.inc=inc(r.inc_en);if(inc(r.inc_ar).length)t.ar.inc=inc(r.inc_ar);
-  /* not included: shown only when the owner wrote it */
-  if(r.exc_en!==undefined)t.en.exc=inc(r.exc_en);if(r.exc_ar!==undefined)t.ar.exc=inc(r.exc_ar);
+  if(inc(r.exc_en).length)t.en.exc=inc(r.exc_en);if(inc(r.exc_ar).length)t.ar.exc=inc(r.exc_ar);
   if(t.fromSheet){t.ar.desc=t.ar.desc||t.en.desc;if(!inc(r.inc_ar).length&&inc(r.inc_en).length)t.ar.inc=t.en.inc;if(!(t.ar.exc||[]).length)t.ar.exc=t.en.exc||[]}
   t.usd=t.price;
  }
