@@ -205,7 +205,13 @@ button,input,select,textarea{font:inherit;color:inherit}
 .list li{display:flex;gap:8px;align-items:flex-start}
 .list svg{width:18px;height:18px;flex:none;margin-top:3px}
 .list.ok svg{color:var(--ok)}
-.list.no svg{color:var(--err)}.exch{margin-top:18px}
+.list.no svg{color:var(--err)}
+.io{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:16px}
+.io .panel{flex:1 1 260px;margin:0;padding:16px 18px;border-width:2px}
+.io h2{display:flex;align-items:center;gap:10px}
+.io h2 svg{width:28px;height:28px;padding:5px;border-radius:50%;color:#fff;flex:none}
+.io-yes{border-color:var(--ok);background:#F1FAF5}.io-yes h2{color:var(--ok)}.io-yes h2 svg{background:var(--ok)}
+.io-no{border-color:var(--err);background:#FEF4F4}.io-no h2{color:var(--err)}.io-no h2 svg{background:var(--err)}
 .form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .form .full{grid-column:1/-1}
 @media(max-width:600px){.form{grid-template-columns:1fr}}
@@ -224,7 +230,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .note svg{width:18px;height:18px;flex:none;margin-top:2px}
 .mbar{display:none}
 .hp{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.txw .card-mid,.txw .trip-title,.txw #bHl,.txw #bInc,.txw #bInfo,.txw .mini{visibility:hidden}
+.txw .card-mid,.txw .trip-title,.txw #bHl,.txw #bInc,.txw #bExc,.txw #bInfo,.txw .mini{visibility:hidden}
 @media(max-width:900px){
   .summary{position:static}
   .summary .btn-go{display:none}
@@ -386,10 +392,11 @@ footer{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
     <div class="trip-hero" id="bHero"><img id="bImg" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><button type="button" class="hnav prev" id="bPrev" aria-label="Previous photo">&lsaquo;</button><button type="button" class="hnav next" id="bNext" aria-label="Next photo">&rsaquo;</button><div class="hdots" id="bDots"></div></div>
     <div class="trip-title"><h1 id="bTitle">Trip</h1><div class="meta" id="bMeta"></div></div>
     <div class="panel tdesc hide" id="bDescP"><div id="bDesc"></div></div>
-    <div class="panel two">
-     <div><h2 data-t="highlights">Highlights</h2><ul class="list ok" id="bHl"></ul></div>
-     <div><h2 data-t="included">Included</h2><ul class="list ok" id="bInc"></ul><div class="hide" id="bExcW"><h2 data-t="notIncluded" class="exch">Not included</h2><ul class="list no" id="bExc"></ul></div></div>
+    <div class="io">
+     <section class="panel io-yes"><h2><svg aria-hidden="true"><use href="#i-check"/></svg><span data-t="included">Included</span></h2><ul class="list ok" id="bInc"></ul></section>
+     <section class="panel io-no hide" id="bExcW"><h2><svg aria-hidden="true"><use href="#i-x"/></svg><span data-t="notIncluded">Not included</span></h2><ul class="list no" id="bExc"></ul></section>
     </div>
+    <div class="panel"><h2 data-t="highlights">Highlights</h2><ul class="list ok" id="bHl"></ul></div>
     <div class="panel hide" id="bInfoP"><h2 data-t="goodToKnow">Good to know</h2><ul class="list ok" id="bInfo"></ul></div>
     <form class="panel" id="detailsForm" novalidate>
      <h2 data-t="yourDetails">Your details</h2>
@@ -765,7 +772,37 @@ const LISTS={
  "ta-quad":["","extras tips"],
  "ta-jeep":["","extras optional personal tips"],
  "ta-sindbad-sub":["","extras tips"],
- "ta-fantasia":["","extras tips"]
+ "ta-fantasia":["","extras tips"],
+ /* no matching program found: own included text, and only the two general lines */
+ "ta-cairo-bus":["","extras tips"],
+ "ta-cairo-private":["","extras tips"],
+ "ta-luxor-bus":["","extras tips"],
+ "ta-luxor-tut":["","extras tips"],
+ "ta-orange-bay":["","extras tips"],
+ "ta-dolphin-house":["","extras tips"],
+ "ta-utopia":["","extras tips"],
+ "ta-sharm-naga":["","extras tips"],
+ "ta-speed-boat":["","extras tips"],
+ "ta-private-boat":["","extras tips"],
+ "ta-seascope":["","extras tips"],
+ "ta-semi-sub":["","extras tips"],
+ "ta-intro-dive":["","extras tips"],
+ "ta-full-dive":["","extras tips"],
+ "ta-pro-dive":["","extras tips"],
+ "ta-shore-dive":["","extras tips"],
+ "ta-gouna-dive":["","extras tips"],
+ "ta-padi":["","extras tips"],
+ "ta-parasailing":["","extras tips"],
+ "ta-quad-sunset":["","extras tips"],
+ "ta-sahara-park":["","extras tips"],
+ "ta-horse":["","extras tips"],
+ "ta-dolphin-show":["","extras tips"],
+ "ta-aquarium":["","extras tips"],
+ "ta-jungle-aqua":["","extras tips"],
+ "ta-hammam":["","extras tips"],
+ "ta-city-tour":["","extras tips"],
+ "redsea-holiday":["","extras tips"],
+ "sharm-glass-boat":["","extras tips"]
 };
 ROWS.forEach(r=>{const l=LISTS[r[0]];if(!l)return;const o=r[14]={...r[14]},mk=s=>{const k=s.split(" ");return{en:k.map(x=>LINES[x])}};if(l[0])o.inc=mk(l[0]);if(l[1])o.exc=mk(l[1])});
 
@@ -1137,6 +1174,8 @@ function applySheet(rows){
   const inc=v=>String(v||"").split("|").map(s=>s.trim()).filter(Boolean);
   if(inc(r.inc_en).length)t.en.inc=inc(r.inc_en);
   if(inc(r.exc_en).length)t.en.exc=inc(r.exc_en);
+  /* a trip the owner added, with nothing written yet, still shows both lists */
+  if(!(t.en.exc||[]).length)t.en.exc=[LINES.extras,LINES.tips];
   t.usd=t.price;
  }
 }
