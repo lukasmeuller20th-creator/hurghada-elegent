@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>منيو خيمة لاتندا</title>
+<meta name="description" content="منيو خيمة لاتندا، كافيه ومطعم على البحر في الأحياء بالغردقة. LATANDA menu in Arabic, English, German and Russian.">
+<link rel="canonical" href="https://latanda.vercel.app/">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#A62A35">
+<meta property="og:title" content="منيو خيمة لاتندا | LATANDA">
+<meta property="og:description" content="منيو خيمة لاتندا، كافيه ومطعم على البحر في الأحياء بالغردقة. LATANDA menu in Arabic, English, German and Russian.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://latanda.vercel.app/">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Golos+Text:wght@400;500;700&family=Rakkas&display=swap">
+<style>
+:root{--bg:#FBF5EA;--card:#FFF;--ink:#2B1B17;--mut:#6E5A50;--line:#EADCC6;--soft:#F6EBD8;--acc:#A62A35;--g1:#C23B43;--g2:#8E1F2B;--on:#FFF;--tint:#FBECEA;--head:#FFFBF3;--teal:#0F5663;--sh:0 6px 18px rgba(74,40,24,.09);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#17100E;--card:#241A17;--ink:#F8EEE2;--mut:#C4AFA2;--line:#40302A;--soft:#33261F;--acc:#FF9A8F;--g1:#C23B43;--g2:#8E1F2B;--tint:#43211F;--head:#1F1613;--teal:#8CCFD8;--sh:none;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#17100E;--card:#241A17;--ink:#F8EEE2;--mut:#C4AFA2;--line:#40302A;--soft:#33261F;--acc:#FF9A8F;--g1:#C23B43;--g2:#8E1F2B;--tint:#43211F;--head:#1F1613;--teal:#8CCFD8;--sh:none;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:146px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "Golos Text",Almarai,Tahoma,sans-serif;padding-bottom:100px}
+button,input,textarea{font:inherit;color:inherit}
+button,a.btn{cursor:pointer;touch-action:manipulation}
+button{padding:0}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+.wrap{max-width:760px;margin:0 auto;padding-inline:14px}
+#langs{display:flex;max-width:760px;margin:0 auto;padding:4px 10px;gap:2px}
+#top{background:var(--soft)}
+#langs button{flex:1;min-width:0;min-height:44px;border:0;border-radius:12px;background:none;font-size:15px;color:var(--mut)}
+#langs button[aria-pressed=true]{color:var(--acc);font-weight:700}
+#hd{position:sticky;top:0;z-index:6;background:var(--head);border-bottom:1px solid var(--line)}
+.hr{display:flex;align-items:center;gap:8px;height:62px;max-width:760px;margin:0 auto;padding-inline:12px}
+.ib{position:relative;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);display:flex;align-items:center;justify-content:center;flex:none}
+.ib b{position:absolute;top:-6px;inset-inline-end:-6px;min-width:22px;height:22px;border-radius:11px;background:var(--g1);color:#fff;font-size:13px;line-height:22px;text-align:center;padding:0 5px}
+.md{flex:1;height:62px;border:0;background:none;display:flex;justify-content:center;align-items:flex-start}
+.md span{display:block;flex:none;width:92px;height:92px;margin-top:6px;border-radius:50%;background:#0E4552;box-shadow:0 0 0 4px var(--head),0 0 0 5.5px var(--acc),0 8px 18px rgba(40,20,14,.22);transform-origin:50% 0;transition:transform .2s;overflow:hidden}
+.md svg{width:100%;height:100%;display:block}
+.stuck .md span,#hd:has(#find:not([hidden])) .md span{transform:scale(.54)}
+#find{max-width:760px;margin:0 auto;padding:0 12px 10px}
+#q{width:100%;height:48px;border:1.5px solid var(--line);border-radius:16px;background:var(--card);padding:0 16px;font-size:16px}
+#q::placeholder{color:var(--mut)}
+.stuck #find{padding-top:2px}
+.ban{position:relative;margin-top:46px;border-radius:24px;overflow:hidden;background:#0E4552;color:#fff;box-shadow:var(--sh)}
+.ban svg{display:block;width:100%;height:auto;direction:ltr}
+.ban h1{position:absolute;z-index:1;top:8px;left:0;right:0;text-align:center}
+.pl{text-align:center;padding:12px 4px 0}
+h1{font-family:Rakkas,Almarai,Tahoma,serif;font-weight:400;font-size:44px;font-size:clamp(38px,12vw,64px);line-height:1.25;margin:0}
+.pl p{margin:0;color:var(--mut);font-size:15px}
+#tableTag{display:inline-block;margin-top:6px;background:var(--tint);color:var(--acc);border-radius:20px;padding:3px 14px;font-weight:700;font-size:15px}
+.ch{display:flex;align-items:center;gap:8px;margin:16px 0 0}
+.ch h2{font-size:19px;margin:0;flex:1}
+.ch .ic{color:var(--acc)}
+.pill{background:var(--soft);color:var(--ink);border-radius:20px;padding:3px 12px;font-size:14px;font-weight:500;white-space:nowrap}
+#bar{position:sticky;top:62px;z-index:5;background:var(--bg);padding:12px 0 10px;border-bottom:1px solid var(--line)}
+#tabs{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;max-width:760px;margin:0 auto;padding:2px 14px}
+#tabs::-webkit-scrollbar{display:none}
+#tabs button{flex:none;display:flex;align-items:center;gap:9px;min-height:56px;padding:7px;padding-inline-end:14px;border:1.5px solid var(--line);border-radius:17px;background:var(--card);text-align:start}
+#tabs .art,#secs .art{width:42px;height:42px;border-radius:12px;flex:none}
+#tabs strong,#secs strong{display:block;font-size:15px;line-height:1.25;white-space:nowrap}
+#tabs small,#secs small{display:block;font-size:13px;line-height:1.3;color:var(--mut);white-space:nowrap}
+#tabs button[aria-current=true]{background:linear-gradient(135deg,var(--g1),var(--g2));border-color:transparent;color:#fff}
+#tabs button[aria-current=true] small{color:#fff}
+.art{display:block;overflow:hidden}
+.art svg,.art img{display:block;width:100%;height:100%;object-fit:cover}
+.p-a{background:#F2DDBB}.p-b{background:#CDE5E4}.p-c{background:#E9D8C6}.p-d{background:#F6D3CB}.p-e{background:#EBC5A2}.p-g{background:#DCE6C6}
+section{margin-top:22px}
+.sh{display:flex;align-items:center;gap:12px;background:linear-gradient(100deg,var(--soft),var(--card));border:1px solid var(--line);border-bottom:3px solid var(--g1);border-radius:18px;padding:9px 12px}
+.sh .art{width:50px;height:50px;border-radius:14px;flex:none}
+.sh h2{flex:1;min-width:0;font-size:20px;line-height:1.25;margin:0;overflow-wrap:anywhere}
+ul{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
+@media(min-width:680px){ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.it{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--sh)}
+.it .open{flex:1;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;width:100%;text-align:center;background:none;border:0}
+.it .open:focus-visible{outline-offset:-3px}
+.it .art{aspect-ratio:160/112;width:100%}
+.nm{display:block;font-weight:700;font-size:16px;line-height:1.35;padding:10px 8px 0;overflow-wrap:break-word}
+.ds{display:block;color:var(--mut);font-size:13.5px;line-height:1.45;padding:4px 8px 0;overflow-wrap:break-word}
+.it .ds{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.pr{display:block;font-weight:700;color:var(--acc);font-size:16px;line-height:1.4;font-variant-numeric:tabular-nums}
+.pr small{font-size:13px;font-weight:500}
+.it .pr{margin:auto 10px 0;padding-top:9px}
+.it .nm+.pr::before,.it .ds+.pr::before{content:"";display:block;border-top:1.5px dashed var(--line);margin-bottom:7px}
+.pr.one b{font-size:21px}
+.pr em{font-style:normal;font-weight:500;color:var(--mut);font-size:14px}
+.add{margin:9px 10px 11px;min-height:44px;border:0;border-radius:14px;background:linear-gradient(135deg,var(--g1),var(--g2));color:var(--on);font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;gap:7px}
+.add .ic{width:19px;height:19px}
+.add i{font-style:normal;background:#fff;color:#8E1F2B;border-radius:12px;min-width:24px;height:24px;line-height:24px;font-size:14px;padding:0 6px}
+#none{padding:50px 0;text-align:center;color:var(--mut)}
+footer{margin-top:34px;border-radius:20px;background:var(--card);border:1px solid var(--line);padding:18px;color:var(--mut);font-size:15px}
+footer h2{color:var(--ink);font-size:20px;margin:0 0 6px}
+.btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:54px;border-radius:17px;border:0;background:linear-gradient(135deg,var(--g1),var(--g2));color:var(--on);font-weight:700;font-size:17px;line-height:1.3;text-decoration:none;padding:9px 16px;text-align:center}
+.btn.line{background:none;border:1.5px solid var(--acc);color:var(--ink)}
+.btn.txt{background:none;color:var(--mut);font-weight:500;font-size:15px;min-height:46px}
+.btn em{font-style:normal;background:rgba(255,255,255,.2);border-radius:20px;padding:3px 11px;font-size:15px;white-space:nowrap;margin-inline-start:auto}
+.btn>span{min-width:0}
+#cartbar{position:fixed;inset-inline:0;bottom:0;z-index:6;padding:10px 14px calc(12px + env(safe-area-inset-bottom));pointer-events:none}
+#cartbar .btn{max-width:732px;margin:0 auto;pointer-events:auto;box-shadow:0 8px 24px rgba(60,16,18,.38)}
+[hidden]{display:none!important}
+dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:560px;max-height:92dvh;border-radius:28px 28px 0 0;background:var(--card);color:var(--ink);overflow-y:auto;overscroll-behavior:contain}
+dialog::backdrop{background:rgba(24,12,9,.6);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.grab{width:44px;height:5px;border-radius:3px;background:var(--line);margin:10px auto 0}
+.x{flex:none;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center}
+.dh{display:flex;align-items:center;gap:12px;padding:10px 16px 12px}
+.dh h2{margin:0;font-size:21px;line-height:1.3;flex:1;min-width:0}
+.db{padding:0 16px calc(20px + env(safe-area-inset-bottom))}
+#secs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#secs button{display:flex;align-items:center;gap:9px;min-height:60px;border:1.5px solid var(--line);border-radius:17px;background:var(--bg);padding:7px;text-align:start;min-width:0}
+#secs strong{white-space:normal;overflow-wrap:anywhere}
+#secs button>span:last-child{min-width:0}
+.top{display:flex;gap:14px;align-items:flex-start;padding:8px 16px 16px}
+.top .art{width:88px;height:88px;border-radius:20px;flex:none}
+.top>div{flex:1;min-width:0}
+.top h2{margin:6px 0 0;font-size:21px;line-height:1.3}
+#diD{margin:0;padding:0 16px 14px;color:var(--mut);font-size:16px}
+#diD:empty{display:none}
+.dash{border:0;border-top:1.5px dashed var(--line);margin:0 0 16px;padding:0}
+.opts{border:0;padding:0;margin:0 0 16px}
+.opts .lg{font-weight:700;padding:0;margin-bottom:10px}
+.opts button{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;border:1.5px solid var(--line);border-radius:17px;background:var(--card);padding:8px 14px;text-align:start;margin-bottom:10px;font-weight:700}
+.opts button::before{content:"";width:22px;height:22px;border-radius:50%;border:2px solid var(--mut);flex:none}
+.opts button em{margin-inline-start:auto;font-style:normal;border-radius:20px;background:var(--soft);padding:4px 13px;font-size:15px}
+.opts button[aria-checked=true]{border-color:var(--g1);background:var(--tint)}
+.opts button[aria-checked=true]::before{border:7px solid var(--g1)}
+.opts button[aria-checked=true] em{background:var(--g1);color:#fff}
+.qty{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1.5px solid var(--line);border-radius:17px;padding:8px 8px 8px 14px;margin-bottom:16px;font-weight:700}
+[dir=rtl] .qty{padding:8px 14px 8px 8px}
+.step{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:14px;flex:none;background:var(--bg)}
+.step button{width:44px;height:42px;border:0;background:none;font-size:22px;line-height:1;color:var(--acc)}
+.step span{min-width:24px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+#dlgCart{max-width:none;max-height:none;height:100dvh;border-radius:0;margin:0;background:var(--bg)}
+#dlgCart[open]{display:flex;flex-direction:column}
+#dlgCart .dh{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;padding:12px 16px}
+#dlgCart .dh>div,.scr>div,.cf>div{width:100%;max-width:560px;margin:0 auto}
+#dlgCart .dh>div{display:flex;align-items:center;gap:12px}
+#dlgCart .dh .t{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;flex:none}
+#dlgCart .dh h2{flex:none}
+#cc{background:rgba(255,255,255,.2);border-radius:20px;padding:2px 11px;font-size:14px;margin-inline-end:auto;white-space:nowrap}
+#dlgCart .x{background:rgba(255,255,255,.18);border:0;border-radius:14px;color:#fff}
+.scr{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:14px}
+.ln{background:var(--card);border:1px solid var(--line);border-radius:19px;padding:11px;margin-bottom:12px;box-shadow:var(--sh)}
+.ln .a{display:flex;gap:12px;align-items:center}
+.ln .art{width:70px;height:70px;border-radius:15px;flex:none}
+.ln .nm{padding:0}
+.ln .o{display:inline-block;margin-top:5px;border-radius:20px;background:var(--tint);color:var(--acc);font-size:14px;font-weight:500;padding:1px 11px}
+.ln .b{display:flex;align-items:center;gap:8px;border-top:1.5px dashed var(--line);margin-top:11px;padding-top:10px}
+.ln .b .pr{font-size:18px;margin-inline-end:auto}
+.del{width:44px;height:44px;border:1.5px solid var(--line);border-radius:14px;background:var(--tint);color:var(--acc);display:flex;align-items:center;justify-content:center;flex:none}
+.fld{display:block;margin-top:14px;font-weight:700}
+.fld input,.fld textarea{display:block;width:100%;margin-top:6px;border:1.5px solid var(--line);border-radius:15px;background:var(--card);padding:11px 14px;font-size:16px;font-weight:400}
+.fld input{height:52px;max-width:170px;font-weight:700;font-size:20px}
+.fld input[aria-invalid=true]{border-color:var(--g1);border-width:2px}
+.err{color:var(--acc);font-size:15px;font-weight:500;margin:6px 0 0}
+.cf{background:var(--card);border-top:1px solid var(--line);padding:12px 14px calc(14px + env(safe-area-inset-bottom));box-shadow:0 -6px 18px rgba(74,40,24,.08)}
+.tot{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;font-size:17px;margin:0 2px 10px}
+#tv{font-size:24px;color:var(--acc)}
+.hint{color:var(--mut);font-size:14px;margin:12px 0}
+.emp{text-align:center;padding:60px 0;color:var(--mut)}
+details{margin:12px 0 0;border:1px solid var(--line);border-radius:15px;padding:0 14px;background:var(--card)}
+summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-weight:500}
+summary::before{content:"+";margin-inline-end:8px;font-weight:700}
+details[open] summary::before{content:"\2212"}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:400 14px/1.6 "Golos Text",Almarai,Tahoma,sans-serif;margin:0 0 12px;direction:rtl;text-align:right}
+#after{margin-top:18px;padding:16px;background:var(--soft);border-radius:18px}
+#after h3{margin:0 0 4px;font-size:18px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}dialog[open]{animation:up .22s ease-out}@keyframes up{from{transform:translateY(40px);opacity:.4}}}
+@media(prefers-reduced-motion:reduce){.md span{transition:none}}
+</style>
+</head>
+<body>
+<div id="top"><div id="langs" role="group" aria-label="Language"></div></div>
+<header id="hd"><div class="hr">
+ <button class="ib" id="cartBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l1.200 12H4.800zM9 8V7a3 3 0 0 1 6 0v1"/></svg><b id="cb" hidden></b></button><button class="ib" id="theme"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></button>
+ <button class="md" id="up" aria-label="LATANDA"><span><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#0E4552"/><path d="M0 62h100v38H0z" fill="#17717F"/><path d="M14 60Q32 54 50 22Q68 54 86 60L80 67H20z" fill="#A62A35"/><path d="M50 22L40 67h7zM50 22l10 45h-7zM35 46L25 65h6zM65 46l10 19h-6z" fill="#F3E6D0"/><path d="M20 67H80V76H20z" fill="#33201C"/><path d="M50 23V13" stroke="#F3E6D0" stroke-width="2"/><path d="M51 13q7-3 13 1-6 2-13 5z" fill="#EFA077"/><path d="M0 76H100V100H0z" fill="#0E4552"/><text x="50" y="88.500" text-anchor="middle" fill="#F3E6D0" font-family="Golos Text,Arial,sans-serif" font-weight="700" font-size="10.500" letter-spacing=".8">LATANDA</text></svg></span></button>
+ <button class="ib" id="findBtn" aria-expanded="false" aria-controls="find"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l5 5"/></svg></button><button class="ib" id="all"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+</div><div id="find" hidden><input id="q" type="search" autocomplete="off" enterkeyhint="search"></div></header>
+<div class="wrap" id="intro"><div class="ban"><h1 id="brand"></h1>
+ <svg viewBox="0 -120 720 490" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs><clipPath id="roof"><path id="rp" d="M66 236Q150 214 196 122Q262 172 360 66Q458 172 524 122Q570 214 654 236L624 262H96z"/></clipPath>
+  <g id="lamp"><path d="M0-34V-14" stroke="#33201C" stroke-width="3"/><path d="M-7-14H7L12-4V16L6 24H-6L-12 16V-4z" fill="#FFD27A"/><path d="M-7-14H7L12-4H-12zM-12 16H12L6 24H-6z" fill="#7C1E28"/><path d="M0-4V16" stroke="#7C1E28" stroke-width="2"/></g></defs>
+  <rect y="-190" width="720" height="590" fill="#0E4552"/><g fill="#F3E6D0"><circle cx="70" cy="-20" r="3"/><circle cx="150" cy="50" r="2.500"/><circle cx="640" cy="10" r="3"/><circle cx="560" cy="60" r="2.500"/><circle cx="40" cy="-140" r="2.500"/><circle cx="686" cy="-120" r="2.500"/><circle cx="250" cy="20" r="2"/><circle cx="470" cy="10" r="2"/></g>
+  <path d="M0 120Q360 60 720 120V240H0z" fill="#2B6C74"/><path d="M0 164Q360 112 720 164V240H0z" fill="#7F8F80"/><path d="M0 200Q360 160 720 200V240H0z" fill="#EFA077"/>
+  <circle cx="606" cy="222" r="46" fill="#FFD9A0"/>
+  <rect y="226" width="720" height="92" fill="#17717F"/>
+  <g fill="none" stroke="#69B4B8" stroke-width="4" stroke-linecap="round"><path d="M12 250h60M20 280h34M664 256h44M646 284h60"/></g>
+  <g stroke="#FFD9A0" stroke-width="5" stroke-linecap="round"><path d="M578 240h56M590 254h34M598 268h20"/></g>
+  <path d="M0 312Q180 288 360 300T720 306V400H0z" fill="#E3C08D"/><path d="M0 352Q220 330 430 350T720 344V400H0z" fill="#CFA56C"/>
+  <path d="M104 258H616V338Q360 326 104 338z" fill="#33201C"/>
+  <path d="M104 258h54l-20 78-34 2zM616 258h-54l20 78 34 2z" fill="#A62A35"/>
+  <g stroke="#1F1311" stroke-width="7" stroke-linecap="round"><path d="M196 122V336M524 122V336M360 66V262"/></g>
+  <use href="#rp" fill="#A62A35"/>
+  <g clip-path="url(#roof)"><g fill="#F3E6D0"><path d="M360 60L300 270h26zM360 60l60 210h-26zM196 116l-66 154h26zM196 116l24 154h26zM524 116l66 154h-26zM524 116l-24 154h-26z"/></g></g>
+  <path d="M92 252H628L624 274H96z" fill="#1F1311"/><g fill="#F3E6D0" transform="translate(130 256)"><path d="M0 0l9 13 9-13z"/><path d="M18 0l9 13 9-13z"/><path d="M36 0l9 13 9-13z"/><path d="M54 0l9 13 9-13z"/><path d="M72 0l9 13 9-13z"/><path d="M90 0l9 13 9-13z"/><path d="M108 0l9 13 9-13z"/><path d="M126 0l9 13 9-13z"/><path d="M144 0l9 13 9-13z"/><path d="M162 0l9 13 9-13z"/><path d="M180 0l9 13 9-13z"/><path d="M198 0l9 13 9-13z"/><path d="M216 0l9 13 9-13z"/><path d="M234 0l9 13 9-13z"/><path d="M252 0l9 13 9-13z"/><path d="M270 0l9 13 9-13z"/><path d="M288 0l9 13 9-13z"/><path d="M306 0l9 13 9-13z"/><path d="M324 0l9 13 9-13z"/><path d="M342 0l9 13 9-13z"/><path d="M360 0l9 13 9-13z"/><path d="M378 0l9 13 9-13z"/><path d="M396 0l9 13 9-13z"/><path d="M414 0l9 13 9-13z"/><path d="M432 0l9 13 9-13z"/><path d="M450 0l9 13 9-13z"/></g>
+  <g stroke="#F3E6D0" stroke-width="3"><path d="M66 236L16 330M654 236L704 330"/></g>
+  <path d="M360 66V34" stroke="#1F1311" stroke-width="6"/><path d="M362 36q22-8 44 4-22 4-44 14z" fill="#EFA077"/>
+  <use href="#lamp" x="262" y="310"/><use href="#lamp" x="458" y="310"/>
+  <g><rect x="196" y="328" width="76" height="24" rx="10" fill="#17717F"/><rect x="448" y="328" width="76" height="24" rx="10" fill="#17717F"/><rect x="286" y="332" width="148" height="12" rx="6" fill="#8A5A32"/><path d="M304 344l-8 22M416 344l8 22" stroke="#8A5A32" stroke-width="7" stroke-linecap="round"/>
+  <path d="M334 332q-10-26 14-30h18q24 4 14 30z" fill="#D9DEDC"/><path d="M350 302l7-10 7 10z" fill="#D9DEDC"/><path d="M380 312q20-4 26-18M334 314q-20-2-14 14" stroke="#D9DEDC" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+ </svg>
+</div><div class="pl"><p id="place"></p><span id="tableTag" hidden></span></div>
+<div class="ch"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4L3 19h18zM12 4v0M12 10l-4 9M12 10l4 9"/></svg><h2 id="chT"></h2><span class="pill" id="chN"></span></div></div>
+<div id="bar"><nav id="tabs"></nav></div>
+<main class="wrap" id="menu"></main>
+<div class="wrap" id="foot"><footer><h2 id="fh"></h2><p id="fp"></p><a class="btn line" id="rev1" target="_blank" rel="noopener"></a></footer></div>
+<div id="cartbar" hidden><button class="btn" id="openCart"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l1.200 12H4.800zM9 8V7a3 3 0 0 1 6 0v1"/></svg><span id="cbL"></span><em id="cbR"></em></button></div>
+<dialog id="dlgItem" aria-labelledby="diT"><div class="grab"></div><div class="top"><span id="diP"></span><div><span class="pill" id="diC"></span><h2 id="diT"></h2></div><button class="x" data-close><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><p id="diD"></p><div class="db" id="diB"></div></dialog>
+<dialog id="dlgSec" aria-labelledby="dsT"><div class="grab"></div><div class="dh"><h2 id="dsT"></h2><button class="x" data-close><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="db" id="secs"></div></dialog>
+<dialog id="dlgCart" aria-labelledby="dcT"><div class="dh"><div><span class="t"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l1.200 12H4.800zM9 8V7a3 3 0 0 1 6 0v1"/></svg></span><h2 id="dcT"></h2><span id="cc"></span><button class="x" data-close><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
+ <div class="scr"><div><div id="lines"></div>
+ <div id="form">
+  <label class="fld"><span id="lt"></span><input id="tbl" inputmode="numeric" maxlength="4" autocomplete="off"></label><p class="err" id="terr" role="alert" hidden></p>
+  <label class="fld"><span id="ln"></span><textarea id="note" rows="2" maxlength="300"></textarea></label>
+  <details><summary id="pv"></summary><pre id="msg" lang="ar"></pre></details>
+  <p class="hint" id="wd"></p>
+  <div id="after" hidden><h3 id="ah"></h3><p class="hint" id="ap"></p><a class="btn line" id="rev2" target="_blank" rel="noopener"></a></div>
+  <button class="btn txt" id="clear"></button>
+ </div></div></div>
+ <div class="cf" id="cf"><div><div class="tot"><span id="tl"></span><span id="tv"></span></div><a class="btn" id="wa" target="_blank" rel="noopener"></a></div></div></dialog>
+<script>
+const MENU=[{"id":"meals","t":["وجبات","Meals","Gerichte","Блюда"],"i":[{"k":"meals-0","n":["وجبة شيش طاووق","Shish tawook meal","Schisch-Tawuk-Teller","Шиш-таук"],"p":250,"d":["","Grilled marinated chicken cubes","Gegrillte marinierte Hähnchenwürfel","Маринованные кусочки курицы на гриле"]},{"k":"meals-1","n":["وجبة كفتة","Kofta meal","Kofta-Teller","Кофта"],"p":250,"d":["","Grilled minced meat","Gegrilltes Hackfleisch","Рубленое мясо на гриле"]},{"k":"meals-2","n":["وجبة استيك","Steak fillet meal","Filetsteak-Teller","Стейк из филе"],"p":400},{"k":"meals-3","n":["وجبة سجق","Sausage meal","Würstchen-Teller","Колбаски"],"p":220},{"k":"meals-4","n":["وجبة ميكس جريل","Mixed grill meal","Gemischter Grillteller","Ассорти гриль"],"p":400},{"k":"meals-5","n":["وجبة بانيه","Chicken pané meal","Paniertes Hähnchen","Курица в панировке"],"p":250},{"k":"meals-6","n":["وجبة ربع فراخ","Quarter chicken meal","Viertel Hähnchen","Четверть курицы"],"p":200},{"k":"meals-13","n":["وجبة نص فراخ","Half chicken meal","Halbes Hähnchen","Половина курицы"],"p":300},{"k":"meals-7","n":["وجبة طرب","Tarab meal","Tarab-Teller","Тараб"],"p":250,"d":["","Kofta wrapped in lamb fat and grilled","Kofta in Lammfettnetz, gegrillt","Кофта в бараньей жировой сетке на гриле"]},{"k":"meals-11","n":["وجبة ريش ضاني (300 جرام)","Lamb chops meal (300 g)","Lammkoteletts (300 g)","Бараньи рёбрышки (300 г)"],"p":450},{"k":"meals-12","n":["وجبة حمام","Pigeon meal","Taube","Голубь"],"p":400}]},{"id":"trays","t":["صواني","Sharing trays","Platten zum Teilen","Блюда на компанию"],"i":[{"k":"trays-0","n":["الصينية الكبيرة","Large tray","Große Platte","Большое блюдо"],"p":2500,"d":["رز بسمتي، فرخة ونص، 3 حمام، ثلث شيش، ثلث كفتة، ثلث سجق، 2 حواوشي، سمبوسة مشكل، محاشي مشكل","Basmati rice, 1½ chickens, 3 pigeons, ⅓ kg shish tawook, ⅓ kg kofta, ⅓ kg sausage, 2 hawawshi (meat-filled bread), mixed samosas, mixed stuffed vegetables","Basmatireis, 1½ Hähnchen, 3 Tauben, ⅓ kg Schisch Tawuk, ⅓ kg Kofta, ⅓ kg Würstchen, 2 Hawawschi (Brot mit Fleischfüllung), gemischte Samosas, gemischtes gefülltes Gemüse","Рис басмати, 1½ курицы, 3 голубя, ⅓ кг шиш-таука, ⅓ кг кофты, ⅓ кг колбасок, 2 хавауши (лепёшка с мясом), ассорти самосы, фаршированные овощи"]},{"k":"trays-1","n":["الصينية الوسط","Medium tray","Mittlere Platte","Среднее блюдо"],"p":2000,"d":["رز بسمتي، فرخة، 2 حمام، ثلث شيش، ثلث كفتة، ثلث سجق، نص كيلو ممبار، 2 حواوشي، سمبوسة مشكل، محاشي مشكل","Basmati rice, 1 chicken, 2 pigeons, ⅓ kg shish tawook, ⅓ kg kofta, ⅓ kg sausage, ½ kg mombar (rice-stuffed sausage), 2 hawawshi (meat-filled bread), mixed samosas, mixed stuffed vegetables","Basmatireis, 1 Hähnchen, 2 Tauben, ⅓ kg Schisch Tawuk, ⅓ kg Kofta, ⅓ kg Würstchen, ½ kg Mombar (Darm mit Reisfüllung), 2 Hawawschi (Brot mit Fleischfüllung), gemischte Samosas, gemischtes gefülltes Gemüse","Рис басмати, 1 курица, 2 голубя, ⅓ кг шиш-таука, ⅓ кг кофты, ⅓ кг колбасок, ½ кг момбара (колбаски с рисом), 2 хавауши (лепёшка с мясом), ассорти самосы, фаршированные овощи"]},{"k":"trays-4","n":["الصينية الصغيرة","Small tray","Kleine Platte","Малое блюдо"],"p":1500,"d":["رز بسمتي، فرخة، حمامة، ربع شيش، ربع كفتة، ربع سجق، ربع ممبار، حواوشي، سمبوسة مشكل، محاشي مشكل","Basmati rice, 1 chicken, 1 pigeon, ¼ kg shish tawook, ¼ kg kofta, ¼ kg sausage, ¼ kg mombar (rice-stuffed sausage), 1 hawawshi (meat-filled bread), mixed samosas, mixed stuffed vegetables","Basmatireis, 1 Hähnchen, 1 Taube, ¼ kg Schisch Tawuk, ¼ kg Kofta, ¼ kg Würstchen, ¼ kg Mombar (Darm mit Reisfüllung), 1 Hawawschi (Brot mit Fleischfüllung), gemischte Samosas, gemischtes gefülltes Gemüse","Рис басмати, 1 курица, 1 голубь, ¼ кг шиш-таука, ¼ кг кофты, ¼ кг колбасок, ¼ кг момбара (колбаски с рисом), 1 хавауши (лепёшка с мясом), ассорти самосы, фаршированные овощи"]}]},{"id":"grill","t":["مشويات بالكيلو","Grill by weight","Grill nach Gewicht","Гриль на вес"],"i":[{"k":"grill-0","n":["كباب","Kebab","Kebab","Кебаб"],"o":[["1/3 kg",400],["1 kg",1200]]},{"k":"grill-1","n":["كفتة","Kofta","Kofta","Кофта"],"o":[["1/3 kg",200],["1 kg",600]],"d":["","Grilled minced meat","Gegrilltes Hackfleisch","Рубленое мясо на гриле"]},{"k":"grill-2","n":["طرب","Tarab","Tarab","Тараб"],"o":[["1/3 kg",270],["1 kg",800]],"d":["","Kofta wrapped in lamb fat and grilled","Kofta in Lammfettnetz, gegrillt","Кофта в бараньей жировой сетке на гриле"]},{"k":"grill-3","n":["استيك فيليه","Steak fillet","Filetsteak","Стейк из филе"],"o":[["1/3 kg",270],["1 kg",800]]},{"k":"grill-4","n":["فراخ مشوية","Grilled chicken","Grillhähnchen","Курица гриль"],"o":[["1 kg",400]]},{"k":"grill-5","n":["شيش طاووق","Shish tawook","Schisch Tawuk","Шиш-таук"],"o":[["1/3 kg",200],["1 kg",600]],"d":["","Grilled marinated chicken cubes","Gegrillte marinierte Hähnchenwürfel","Маринованные кусочки курицы на гриле"]},{"k":"grill-6","n":["صدور فراخ","Chicken breast","Hähnchenbrust","Куриная грудка"],"o":[["1/3 kg",170],["1 kg",500]]},{"k":"grill-7","n":["سجق","Sausage","Würstchen","Колбаски"],"o":[["1/3 kg",150],["1 kg",450]]}]},{"id":"paper","t":["جريل ورق","Grilled in paper","Im Papier gegrillt","Гриль в бумаге"],"i":[{"k":"paper-0","n":["ورق لحمة","Meat in paper","Fleisch im Papier","Мясо в бумаге"],"p":250},{"k":"paper-1","n":["ورق سجق","Sausage in paper","Würstchen im Papier","Колбаски в бумаге"],"p":200},{"k":"paper-2","n":["ورق كبدة","Liver in paper","Leber im Papier","Печень в бумаге"],"p":200}]},{"id":"tagine","t":["طواجن","Tagines","Tajine","Тажины"],"i":[{"k":"tagine-0","n":["طاجن لحمة بصل","Meat and onion tagine","Tajine mit Fleisch und Zwiebeln","Тажин с мясом и луком"],"p":300},{"k":"tagine-2","n":["طاجن ملوخية","Molokhia tagine","Molokhia-Tajine","Тажин с молохией"],"p":50,"d":["","Green leaf stew with garlic","Grüner Blättereintopf mit Knoblauch","Густой суп из зелёных листьев с чесноком"]},{"k":"tagine-3","n":["طاجن خضار باللحمة","Vegetable and meat tagine","Tajine mit Gemüse und Fleisch","Тажин с овощами и мясом"],"p":300},{"k":"tagine-4","n":["طاجن خضار سادة","Vegetable tagine","Gemüse-Tajine","Овощной тажин"],"p":75},{"k":"tagine-5","n":["طاجن أرز سادة","Rice tagine","Reis-Tajine","Тажин с рисом"],"p":155},{"k":"tagine-6","n":["طاجن أرز باللحمة","Rice and meat tagine","Tajine mit Reis und Fleisch","Тажин с рисом и мясом"],"p":250}]},{"id":"soup","t":["شوربة","Soups","Suppen","Супы"],"i":[{"k":"soup-0","n":["شوربة كريمة دجاج","Cream of chicken soup","Hühnercremesuppe","Куриный крем-суп"],"p":85},{"k":"soup-1","n":["شوربة لحمة","Meat soup","Fleischsuppe","Мясной суп"],"p":70},{"k":"soup-2","n":["شوربة لسان عصفور","Orzo soup","Orzo-Nudelsuppe","Суп с пастой орзо"],"p":50},{"k":"soup-3","n":["شوربة طماطم","Tomato soup","Tomatensuppe","Томатный суп"],"p":65},{"k":"soup-4","n":["شوربة خضار","Vegetable soup","Gemüsesuppe","Овощной суп"],"p":50},{"k":"soup-5","n":["شوربة كوارع","Trotter soup","Suppe aus Tierfüßen (Kawarea)","Суп из ножек (каварэа)"],"p":300}]},{"id":"salad","t":["سلطات","Salads and dips","Salate und Dips","Салаты и закуски"],"i":[{"k":"salad-0","n":["سلطة خضروات","Vegetable salad","Gemüsesalat","Овощной салат"],"p":30},{"k":"salad-1","n":["طحينة","Tahini","Tahini (Sesamsoße)","Тахини (кунжутный соус)"],"p":30},{"k":"salad-2","n":["بابا غنوج كريمة","Creamy baba ghanoush","Cremiges Baba Ghanoush","Сливочный баба гануш"],"p":30,"d":["","Smoky aubergine dip","Dip aus gerösteter Aubergine","Закуска из печёных баклажанов"]},{"k":"salad-3","n":["طماطم متبلة","Spiced tomatoes","Gewürzte Tomaten","Помидоры со специями"],"p":30},{"k":"salad-4","n":["باذنجان مخلل","Pickled aubergine","Eingelegte Aubergine","Маринованные баклажаны"],"p":30}]},{"id":"appet","t":["مقبلات","Starters and sides","Vorspeisen und Beilagen","Закуски и гарниры"],"i":[{"k":"appet-0","n":["أونيون رينجز","Onion rings","Zwiebelringe","Луковые кольца"],"p":50},{"k":"appet-2","n":["طبق ستربس","Chicken strips","Hähnchenstreifen","Куриные стрипсы"],"p":150},{"k":"appet-3","n":["بطاطس","French fries","Pommes frites","Картофель фри"],"p":50},{"k":"appet-6","n":["سمبوسة لحمة","Meat samosa","Samosa mit Fleisch","Самоса с мясом"],"p":100},{"k":"appet-7","n":["سمبوسة جبنة","Cheese samosa","Samosa mit Käse","Самоса с сыром"],"p":85},{"k":"appet-8","n":["ممبار","Mombar","Mombar","Момбар"],"p":100,"d":["","Sausage casings stuffed with spiced rice","Darm mit würziger Reisfüllung","Колбаски, начинённые пряным рисом"]},{"k":"appet-9","n":["ورق عنب","Stuffed vine leaves","Gefüllte Weinblätter","Долма в виноградных листьях"],"p":85},{"k":"appet-10","n":["محاشي مشكل","Mixed mahshi","Gemischtes Mahschi","Ассорти махши"],"p":120,"d":["","Vegetables stuffed with rice","Gemüse mit Reisfüllung","Овощи, фаршированные рисом"]},{"k":"appet-11","n":["أرز سادة","Plain rice","Reis","Рис"],"p":35},{"k":"appet-12","n":["أرز بالمكسرات","Rice with nuts","Reis mit Nüssen","Рис с орехами"],"p":100},{"k":"appet-13","n":["جبنة","Cheese","Käse","Сыр"],"p":25},{"k":"appet-14","n":["بيض","Eggs","Eier","Яйца"],"p":20},{"k":"appet-15","n":["قطعة برجر","Burger patty","Burger-Patty","Котлета для бургера"],"p":50}]},{"id":"pasta","t":["مكرونة","Pasta","Pasta","Паста"],"i":[{"k":"pasta-0","n":["مكرونة بشاميل","Béchamel pasta","Pasta mit Béchamel","Паста с бешамелем"],"p":180},{"k":"pasta-1","n":["مكرونة بولونيز","Bolognese pasta","Pasta Bolognese","Паста болоньезе"],"p":175},{"k":"pasta-2","n":["مكرونة نجرسكو","Negresco pasta","Pasta Negresco","Паста Негреско"],"p":220,"d":["","Baked pasta with chicken in white sauce","Überbackene Pasta mit Hähnchen in weißer Soße","Запечённая паста с курицей в белом соусе"]},{"k":"pasta-3","n":["مكرونة ألفريدو","Alfredo pasta","Pasta Alfredo","Паста Альфредо"],"p":200},{"k":"pasta-4","n":["مكرونة بسطرمة","Pastrami pasta","Pasta mit Pastırma","Паста с бастурмой"],"p":180},{"k":"pasta-5","n":["مكرونة سجق","Sausage pasta","Pasta mit Würstchen","Паста с колбасками"],"p":175},{"k":"pasta-6","n":["مكرونة كبدة","Liver pasta","Pasta mit Leber","Паста с печенью"],"p":125},{"k":"pasta-8","n":["مكرونة ميكس فراخ","Mixed chicken pasta","Pasta mit gemischtem Hähnchen","Паста с куриным ассорти"],"p":250},{"k":"pasta-9","n":["مكرونة ميكس لحوم","Mixed meat pasta","Pasta mit gemischtem Fleisch","Паста с мясным ассорти"],"p":250}]},{"id":"crepeck","t":["كريب فراخ","Chicken crêpes","Crêpes mit Hähnchen","Блины с курицей"],"i":[{"k":"crepeck-0","n":["كريب شاورما فراخ","Chicken shawarma crêpe","Crêpe mit Hähnchen-Schawarma","Блин с куриной шаурмой"],"p":150},{"k":"crepeck-1","n":["كريب ستربس","Chicken strips crêpe","Crêpe mit Hähnchenstreifen","Блин с куриными стрипсами"],"p":150},{"k":"crepeck-2","n":["كريب زنجر","Chicken zinger crêpe","Crêpe mit scharfem Knusperhähnchen (Zinger)","Блин с острой хрустящей курицей (зингер)"],"p":150},{"k":"crepeck-3","n":["كريب شيش","Shish tawook crêpe","Crêpe mit Schisch Tawuk","Блин с шиш-тауком"],"p":150},{"k":"crepeck-4","n":["كريب بانيه","Chicken pané crêpe","Crêpe mit paniertem Hähnchen","Блин с курицей в панировке"],"p":150},{"k":"crepeck-5","n":["كريب فاهيتا فراخ","Chicken fajita crêpe","Crêpe mit Hähnchen-Fajita","Блин с куриной фахитой"],"p":150}]},{"id":"crepemeat","t":["كريب لحوم","Meat crêpes","Crêpes mit Fleisch","Блины с мясом"],"i":[{"k":"crepemeat-0","n":["كريب سجق","Sausage crêpe","Crêpe mit Würstchen","Блин с колбасками"],"p":150},{"k":"crepemeat-1","n":["كريب هوت دوج","Hot dog crêpe","Crêpe mit Hotdog-Würstchen","Блин с сосиской"],"p":150},{"k":"crepemeat-2","n":["كريب سلامي","Salami crêpe","Crêpe mit Salami","Блин с салями"],"p":150},{"k":"crepemeat-3","n":["كريب كفتة","Kofta crêpe","Crêpe mit Kofta","Блин с кофтой"],"p":150},{"k":"crepemeat-4","n":["كريب برجر","Burger crêpe","Crêpe mit Burger","Блин с бургером"],"p":150},{"k":"crepemeat-5","n":["كريب بسطرمة","Pastrami crêpe","Crêpe mit Pastırma","Блин с бастурмой"],"p":150}]},{"id":"crepeveg","t":["كريب ميكس وخضار","Mixed and veggie crêpes","Crêpes gemischt und vegetarisch","Блины ассорти и овощные"],"i":[{"k":"crepeveg-0","n":["كريب ميكس فراخ","Mixed chicken crêpe","Crêpe mit gemischtem Hähnchen","Блин с куриным ассорти"],"p":200},{"k":"crepeveg-1","n":["كريب ميكس لحوم","Mixed meat crêpe","Crêpe mit gemischtem Fleisch","Блин с мясным ассорти"],"p":200},{"k":"crepeveg-2","n":["كريب ميكس جبن","Mixed cheese crêpe","Crêpe mit gemischtem Käse","Блин с сырным ассорти"],"p":150},{"k":"crepeveg-3","n":["كريب بطاطس","Potato crêpe","Crêpe mit Kartoffeln","Блин с картофелем"],"p":100},{"k":"crepeveg-4","n":["كريب خضار","Vegetable crêpe","Crêpe mit Gemüse","Блин с овощами"],"p":100},{"k":"crepeveg-5","n":["كريب مشروم","Mushroom crêpe","Crêpe mit Pilzen","Блин с грибами"],"p":100}]},{"id":"sand","t":["ساندوتشات","Sandwiches","Sandwiches","Сэндвичи"],"i":[{"k":"sand-0","n":["ساندوتش شاورما فراخ","Chicken shawarma sandwich","Sandwich mit Hähnchen-Schawarma","Сэндвич с куриной шаурмой"],"p":120},{"k":"sand-1","n":["ساندوتش بانيه","Chicken pané sandwich","Sandwich mit paniertem Hähnchen","Сэндвич с курицей в панировке"],"p":120},{"k":"sand-2","n":["ساندوتش شيش طاووق","Shish tawook sandwich","Sandwich mit Schisch Tawuk","Сэндвич с шиш-тауком"],"p":120},{"k":"sand-3","n":["ساندوتش ستربس","Chicken strips sandwich","Sandwich mit Hähnchenstreifen","Сэндвич с куриными стрипсами"],"p":120},{"k":"sand-4","n":["ساندوتش زنجر","Zinger sandwich","Zinger-Sandwich","Сэндвич зингер"],"p":120,"d":["","Spicy crispy chicken","Scharfes knuspriges Hähnchen","Острая хрустящая курица"]},{"k":"sand-15","n":["ساندوتش كوردن بلو","Cordon bleu sandwich","Sandwich mit Cordon bleu","Сэндвич кордон блю"],"p":120},{"k":"sand-5","n":["ساندوتش شاورما لحمة","Beef shawarma sandwich","Sandwich mit Rindfleisch-Schawarma","Сэндвич с говяжьей шаурмой"],"p":120},{"k":"sand-6","n":["ساندوتش كفتة","Kofta sandwich","Sandwich mit Kofta","Сэндвич с кофтой"],"p":120},{"k":"sand-7","n":["ساندوتش برجر","Burger sandwich","Sandwich mit Burger","Сэндвич с бургером"],"p":120},{"k":"sand-8","n":["ساندوتش هوت دوج","Hot dog sandwich","Hotdog","Хот-дог"],"p":120},{"k":"sand-9","n":["ساندوتش سجق","Sausage sandwich","Sandwich mit Würstchen","Сэндвич с колбасками"],"p":120},{"k":"sand-10","n":["ساندوتش كبدة","Liver sandwich","Sandwich mit Leber","Сэндвич с печенью"],"p":120},{"k":"sand-11","n":["ساندوتش بطاطس","Potato sandwich","Sandwich mit Kartoffeln","Сэндвич с картофелем"],"p":100},{"k":"sand-12","n":["ساندوتش ميكس لحوم","Mixed meat sandwich","Sandwich mit gemischtem Fleisch","Сэндвич с мясным ассорти"],"p":150},{"k":"sand-13","n":["ساندوتش ميكس فراخ","Mixed chicken sandwich","Sandwich mit gemischtem Hähnchen","Сэндвич с куриным ассорти"],"p":150},{"k":"sand-14","n":["ساندوتش ميكس جريل","Mixed grill sandwich","Sandwich mit Grillmix","Сэндвич с ассорти гриль"],"p":120},{"k":"sand-16","n":["ساندوتش ميكس جبن","Mixed cheese sandwich","Sandwich mit gemischtem Käse","Сэндвич с сырным ассорти"],"p":110}]},{"id":"shawarma","t":["شاورما","Shawarma","Schawarma","Шаурма"],"i":[{"k":"shawarma-0","n":["شاورما فراخ","Chicken shawarma","Hähnchen-Schawarma","Куриная шаурма"],"p":130},{"k":"shawarma-1","n":["شاورما لحمة","Beef shawarma","Rindfleisch-Schawarma","Говяжья шаурма"],"p":150},{"k":"shawarma-2","n":["شاورما ميكس","Mixed shawarma","Gemischte Schawarma","Шаурма ассорти"],"p":180}]},{"id":"burger","t":["برجر","Burgers","Burger","Бургеры"],"i":[{"k":"burger-0","n":["برجر كلاسيك","Classic burger","Klassischer Burger","Классический бургер"],"p":110},{"k":"burger-1","n":["برجر تشيكن","Chicken burger","Chicken-Burger","Чикенбургер"],"p":110},{"k":"burger-2","n":["برجر دبل","Double burger","Doppelburger","Двойной бургер"],"p":200}]},{"id":"breakfast","t":["فطار","Breakfast","Frühstück","Завтрак"],"i":[{"k":"breakfast-0","n":["فطار 1","Breakfast 1","Frühstück 1","Завтрак 1"],"p":200,"d":["فطير، عسل، طحينة، جبنة، بطاطس، سلطة، براد شاي","Feteer (flaky Egyptian pastry), honey, tahini, cheese, potatoes, salad, pot of tea","Fetir (ägyptisches Blätterteiggebäck), Honig, Tahini, Käse, Kartoffeln, Salat, Kännchen Tee","Фытыр (слоёная египетская лепёшка), мёд, тахини, сыр, картофель, салат, чайник чая"]},{"k":"breakfast-1","n":["فطار 2","Breakfast 2","Frühstück 2","Завтрак 2"],"p":120,"d":["فول، فلافل، جبنة، بطاطس، عيش","Ful (stewed fava beans), falafel, cheese, potatoes, bread","Ful (geschmorte Ackerbohnen), Falafel, Käse, Kartoffeln, Brot","Фуль (тушёные бобы), фалафель, сыр, картофель, хлеб"]},{"k":"breakfast-2","n":["فطار 3","Breakfast 3","Frühstück 3","Завтрак 3"],"p":180,"d":["فول، فلافل، بيض، بطاطس، جبنة رومي، عيش، براد شاي","Ful (stewed fava beans), falafel, eggs, potatoes, Roumy cheese, bread, pot of tea","Ful (geschmorte Ackerbohnen), Falafel, Eier, Kartoffeln, Rumi-Käse, Brot, Kännchen Tee","Фуль (тушёные бобы), фалафель, яйца, картофель, сыр руми, хлеб, чайник чая"]}]},{"id":"hot","t":["مشروبات ساخنة","Hot drinks","Heiße Getränke","Горячие напитки"],"i":[{"k":"hot-0","n":["شاي","Tea","Tee","Чай"],"p":35},{"k":"hot-2","n":["براد شاي صغير","Small teapot","Kleine Kanne Tee","Маленький чайник чая"],"p":70},{"k":"hot-1","n":["براد شاي كبير","Large teapot","Große Kanne Tee","Большой чайник чая"],"p":100},{"k":"hot-3","n":["شاي بالنعناع","Mint tea","Tee mit Minze","Чай с мятой"],"p":40},{"k":"hot-4","n":["شاي أخضر","Green tea","Grüner Tee","Зелёный чай"],"p":40},{"k":"hot-5","n":["ميكس أعشاب","Mixed herbal tea","Kräutertee-Mischung","Травяной чай"],"p":75},{"k":"hot-7","n":["ينسون","Anise tea","Anistee","Анисовый чай"],"p":50},{"k":"hot-6","n":["هوت سيدر","Hot cider","Hot Cider","Горячий сидр"],"p":95},{"k":"hot-8","n":["سحلب سادة","Sahlab","Sahlab","Сахляб"],"p":75,"d":["","Warm, thick milk drink","Warmes, sämiges Milchgetränk","Тёплый густой молочный напиток"]},{"k":"hot-9","n":["سحلب مكسرات","Sahlab with nuts","Sahlab mit Nüssen","Сахляб с орехами"],"p":95},{"k":"hot-10","n":["سحلب شوكليت كراميل","Chocolate caramel sahlab","Sahlab mit Schokolade und Karamell","Сахляб с шоколадом и карамелью"],"p":110},{"k":"hot-11","n":["سحلب فواكه","Fruit sahlab","Sahlab mit Früchten","Сахляб с фруктами"],"p":110},{"k":"hot-12","n":["هوت شوكليت","Hot chocolate","Heiße Schokolade","Горячий шоколад"],"p":120},{"k":"hot-13","n":["قهوة تركي سنجل","Turkish coffee, single","Türkischer Kaffee, einfach","Кофе по-турецки, одинарный"],"p":50},{"k":"hot-14","n":["قهوة تركي دبل","Turkish coffee, double","Türkischer Kaffee, doppelt","Кофе по-турецки, двойной"],"p":80},{"k":"hot-15","n":["قهوة فرنساوي","French coffee","Französischer Kaffee","Кофе по-французски"],"p":85},{"k":"hot-16","n":["قهوة بندق","Hazelnut coffee","Haselnusskaffee","Кофе с фундуком"],"p":85},{"k":"hot-17","n":["قهوة نوتيلا","Nutella coffee","Nutella-Kaffee","Кофе с нутеллой"],"p":95},{"k":"hot-19","n":["كوفي ميكس","Coffee mix","Coffee Mix (Instant)","Растворимый кофе-микс"],"p":60},{"k":"hot-20","n":["نسكافيه بلاك","Black Nescafé","Nescafé schwarz","Нескафе чёрный"],"p":65},{"k":"hot-21","n":["نسكافيه باللبن","Nescafé with milk","Nescafé mit Milch","Нескафе с молоком"],"p":85},{"k":"hot-22","n":["إسبريسو سنجل","Espresso, single","Espresso, einfach","Эспрессо, одинарный"],"p":60},{"k":"hot-23","n":["إسبريسو دبل","Espresso, double","Espresso, doppelt","Эспрессо, двойной"],"p":75},{"k":"hot-24","n":["ماكياتو سنجل","Macchiato, single","Macchiato, einfach","Макиато, одинарный"],"p":75},{"k":"hot-25","n":["ماكياتو دبل","Macchiato, double","Macchiato, doppelt","Макиато, двойной"],"p":95},{"k":"hot-18","n":["لاتيه","Latte","Latte","Латте"],"p":110},{"k":"hot-26","n":["كابتشينو","Cappuccino","Cappuccino","Капучино"],"p":120},{"k":"hot-27","n":["كابتشينو كراميل","Caramel cappuccino","Karamell-Cappuccino","Капучино с карамелью"],"p":135},{"k":"hot-28","n":["فلات وايت","Flat white","Flat White","Флэт уайт"],"p":115},{"k":"hot-29","n":["موكا","Mocha","Mokka mit Schokolade","Мокко"],"p":135}]},{"id":"iced","t":["قهوة مثلجة","Iced coffee","Eiskaffee","Холодный кофе"],"i":[{"k":"iced-0","n":["آيس كوفي موكا","Iced mocha","Iced Mocha","Айс-мокко"],"p":120},{"k":"iced-1","n":["آيس كوفي لاتيه","Iced latte","Iced Latte","Айс-латте"],"p":120},{"k":"iced-3","n":["آيس كوفي شوكليت","Iced chocolate coffee","Eiskaffee mit Schokolade","Холодный кофе с шоколадом"],"p":135},{"k":"iced-2","n":["فرابتشينو","Frappuccino","Frappuccino","Фраппучино"],"p":150}]},{"id":"juice","t":["عصائر فريش","Fresh juices","Frische Säfte","Свежие соки"],"i":[{"k":"juice-0","n":["عصير برتقال","Orange juice","Orangensaft","Апельсиновый сок"],"p":100},{"k":"juice-1","n":["عصير مانجو","Mango juice","Mangosaft","Сок манго"],"p":120},{"k":"juice-2","n":["عصير جوافة","Guava juice","Guavensaft","Сок гуавы"],"p":100},{"k":"juice-3","n":["عصير فراولة","Strawberry juice","Erdbeersaft","Клубничный сок"],"p":100},{"k":"juice-4","n":["عصير بطيخ","Watermelon juice","Wassermelonensaft","Арбузный сок"],"p":90},{"k":"juice-5","n":["عصير ليمون","Lemon juice","Zitronensaft","Лимонный сок"],"p":70},{"k":"juice-6","n":["عصير ليمون نعناع","Lemon mint juice","Zitrone-Minze-Saft","Лимонный сок с мятой"],"p":90},{"k":"juice-7","n":["عصير موز","Banana juice","Bananensaft","Банановый сок"],"p":100},{"k":"juice-8","n":["عصير كيوي","Kiwi juice","Kiwisaft","Сок киви"],"p":125},{"k":"juice-9","n":["عصير أفوكادو","Avocado juice","Avocadosaft","Напиток из авокадо"],"p":150},{"k":"juice-10","n":["زبادي عسل","Yoghurt with honey","Joghurtdrink mit Honig","Йогурт с мёдом"],"p":90},{"k":"juice-11","n":["زبادي فواكه","Yoghurt with fruit","Joghurtdrink mit Früchten","Йогурт с фруктами"],"p":130}]},{"id":"shake","t":["ميلك شيك","Milkshakes","Milchshakes","Молочные коктейли"],"i":[{"k":"shake-0","n":["ميلك شيك فانيليا","Vanilla milkshake","Vanille-Milchshake","Ванильный коктейль"],"p":100},{"k":"shake-1","n":["ميلك شيك فراولة","Strawberry milkshake","Erdbeer-Milchshake","Клубничный коктейль"],"p":100},{"k":"shake-2","n":["ميلك شيك شوكليت","Chocolate milkshake","Schoko-Milchshake","Шоколадный коктейль"],"p":100},{"k":"shake-3","n":["ميلك شيك كراميل","Caramel milkshake","Karamell-Milchshake","Карамельный коктейль"],"p":110},{"k":"shake-4","n":["ميلك شيك بلوبيري","Blueberry milkshake","Blaubeer-Milchshake","Коктейль с голубикой"],"p":120},{"k":"shake-5","n":["ميلك شيك موز","Banana milkshake","Bananen-Milchshake","Банановый коктейль"],"p":120},{"k":"shake-6","n":["ميلك شيك أوريو","Oreo milkshake","Oreo-Milchshake","Коктейль Орео"],"p":120},{"k":"shake-7","n":["ميلك شيك كيت كات","KitKat milkshake","KitKat-Milchshake","Коктейль КитКат"],"p":140},{"k":"shake-8","n":["ميلك شيك مانجو","Mango milkshake","Mango-Milchshake","Коктейль с манго"],"p":125},{"k":"shake-9","n":["ميلك شيك كيوي","Kiwi milkshake","Kiwi-Milchshake","Коктейль с киви"],"p":110},{"k":"shake-10","n":["ميلك شيك خوخ","Peach milkshake","Pfirsich-Milchshake","Персиковый коктейль"],"p":100}]},{"id":"smoothie","t":["سموزي","Smoothies","Smoothies","Смузи"],"i":[{"k":"smoothie-0","n":["سموزي فراولة","Strawberry smoothie","Erdbeer-Smoothie","Клубничный смузи"],"p":90},{"k":"smoothie-1","n":["سموزي مانجو","Mango smoothie","Mango-Smoothie","Смузи с манго"],"p":100},{"k":"smoothie-2","n":["سموزي جوافة","Guava smoothie","Guaven-Smoothie","Смузи с гуавой"],"p":90},{"k":"smoothie-3","n":["سموزي كيوي","Kiwi smoothie","Kiwi-Smoothie","Смузи с киви"],"p":120},{"k":"smoothie-4","n":["سموزي بطيخ","Watermelon smoothie","Wassermelonen-Smoothie","Арбузный смузи"],"p":90},{"k":"smoothie-5","n":["سموزي بلوبيري","Blueberry smoothie","Blaubeer-Smoothie","Смузи с голубикой"],"p":110}]},{"id":"soft","t":["مشروبات باردة","Cold drinks","Kalte Getränke","Прохладительные напитки"],"i":[{"k":"soft-0","n":["مياه معدنية","Mineral water","Mineralwasser","Минеральная вода"],"p":15},{"k":"soft-1","n":["كوكاكولا","Coca-Cola","Coca-Cola","Кока-Кола"],"p":50},{"k":"soft-2","n":["فانتا","Fanta","Fanta","Фанта"],"p":50},{"k":"soft-3","n":["سبرايت","Sprite","Sprite","Спрайт"],"p":50},{"k":"soft-4","n":["بيريل","Birell","Birell","Бирель"],"p":70,"d":["","Alcohol-free malt drink","Alkoholfreies Malzgetränk","Безалкогольный солодовый напиток"]},{"k":"soft-5","n":["فيروز","Fayrouz","Fayrouz","Файруз"],"p":70,"d":["","Sparkling fruit malt drink","Prickelndes Malzgetränk mit Frucht","Газированный солодовый напиток с фруктами"]},{"k":"soft-6","n":["ريد بول","Red Bull","Red Bull","Ред Булл"],"p":100}]},{"id":"waffle","t":["وافل وكيك","Waffles and cakes","Waffeln und Kuchen","Вафли и торты"],"i":[{"k":"waffle-0","n":["وافل نوتيلا","Nutella waffle","Waffel mit Nutella","Вафля с нутеллой"],"p":120},{"k":"waffle-1","n":["وافل وايت شوكليت","White chocolate waffle","Waffel mit weißer Schokolade","Вафля с белым шоколадом"],"p":140},{"k":"waffle-2","n":["وافل لاتندا","Latanda waffle","Latanda-Waffel","Вафля Латанда"],"p":175},{"k":"waffle-3","n":["تشيز كيك","Cheesecake","Cheesecake","Чизкейк"],"p":90},{"k":"waffle-4","n":["شوكليت كيك","Chocolate cake","Schokoladenkuchen","Шоколадный торт"],"p":90}]},{"id":"sweettag","t":["طواجن الحلو","Oriental desserts","Orientalische Desserts","Восточные десерты"],"i":[{"k":"sweettag-0","n":["أم علي","Umm Ali","Umm Ali","Умм Али"],"p":110,"d":["","Warm Egyptian bread pudding with milk","Warmer ägyptischer Brotauflauf mit Milch","Тёплый египетский хлебный пудинг на молоке"]},{"k":"sweettag-1","n":["أم علي بالمكسرات","Umm Ali with nuts","Umm Ali mit Nüssen","Умм Али с орехами"],"p":150},{"k":"sweettag-2","n":["أرز باللبن سادة","Rice pudding","Milchreis","Рисовый пудинг"],"p":100},{"k":"sweettag-3","n":["أرز باللبن مكسرات","Rice pudding with nuts","Milchreis mit Nüssen","Рисовый пудинг с орехами"],"p":140},{"k":"sweettag-4","n":["ديسباسيتو لاتندا","Despacito Latanda","Despacito Latanda","Деспасито Латанда"],"p":150}]},{"id":"sweetcrepe","t":["كريب حلو","Sweet crêpes","Süße Crêpes","Сладкие блины"],"i":[{"k":"sweetcrepe-0","n":["كريب حلو نوتيلا","Nutella crêpe","Crêpe mit Nutella","Блин с нутеллой"],"p":105},{"k":"sweetcrepe-1","n":["كريب حلو لوتس","Lotus crêpe","Crêpe mit Lotus-Keks","Блин с печеньем Lotus"],"p":115},{"k":"sweetcrepe-2","n":["كريب حلو فواكه","Fruit crêpe","Crêpe mit Früchten","Блин с фруктами"],"p":130},{"k":"sweetcrepe-3","n":["كريب حلو لاتندا","Latanda crêpe","Latanda-Crêpe","Блин Латанда"],"p":125}]},{"id":"icecream","t":["آيس كريم","Ice cream","Eis","Мороженое"],"i":[{"k":"icecream-0","n":["آيس كريم بولة","1 scoop of ice cream","1 Kugel Eis","1 шарик мороженого"],"p":50},{"k":"icecream-1","n":["آيس كريم 2 بولة","2 scoops of ice cream","2 Kugeln Eis","2 шарика мороженого"],"p":80},{"k":"icecream-2","n":["آيس كريم 3 بولة","3 scoops of ice cream","3 Kugeln Eis","3 шарика мороженого"],"p":100}]},{"id":"extras","t":["إضافات","Extras","Extras","Добавки"],"i":[{"k":"extras-0","n":["إضافة عسل","Extra honey","Extra Honig","Мёд"],"p":15},{"k":"extras-1","n":["إضافة صوص","Extra sauce","Extra Soße","Соус"],"p":20},{"k":"extras-2","n":["إضافة لبن","Extra milk","Extra Milch","Молоко"],"p":20},{"k":"extras-3","n":["إضافة مكسرات","Extra nuts","Extra Nüsse","Орехи"],"p":35},{"k":"extras-4","n":["إضافة فواكه","Extra fruit","Extra Früchte","Фрукты"],"p":50}]}];
+// رسومات أصلية مكان صور الأطباق (لحد ما تتوفر صور لاتندا). art(مفتاح الصنف أو القسم) بترجع SVG.
+const art=(()=>{
+const E=(x,y,rx,ry,f,o)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}"${o?` opacity="${o}"`:''}/>`,C=(x,y,r,f)=>E(x,y,r,r,f),
+P=(d,f,o)=>`<path d="${d}" fill="${f}"${o?` opacity="${o}"`:''}/>`,S=(d,c,w,o)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${o?` opacity="${o}"`:''}/>`,
+R=(x,y,w,h,r,f)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`,G=(t,s)=>`<g transform="${t}">${s}</g>`;
+const sh=(x,rx)=>E(x,99,rx,5,'#33201C',.14),steam=S('M66 30q-6-7 0-13t0-13M80 27q-6-7 0-13t0-13M94 30q-6-7 0-13t0-13','#FFFFFF',3.5,.85);
+const plate=sh(80,58)+E(80,84,65,16,'#D9BE92')+E(80,80,65,16,'#FFF8EA')+E(80,79,50,11,'#EFDFC2');
+const leaf=(x,y,r)=>G(`translate(${x} ${y}) rotate(${r})`,P('M0 0Q9-12 24-8Q18 6 0 0z','#5C8F4A')+S('M2-1Q12-4 20-7','#3F6B34',1.4)),tom=(x,y,r=8)=>C(x,y,r,'#C4373B')+C(x,y,r-2.5,'#E2685B')+C(x-2,y-2,1.3,'#F9DDA8')+C(x+2.5,y+1,1.3,'#F9DDA8');
+const rice=(x,y,w=1)=>G(`translate(${x} ${y}) scale(${w})`,P('M-28 0Q-25-32 0-33Q25-32 28 0Q0 9-28 0z','#FFFDF4')+S('M-14-12l5-3M-3-20l5 2M8-10l5-3M-6-6l5 1M14-18l3 3M1-28l4-1','#DCCDAA',2.2));
+const kof=(x,y,r,l=52)=>G(`translate(${x} ${y}) rotate(${r})`,S(`M${-l/2-9} 0H${l/2+9}`,'#C9A26B',2.4)+R(-l/2,-6.5,l,13,6.5,'#7B4024')+R(-l/2+3,-5,l-6,4,2,'#A2603A')+S(`M${-l/4} -4l3 8M0 -4l3 8M${l/4} -4l3 8`,'#472011',2.2));
+const skw=(x,y,r,a='#D08A3C',b='#4F7F42')=>G(`translate(${x} ${y}) rotate(${r})`,S('M-42 0H42','#C9A26B',2.4)+[-28,-14,0,14,28].map((k,i)=>i%2?R(k-4,-7,8,14,3,i==1?'#C4373B':b):R(k-7,-7.5,14,15,4,a)+S(`M${k-3} -4l5 7`,'#7A4015',1.8)).join(''));
+const hen=(x,y,s=1)=>G(`translate(${x} ${y}) scale(${s})`,P('M-34 6Q-38-22-8-26Q20-30 32-8Q38 8 18 14Q-20 18-34 6z','#CC7D32')+P('M-28-2Q-24-20-4-21Q-16-14-18 2z','#E9A755')+P('M10 10Q2-8 20-12Q36-12 34 2Q30 14 10 10z','#B2652A')+S('M33-2L47-10','#FFF3DC',5)+C(48,-13,3.6,'#FFF3DC')+C(50,-8,3.6,'#FFF3DC'));
+const pot=(f,t='')=>sh(80,48)+P('M32 60Q34 98 58 98H102Q126 98 128 60z','#A9532F')+P('M32 60Q34 98 58 98H66Q46 90 44 60z','#C56C43')+R(20,62,16,9,4.5,'#A9532F')+R(124,62,16,9,4.5,'#A9532F')+E(80,60,49,14,'#8A3F22')+E(80,60,42,10.5,f)+t;
+const bowl=(f,t='')=>sh(80,40)+P('M30 56Q34 98 66 98H94Q126 98 130 56z','#17717F')+P('M30 56Q34 98 66 98H72Q46 92 42 56z','#2C8B98')+S('M42 76Q80 88 118 76','#F3E6D0',3)+E(80,56,50,14,'#0E4552')+E(80,56,44,11,f)+t;
+const dip=(f,t='')=>sh(80,38)+P('M38 62Q42 97 68 97H92Q118 97 122 62z','#F7EAD2')+P('M38 62Q42 97 68 97H74Q52 92 49 62z','#FFFFFF')+E(80,62,42,13,'#DCC294')+E(80,62,36,10,f)+t;
+const rolls=(c,d)=>plate+[[50,76],[80,78],[110,76],[65,64],[95,64],[80,52]].map(([x,y],i)=>R(x-15,y-7,30,14,7,Array.isArray(c)?c[i%c.length]:c)+S(`M${x-9} ${y-2}q9 5 18 0`,d,1.6)).join('');
+const cup=(f,top)=>steam+sh(78,44)+E(76,92,48,9,'#D9BE92')+E(76,89,48,9,'#FFF8EA')+S('M106 54q22-3 20 13t-26 14','#FFF8EA',7)+P('M42 46Q44 88 64 88H88Q108 88 110 46z','#FFF8EA')+P('M42 46Q44 88 64 88H68Q52 80 51 46z','#FFFFFF')+S('M46 64Q76 74 106 64','#A62A35',3)+E(76,46,34,9.5,'#E7D3AE')+E(76,46.5,29,7.2,f)+(top||'');
+const tpot=f=>steam+sh(80,40)+S('M112 50q24-2 18 20t-22 16','#17717F',7)+P('M50 58L26 44L22 50L46 80z','#17717F')+P('M46 50Q38 96 62 97H98Q122 96 114 50z','#17717F')+P('M46 50Q38 96 62 97H70Q50 90 57 50z','#3E9AA6')+E(80,50,34,8,'#0E4552')+P('M50 48Q80 26 110 48z','#17717F')+C(80,35,5,'#EFA077');
+const glass=(f,o='',up='')=>sh(80,28)+up+P('M52 24H108L101 97Q80 101 59 97z','#FFFFFF',.55)+P(`M54 38H106L100.5 93Q80 97 59.500 93z`,f)+o+P('M58 28H64L69 92H64z','#FFFFFF',.4);
+const straw=(c='#A62A35')=>S('M88 60L98 8H112',c,5);
+const ice=(x,y,r)=>G(`translate(${x} ${y}) rotate(${r})`,R(-8,-8,16,16,3,'#FFFFFF').replace('/>',' opacity=".5"/>'));
+const slice=(f)=>C(108,28,15,f)+C(108,28,11.500,'#FFFFFF')+C(108,28,9.5,f)+S('M108 19V37M99 28H117M102 22l12 12M114 22l-12 12','#FFFFFF',1.4,.8);
+const shake=f=>straw('#0F5663')+sh(80,30)+R(60,91,40,6,3,'#FFFFFF')+P('M54 34H106L94 92H66z','#FFFFFF',.55)+P('M56 40H104L93 88H67z',f)+P('M59 40H66L72 88H67z','#FFFFFF',.35)+C(64,34,11,'#FFFDF6')+C(96,34,11,'#FFFDF6')+C(80,28,14,'#FFFDF6')+C(80,14,5.500,'#C4373B')+S('M66 32q6 5 12 0t14 1',f,2.6);
+const smo=f=>straw('#A62A35')+sh(80,28)+R(77,76,6,18,0,'#FFFFFF')+R(60,92,40,5,2.500,'#FFFFFF')+P('M48 28H112Q114 80 80 80Q46 80 48 28z','#FFFFFF',.55)+P('M50 40H110Q108 76 80 76Q52 76 50 40z',f)+P('M55 40H62Q62 62 74 73Q54 68 55 40z','#FFFFFF',.35)+C(66,38,4,'#FFFFFF')+C(76,36,3,'#FFFFFF');
+const can=(f,b)=>sh(80,26)+R(56,20,48,78,8,'#D5DADB')+R(56,27,48,64,3,f)+P('M56 66Q80 40 104 54V74Q80 58 56 84z',b)+R(61,27,6,64,3,'#FFFFFF').replace('/>',' opacity=".3"/>')+E(80,21,20,4,'#EEF1F1')+E(80,20,7,1.600,'#A9B2B4');
+const bot=(f,l,cap)=>sh(80,22)+R(72,8,16,8,2,cap)+P('M73 16H87V30Q100 38 100 52V92Q100 98 94 98H66Q60 98 60 92V52Q60 38 73 30z',f)+R(60,56,40,24,0,l)+P('M65 52Q66 42 72 37V92H65z','#FFFFFF',.35)+S('M70 68q10-8 20 0','#FFFFFF',3);
+const crepe=(f,g)=>sh(80,34)+P('M42 34Q80 8 118 34L88 98H72z','#E9BE78')+E(80,36,34,12,g||'#7B4024')+[[60,32,f],[74,27,f],[90,28,'#5C8F4A'],[100,35,f],[68,39,'#C4373B'],[84,37,f]].map(a=>C(a[0],a[1],7.500,a[2])).join('')+P('M46 41Q80 60 114 41L88 98H72z','#F4D59A')+P('M80 51Q100 50 114 41L88 98H80z','#DDA858')+S('M62 58l6 4M92 64l6-5M78 74l5 3','#C08637',2.6)+P('M61 74Q80 84 99 74L88 98H72z','#A62A35')+S('M66 82Q80 90 95 82','#F3E6D0',2);
+const sand=(f,g='#5C8F4A')=>sh(80,60)+G('rotate(-7 80 66)',P('M18 74Q14 92 36 94H126Q146 92 142 74z','#D99A4E')+P('M16 74q8 8 16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0V66H16z',g)+R(20,60,120,12,6,f)+S('M28 66h10M56 66h12M88 66h10M116 66h10','#FFFFFF',2,.35)+P('M16 60Q18 32 52 32H110Q142 32 144 60z','#E9B368')+P('M26 52Q32 38 56 38H92Q50 42 40 54z','#F6D197')+S('M62 38l8 9M84 37l8 9M106 38l8 9','#C07F35',3.5));
+const bur=(d,m='#6B351D')=>sh(80,44)+R(38,82,84,14,7,'#D99A4E')+(d?R(35,72,90,11,5.500,m)+P('M36 72H124L112 80L98 72z','#F1B63C'):'')+R(35,d?58:70,90,d?11:13,5.500,m)+P(`M34 ${d?58:70}H126L110 ${d?66:80}L94 ${d?58:70}z`,'#F1B63C')+P(`M32 ${d?56:67}q8 7 16 0t16 0t16 0t16 0t16 0t16 0V${d?50:60}H32z`,'#6A9E50')+R(38,d?46:55,84,6,3,'#C4373B')+G(`translate(0 ${d?-10:0})`,P('M36 55Q36 22 80 22Q124 22 124 55z','#E0A050')+P('M44 48Q48 28 78 27Q56 34 54 50z','#F2C786')+[[66,34],[82,30],[98,36],[90,43],[74,43]].map(a=>E(a[0],a[1],3,1.800,'#FFF3DC')).join(''));
+const choc='#5A2E1B',cake=(a,b,c)=>plate+P('M44 74V50L112 40V66Q80 84 44 74z',b)+P('M44 60L112 50V56L44 66z',a)+P('M44 50L92 28Q112 30 112 40z',a)+P('M44 74L112 66V72Q80 86 44 78z',c)+C(94,31,5.500,'#C4373B');
+const waf=(f)=>plate+G('translate(80 58) rotate(-8)',R(-38,-24,76,44,9,'#C98336')+R(-38,-27,76,44,9,'#EDB662')+S('M-19-24V14M0-24V14M19-24V14M-34-13H34M-34 3H34','#C98336',4))+P('M50 42Q62 30 80 36Q100 28 110 42Q114 58 104 56Q100 48 96 60Q90 66 88 54Q78 50 74 64Q66 68 66 54Q50 58 50 42z',f)+C(78,34,10,'#FFFDF6')+C(82,25,4.500,'#C4373B');
+const screpe=(f)=>plate+P('M32 74L82 26Q124 44 128 74Q80 90 32 74z','#EFC67E')+P('M52 78L84 34Q112 50 118 78Q82 88 52 78z','#F7DDA8')+S('M56 70L88 40M70 76L100 48M86 78L112 58',f,5)+C(60,56,5,'#C4373B')+C(108,44,4,'#FFFDF6');
+const ics=n=>{const s=[[80,48],[62,50],[98,50]].slice(0,n),c=['#F3C7A0','#B8505C','#6B3A22'],p=n==1?[[80,46]]:n==2?[[64,48],[96,48]]:[[60,50],[100,50],[80,34]];return sh(80,28)+p.map((a,i)=>C(a[0],a[1],20,c[i])+E(a[0]-7,a[1]-8,5,3,'#FFFFFF',.5)).join('')+P('M36 56H124Q120 84 86 84V92H100V97H60V92H74V84Q40 84 36 56z','#D7ECEC')+P('M42 58H50Q54 76 72 82Q46 80 42 58z','#FFFFFF')+S('M112 52L126 22','#E9BE78',7)};
+const noo=(f,s)=>plate+[0,1,2,3].map(i=>S(`M${38+i*4} ${72-i*7}Q${60} ${48-i*8} 80 ${66-i*8}T${122-i*4} ${70-i*7}`,i%2?'#F4CF7E':'#E6B455',7)).join('')+P('M54 50Q58 30 82 32Q108 32 106 50Q96 58 92 50Q84 62 76 52Q66 60 54 50z',f)+(s||'')+leaf(82,36,-20);
+const bake=(f)=>sh(80,56)+P('M22 58H138L128 97H32z','#17717F')+P('M22 58H34L42 97H32z','#3E9AA6')+R(16,54,128,8,4,'#0E4552')+P('M26 54Q30 38 50 42Q64 32 80 40Q98 32 112 41Q132 38 134 54z',f)+C(52,48,4,'#B9702F')+C(78,45,5,'#B9702F')+C(106,48,4,'#B9702F')+C(92,50,2.500,'#B9702F');
+const flame=(x,s)=>G(`translate(${x} 98) scale(${s})`,P('M0 0Q-14-8-6-22Q-4-16 0-16Q-2-28 6-34Q4-24 11-17Q16-6 0 0z','#EF7F3A')+P('M1 0Q-6-5-1-13Q5-11 6-6Q6-2 1 0z','#FFD27A'));
+const nuts=[[62,60],[76,57],[92,59],[70,65],[86,66],[100,63]].map(a=>E(a[0],a[1],5,3,'#C98B4B')).join('');
+const F={orange:'#F39A2B',mango:'#F7B733',guava:'#F2A3A0',berry:'#D9434F',melon:'#E8515A',lemon:'#F1DC63',mint:'#A9CC5C',banana:'#F6DE94',kiwi:'#8DB84A',avo:'#A9BE6C',milk:'#FFF6E4',van:'#FBE9BE',choc:'#7A4529',car:'#D3914A',blue:'#7C6BB0',oreo:'#8C8580',peach:'#F8B68A',cof:'#5B3320',lat:'#C29468',tea:'#B4511F',grn:'#A9B65A'};
+const A={
+meals:()=>plate+rice(58,76)+kof(100,60,-12)+kof(104,74,-8)+tom(80,82,7)+leaf(44,80,-30),
+mchk:()=>plate+rice(52,76,.85)+hen(100,62,.88)+leaf(74,84,-10),
+mstk:()=>plate+rice(50,75,.8)+P('M72 66Q74 44 102 44Q130 46 126 66Q118 80 96 78Q74 80 72 66z','#6E331E')+P('M78 62Q82 49 102 49Q122 51 120 63Q112 71 96 70Q80 72 78 62z','#96502F')+S('M88 54l12 14M102 52l10 14','#42190D',3)+leaf(64,84,-10),
+mshi:()=>plate+rice(52,75,.85)+skw(100,58,-14)+skw(104,73,-8)+tom(66,83,6),
+mchop:()=>plate+[[62,-24],[86,-8],[108,8]].map(a=>G(`translate(${a[0]} 66) rotate(${a[1]})`,S('M4 0L20-34','#FFFFFF',6)+E(0,0,15,13,'#7B3B22')+E(-1,-1,9,7,'#B7674A'))).join('')+leaf(110,84,-20),
+trays:()=>sh(80,66)+E(80,76,72,24,'#A8842F')+E(80,72,72,24,'#E3BE62')+E(80,71,63,19,'#F6E3AC')+rice(80,78,1.15)+hen(80,46,.78)+kof(38,66,-32,30)+kof(122,66,32,30)+tom(54,82,6)+tom(108,82,6)+leaf(22,74,-10)+leaf(120,80,-20),
+grill:()=>flame(44,.9)+flame(80,1.050)+flame(116,.9)+S('M20 74H140','#33201C',5)+S('M34 74V98M126 74V98','#33201C',5)+kof(80,34,0,92)+skw(80,56,0),
+gchk:()=>plate+hen(78,58,1.250)+tom(38,80,7)+leaf(116,82,-20),
+gkeb:()=>plate+skw(80,46,-8,'#8A4527')+skw(80,62,-4,'#8A4527')+skw(84,77,0,'#8A4527'),
+gkof:()=>plate+kof(80,46,-8,76)+kof(80,61,-4,76)+kof(82,76,0,76),
+gshi:()=>plate+skw(80,46,-8)+skw(80,62,-4)+skw(84,77,0),
+gstk:()=>plate+P('M36 62Q38 30 80 30Q126 32 124 62Q114 82 78 80Q38 82 36 62z','#6E331E')+P('M46 58Q50 38 80 38Q114 40 112 58Q102 70 78 70Q50 72 46 58z','#9A5331')+S('M60 44l18 22M80 42l18 22M98 44l10 14','#42190D',4)+leaf(108,82,-15),
+saus:()=>plate+[44,59,74].map((y,i)=>S(`M${44+i*2} ${y+4}Q80 ${y-10} ${116+i*2} ${y+2}`,'#A5482B',13)+S(`M${50+i*2} ${y-1}Q80 ${y-12} ${108+i*2} ${y-3}`,'#D07A4F',3)).join('')+leaf(116,84,-20),
+paper:()=>sh(80,58)+P('M14 82L34 36L64 50L82 28L108 48L132 34L148 80L120 98H44z','#E6CC9C')+P('M26 82L42 52Q80 66 122 50L138 80L114 92H48z','#F8E8C8')+[[58,68],[80,62],[102,68],[68,80],[92,80]].map(a=>R(a[0]-11,a[1]-7,22,14,6,'#7B3F24')+S(`M${a[0]-6} ${a[1]-2}h9`,'#B0693F',2.500)).join('')+C(112,80,5,'#C4373B')+C(48,76,5,'#5C8F4A'),
+tagine:()=>steam+pot('#9C4A24',C(64,59,6,'#6B341C')+C(82,62,6,'#6B341C')+C(98,58,6,'#6B341C')+C(74,55,4,'#EFA43E')+C(90,54,4,'#5C8F4A')),
+tmol:()=>steam+pot('#4F7A35',S('M60 60q8-4 16 0t16 0t12-1','#86AD5C',3)),
+tveg:()=>steam+pot('#C2552B',[[60,58,'#5C8F4A'],[74,62,'#EFA43E'],[88,57,'#5C8F4A'],[100,61,'#EFA43E'],[78,54,'#F1DC63']].map(a=>C(a[0],a[1],5.500,a[2])).join('')),
+trice:()=>pot('#FFF6DD',P('M42 60Q50 36 80 36Q110 36 118 60Q80 72 42 60z','#FFFBEF')+S('M62 50l5-2M76 44l5 2M90 50l5-2M72 58l5-1M100 57l4-1','#D9C59A',2.400)),
+soup:f=>steam+bowl(f,S('M62 57q8-5 16 0t16 0','#FFFFFF',2.600,.55)+C(96,53,3,'#5C8F4A')+C(70,52,2.400,'#5C8F4A')),
+salad:()=>sh(80,40)+leaf(40,50,-70)+leaf(66,44,-80)+leaf(96,44,-50)+leaf(110,54,-20)+bowl('#5C8F4A',C(62,52,9,'#7FB062')+C(84,48,10,'#8FBC6C')+C(104,53,8,'#7FB062')+tom(74,55,8)+tom(98,46,7)+E(56,47,7,5,'#D8E8B0')+E(88,58,7,4,'#D8E8B0')),
+dip:f=>dip(f,S('M58 62q10-7 20-1t24-1','#FFFFFF',3,.6)+C(82,59,2.600,'#5C8F4A')),
+toma:()=>plate+[[52,72],[80,74],[108,72],[66,58],[94,58]].map(a=>tom(a[0],a[1],13)).join('')+leaf(72,48,-20),
+aub:()=>plate+[[56,72],[84,75],[110,70],[72,58],[98,57]].map(a=>E(a[0],a[1],16,9,'#4A2A4F')+E(a[0],a[1]-1,12,6,'#D9C08E')).join('')+leaf(76,50,-10),
+rings:()=>plate+[[54,68],[84,72],[110,66],[70,54],[98,52]].map(a=>`<ellipse cx="${a[0]}" cy="${a[1]}" rx="15" ry="10" fill="none" stroke="#DE9A3E" stroke-width="7"/><ellipse cx="${a[0]}" cy="${a[1]}" rx="16" ry="11" fill="none" stroke="#F3C470" stroke-width="2"/>`).join(''),
+strips:()=>plate+[[56,70,-14],[84,74,6],[108,66,-20],[70,56,10],[96,52,-8]].map(a=>G(`translate(${a[0]} ${a[1]}) rotate(${a[2]})`,R(-20,-7,40,14,6,'#D38B35')+S('M-13-2l5 3M-2-3l5 3M8-2l5 3','#F3C470',2.600))).join(''),
+fries:()=>sh(80,34)+[[56,20,-10],[66,12,-5],[76,16,0],[86,10,3],[96,16,7],[106,22,12],[71,24,-2],[91,24,5]].map((a,i)=>G(`translate(${a[0]} ${a[1]}) rotate(${a[2]})`,R(-4,0,8,54,1.500,i%2?'#F0BB4A':'#F8D274'))).join('')+P('M46 48Q80 62 114 48L106 98H54z','#A62A35')+P('M46 48Q56 53 62 54L66 98H54z','#C7474F')+C(80,76,9,'#F3E6D0'),
+samo:()=>plate+[[54,78],[86,82],[114,76],[70,60],[100,58]].map(a=>P(`M${a[0]-19} ${a[1]}L${a[0]} ${a[1]-27}L${a[0]+19} ${a[1]}Q${a[0]} ${a[1]+5} ${a[0]-19} ${a[1]}z`,'#D28E3A')+P(`M${a[0]-14} ${a[1]-2}L${a[0]} ${a[1]-22}L${a[0]+5} ${a[1]-1}z`,'#EDB860')).join(''),
+momb:()=>plate+S('M48 74Q44 48 78 46Q116 46 114 66Q112 82 86 80Q64 78 70 66Q76 58 92 64','#8F4526',13)+S('M49 68Q50 48 78 44','#C77B50',3)+leaf(114,82,-20),
+vine:()=>rolls('#6E8A45','#48602B'),
+mah:()=>rolls(['#6E8A45','#C4513A','#8FAE5A'],'#FFFFFF'),
+rice:()=>plate+rice(80,80,1.450),
+ricen:()=>plate+rice(80,80,1.450)+[[70,42],[84,38],[92,50],[64,54],[80,56],[100,62]].map(a=>E(a[0],a[1],5,3,'#B9702F')).join(''),
+chee:()=>plate+P('M36 72L112 40L124 58V80Q80 92 36 80z','#F1B63C')+P('M36 72L112 40L124 58Q80 76 36 72z','#FAD884')+C(70,78,5,'#D9952A')+C(98,74,6,'#D9952A')+C(94,54,4,'#EBC05C'),
+eggs:()=>plate+P('M34 68Q36 48 60 52Q82 46 84 66Q82 82 58 80Q34 82 34 68z','#FFFFFF')+C(60,65,10,'#F3A52E')+P('M80 62Q84 42 106 48Q128 48 126 66Q120 80 100 76Q80 78 80 62z','#FFFFFF')+C(104,61,10,'#F3A52E')+C(57,62,3,'#FBD07E')+C(101,58,3,'#FBD07E'),
+patty:()=>plate+E(80,66,38,16,'#4E2413')+E(80,60,38,16,'#7B4024')+S('M58 54l14 14M76 50l14 16M94 52l10 12','#42190D',4),
+noo:f=>noo(f,C(70,42,5,'#7B3F24')+C(90,44,5,'#7B3F24')),
+nooc:f=>noo(f,C(70,42,5,'#D08A3C')+C(90,44,5,'#D08A3C')),
+bake:()=>bake('#F1CD82'),
+crepe:f=>crepe(f),
+sand:(f,g)=>sand(f,g),
+shaw:f=>sh(80,34)+R(44,92,72,6,3,'#8B979A')+R(77,4,6,90,3,'#B9C3C5')+P('M46 20H114L98 88H62z',f)+P('M46 20H62L74 88H62z','#FFFFFF',.22)+S('M50 34H110M53 48H107M57 62H103M60 76H99','#5B2A15',3.500,.75)+R(42,14,76,8,4,'#5B2A15')+C(80,10,7,'#C4373B'),
+burger:(d,m)=>bur(d,m),
+breakfast:g=>plate+[[46,72],[60,78],[52,62]].map(a=>C(a[0],a[1],8,'#A9702F')).join('')+E(100,60,24,12,'#17717F')+E(100,57,24,11,'#F3E6D0')+E(100,57,19,8,'#8A4B2A')+S('M88 57q6-4 12 0t12-1','#F1DC63',2.500)+(g?P('M66 82Q80 70 98 78Q104 88 84 90Q66 92 66 82z','#FFFFFF')+C(83,82,5.500,'#F3A52E'):[[72,-20],[82,10],[91,-8]].map(k=>G(`translate(${k[0]} 82) rotate(${k[1]})`,R(-3,-11,6,20,1.500,'#F0BB4A'))).join(''))+leaf(112,82,-20),
+fet:()=>plate+E(74,74,40,13,'#C98336')+E(74,69,40,13,'#E9B45F')+E(74,64,40,13,'#F6D596')+S('M50 64q12-8 24 0t24 0','#D9A04C',2.500)+E(120,60,15,8,'#17717F')+E(120,58,12,5.500,'#EFA43E'),
+cup,tpot,
+iced:(f,b)=>glass(f,P('M54 38H106L104 62Q80 72 56 62z',b)+ice(68,48,14)+ice(90,52,-18)+ice(78,68,30),straw('#0F5663')),
+juice:(f,s)=>glass(f,'',straw())+(s?slice(s):''),
+yog:(f,s)=>glass('#FFFAEE',S('M58 48Q80 60 102 48M60 62Q80 74 100 62',f,4)),
+shake,smo,can,bot,
+waffle:waf,cake,umm:n=>steam+pot('#F6DFA9',S('M52 60q8-6 16 0t16 0t16 0','#D79A45',4)+(n?nuts:'')),
+pud:n=>pot('#FFFBEF',E(80,60,24,6,'#F4E6C6')+(n?nuts:C(80,59,6,'#C98336')+C(72,61,3,'#C98336')+C(89,61,3,'#C98336'))),
+sweet:screpe,scoop:ics,jar:f=>sh(80,28)+R(54,30,52,68,12,'#FFFFFF').replace('/>',' opacity=".6"/>')+R(58,44,44,50,9,f)+R(63,48,7,40,3.500,'#FFFFFF').replace('/>',' opacity=".4"/>')+R(52,20,56,13,4,'#A62A35')+R(66,60,28,16,3,'#F3E6D0'),
+fruit:()=>plate+tom(50,70,13)+C(82,70,14,F.orange)+C(82,70,10,'#FBC36E')+C(110,70,12,F.kiwi)+C(110,70,5,'#F4F7DC')+C(66,54,10,F.berry)+C(98,53,10,F.blue),
+nuts:()=>dip('#E2B67E',nuts)};
+const K={}, set=(c,o)=>{for(const k in o)String(k).split(',').forEach(i=>K[c+'-'+i]=o[k])};
+K.meals=['meals'];set('meals',{0:['mshi'],2:['mstk'],3:['saus'],5:['strips'],'6,13,12':['mchk'],11:['mchop']});K.trays=['trays'];
+K.grill=['grill'];set('grill',{0:['gkeb'],'1,2':['gkof'],3:['gstk'],'4,6':['gchk'],5:['gshi'],7:['saus']});K.paper=['paper'];
+K.tagine=['tagine'];set('tagine',{2:['tmol'],'3,4':['tveg'],'5,6':['trice']});K.soup=['soup','#E9A24B'];set('soup',{0:['soup','#F7E3B5'],1:['soup','#B5652F'],2:['soup','#EBBE62'],3:['soup','#D2492F'],4:['soup','#E59A3B'],5:['soup','#D9B682']});
+K.salad=['salad'];set('salad',{1:['dip','#F1DDB4'],2:['dip','#D9C6A0'],3:['toma'],4:['aub']});
+K.appet=['fries'];set('appet',{0:['rings'],2:['strips'],3:['fries'],'6,7':['samo'],8:['momb'],9:['vine'],10:['mah'],11:['rice'],12:['ricen'],13:['chee'],14:['eggs'],15:['patty']});
+K.pasta=['noo','#BF4A2B'];set('pasta',{'0,2':['bake'],3:['nooc','#FFF3D6'],8:['nooc','#F0D9A2']});
+K.crepeck=['crepe','#E0A04A'];K.crepemeat=['crepe','#8F4526'];K.crepeveg=['crepe','#8DB84A'];set('crepeveg',{0:['crepe','#E0A04A'],1:['crepe','#8F4526'],2:['crepe','#F8D274'],3:['crepe','#F6D98C'],5:['crepe','#D9C3A2']});
+K.sand=['sand','#8F4526'];set('sand',{'0,1,2,3,4,13,15':['sand','#DB9A44'],11:['sand','#F6D274'],16:['sand','#F8CB52']});
+K.shawarma=['shaw','#B9692F'];set('shawarma',{0:['shaw','#D9964A'],1:['shaw','#8F4A2A']});K.burger=['burger',0];set('burger',{1:['burger',0,'#D9943E'],2:['burger',1]});
+K.breakfast=['breakfast'];set('breakfast',{0:['fet'],2:['breakfast',1]});
+const Q=S('M62 47q7-4 14 0t14 0','#FFFFFF',2.600,.8);
+K.hot=['cup',F.tea];set('hot',{1:['tpot'],2:['tpot'],4:['cup',F.grn],'5,7':['cup','#D3A046'],6:['cup','#C97A35'],'8,9,11':['cup',F.milk],10:['cup','#E9C79A'],12:['cup',F.choc,Q],'13,14,15,16,17,20,22,23':['cup',F.cof],'18,19,21,24,25,26,27,28,29':['cup',F.lat,Q]});
+K.iced=['iced',F.cof,F.lat];set('iced',{1:['iced',F.lat,'#F6E6CC'],3:['iced','#4A2618','#8C5636'],2:['shake',F.lat]});
+const fl=(c,a,l)=>l.forEach((n,i)=>K[c+'-'+i]=[a,F[n]]);
+K.juice=['juice',F.orange];fl('juice','juice',['orange','mango','guava','berry','melon','lemon','mint','banana','kiwi','avo']);['0','5','6','8'].forEach(i=>K['juice-'+i].push(K['juice-'+i][1]));K.juice=['juice',F.orange,F.orange];K['juice-10']=['yog',F.mango];K['juice-11']=['yog',F.berry];
+K.shake=['shake',F.berry];fl('shake','shake',['van','berry','choc','car','blue','banana','oreo','choc','mango','kiwi','peach']);
+K.smoothie=['smo',F.mango];fl('smoothie','smo',['berry','mango','guava','kiwi','melon','blue']);
+K.soft=['can','#17717F','#EFA077'];set('soft',{0:['bot','#BFE0EA','#2B8FB0','#2B8FB0'],1:['can','#B3202A','#F4F0EA'],2:['can','#EE8322','#2F5FA8'],3:['can','#3E9A55','#F1DC63'],4:['can','#3F7F46','#F4F0EA'],5:['can','#E3A53A','#5C8F4A'],6:['can','#31549B','#CBD3DA']});
+K.waffle=['waffle',choc];set('waffle',{1:['waffle','#FFF3D6'],3:['cake','#FFF3D6','#F6DD9E','#C98336'],4:['cake','#7A4529','#4A2618','#33180C']});
+K.sweettag=['umm',0];set('sweettag',{1:['umm',1],2:['pud',0],3:['pud',1],4:['pud',0]});K.sweetcrepe=['sweet',choc];set('sweetcrepe',{1:['sweet','#C98336'],2:['sweet',F.berry]});
+K.icecream=['scoop',3];set('icecream',{0:['scoop',1],1:['scoop',2]});K.extras=['jar','#EFA43E'];set('extras',{1:['dip','#B5442E'],2:['juice',F.milk,F.milk],3:['nuts'],4:['fruit']});K['extras-2']=['yog','#FFFAEE'];
+const bg={hot:'c',iced:'c',juice:'b',shake:'d',smoothie:'d',soft:'b',waffle:'d',sweettag:'d',sweetcrepe:'d',icecream:'d',grill:'e',shawarma:'e',salad:'g',crepeveg:'g',breakfast:'g',extras:'c'};
+return k=>{const c=k.split('-')[0],a=K[k]||K[c];return `<span class="art p-${bg[c]||'a'}"><svg viewBox="0 0 160 112" aria-hidden="true">${A[a[0]](...a.slice(1))}</svg></span>`}})();
+
+// صور حقيقية للأصناف لو موجودة في build/photos (build.py بيملاها).
+const PHOTOS={};
+const pic=k=>PHOTOS[k]?`<span class="art"><img src="${PHOTOS[k]}" alt=""></span>`:art(k);
+// رقم واتساب الكافيه بالصيغة الدولية من غير + (مثال: 2010xxxxxxxx). فاضي = واتساب يفتح من غير مستلم.
+const WA='';
+// رابط تقييم جوجل. فاضي = زرار التقييم مخفي.
+const REVIEW='';
+const L=['ar','en','de','ru'],LN=['العربية','English','Deutsch','Русский'],LAR=['','الإنجليزية','الألمانية','الروسية'];
+const T={
+brand:['خيمة لاتندا','LATANDA','LATANDA','LATANDA'],
+place:['كافيه ومطعم على البحر، الأحياء، الغردقة','Café and restaurant by the sea, El Ahyaa, Hurghada','Café und Restaurant am Meer, El Ahyaa, Hurghada','Кафе и ресторан у моря, Эль-Ахья, Хургада'],
+all:['الأقسام','Sections','Kategorien','Разделы'],
+search:['دوّر على صنف','Search the menu','Speisekarte durchsuchen','Поиск по меню'],
+none:['مفيش صنف بالاسم ده.','No dish matches that search.','Kein Gericht gefunden.','Ничего не найдено.'],
+weight:['الوزن','Weight','Gewicht','Вес'],
+w:{'1/3 kg':['ثلث كيلو','⅓ kg','⅓ kg','⅓ кг'],'1 kg':['كيلو','1 kg','1 kg','1 кг']},
+add:['ضيف للطلب','Add to order','Zur Bestellung','Добавить в заказ'],
+addS:['ضيف','Add','Hinzufügen','Добавить'],
+added:['اتضاف للطلب','Added to your order','Zur Bestellung hinzugefügt','Добавлено в заказ'],
+qty:['العدد','Quantity','Menge','Количество'],del:['شيل من الطلب','Remove','Entfernen','Удалить'],theme:['فاتح أو غامق','Light or dark','Hell oder dunkel','Светлая или тёмная тема'],
+cart:['طلبك','Your order','Ihre Bestellung','Ваш заказ'],
+view:['شوف طلبك','View order','Bestellung ansehen','Открыть заказ'],
+empty:['لسه ما اخترتش حاجة.','You haven’t added anything yet.','Sie haben noch nichts ausgewählt.','Вы пока ничего не выбрали.'],
+table:['رقم الترابيزة','Table number','Tischnummer','Номер стола'],
+tableTag:['ترابيزة ','Table ','Tisch ','Стол '],
+terr:['اكتب رقم الترابيزة الأول.','Please enter your table number first.','Bitte zuerst die Tischnummer eingeben.','Сначала укажите номер стола.'],
+note:['ملاحظات للمطبخ','Notes for the kitchen','Hinweise für die Küche','Пожелания для кухни'],
+noteph:['مثلاً: من غير شطة','For example: not spicy','Zum Beispiel: nicht scharf','Например: не острое'],
+total:['الإجمالي','Total','Gesamt','Итого'],
+send:['ابعت الطلب على واتساب','Send order on WhatsApp','Per WhatsApp bestellen','Отправить заказ в WhatsApp'],
+wd:['واتساب هيفتح والرسالة مكتوبة، اختار منه رقم الكافيه وابعت.','WhatsApp opens with your order written. Choose the café’s number there and send it.','WhatsApp öffnet sich mit Ihrer Bestellung. Wählen Sie dort die Nummer des Cafés und senden Sie sie ab.','WhatsApp откроется с готовым заказом. Выберите там номер кафе и отправьте.'],
+wd2:['واتساب هيفتح والطلب مكتوب، دوس إرسال.','WhatsApp opens with your order written. Just press send.','WhatsApp öffnet sich mit Ihrer Bestellung. Nur noch absenden.','WhatsApp откроется с готовым заказом. Останется нажать «Отправить».'],
+pv:['شوف نص الرسالة','Preview the message (sent in Arabic)','Nachricht ansehen (auf Arabisch)','Посмотреть сообщение (на арабском)'],
+ah:['بالهنا والشفا','Enjoy your meal','Guten Appetit','Приятного аппетита'],
+ap:['بعد الأكل، رأيك على جوجل يفيد المطعم والزوار.','After your meal, your opinion on Google helps the restaurant and other guests.','Nach dem Essen hilft Ihre Meinung auf Google dem Restaurant und anderen Gästen.','После еды ваш отзыв в Google поможет ресторану и другим гостям.'],
+rev:['قيّم زيارتك على جوجل','Review your visit on Google','Besuch auf Google bewerten','Оставить отзыв в Google'],
+fh:['أكلت عندنا؟','Eaten with us?','Haben Sie bei uns gegessen?','Уже поели у нас?'],
+clear:['امسح الطلب','Clear order','Bestellung löschen','Очистить заказ'],
+clear2:['دوس تاني للتأكيد','Tap again to confirm','Zum Bestätigen erneut tippen','Нажмите ещё раз для подтверждения'],
+close:['إغلاق','Close','Schließen','Закрыть'],more:['زوّد','More','Mehr','Больше'],less:['قلّل','Less','Weniger','Меньше']};
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const IT={};MENU.forEach(c=>c.i.forEach((x,k)=>{x.id=c.id+'-'+k;x.by=!!x.o;IT[x.id]=x}));
+let S={l:0,cart:{},t:'',note:'',th:''};
+try{const o=JSON.parse(localStorage.getItem('latanda-menu')||'null');if(o&&o.cart){S.l=L[o.l]?o.l:0;S.t=String(o.t||'');S.note=String(o.note||'');S.th=o.th==='dark'||o.th==='light'?o.th:'';for(const k in o.cart){const q=o.cart[k]|0;const[a,b]=k.split('|'),x=IT[a];if(x&&(x.by?x.o.some(y=>y[0]===b):b==null)&&q>0)S.cart[k]=Math.min(q,99)}}}catch(e){}
+const mh=/^#table-(\d{1,4})$/.exec(location.hash);if(mh)S.t=mh[1];
+const save=()=>{try{localStorage.setItem('latanda-menu',JSON.stringify(S))}catch(e){}};
+const t=k=>T[k][S.l],num=p=>Number.isInteger(p)?p.toLocaleString('en-US'):p.toLocaleString('en-US',{minimumFractionDigits:2}),
+money=p=>S.l===0?num(p)+' ج.م':S.l===1?'EGP '+num(p):num(p)+' EGP';
+const IC={bag:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l1.200 12H4.800zM9 8V7a3 3 0 0 1 6 0v1"/></svg>',ok:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l5 5L20 7"/></svg>',del:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg>'};
+const rich=p=>money(p).replace(/[\d,.]*\d/,'<b>$&</b>').replace(/EGP|ج\.م/,'<small>$&</small>');
+const cnt=(n,k)=>{const a=n%10,b=n%100,ru=(x,y,z)=>a===1&&b!==11?x:a>1&&a<5&&(b<12||b>14)?y:z;
+ return k?[n+(b>2&&b<11?' أقسام':' قسم'),n+' sections',n+' Kategorien',n+' '+ru('раздел','раздела','разделов')][S.l]
+ :[n===1?'صنف واحد':n===2?'صنفين':n+(b>2&&b<11?' أصناف':' صنف'),n+(n===1?' item':' items'),n+' Artikel',n+' '+ru('позиция','позиции','позиций')][S.l]};
+const opt=(o,l)=>o?T.w[o][l]:'';
+const price=(x,o)=>x.by?x.o.find(y=>y[0]===o)[1]:x.p;
+const lines=()=>Object.entries(S.cart).map(([k,q])=>{const[a,o]=k.split('|');return{k,q,x:IT[a],o,p:price(IT[a],o)}});
+const count=()=>lines().reduce((a,b)=>a+b.q,0),total=()=>lines().reduce((a,b)=>a+b.p*b.q,0);
+function text(){const R=['طلب جديد من منيو خيمة لاتندا','ترابيزة: '+(S.t||'-')];if(S.l)R.push('لغة الزبون: '+LAR[S.l]);R.push('');
+ lines().forEach(b=>R.push(b.q+' × '+b.x.n[0]+(b.o?' ('+opt(b.o,0)+')':'')+': '+num(b.p*b.q)+' ج.م'));
+ R.push('','الإجمالي: '+num(total())+' ج.م');if(S.note.trim())R.push('ملاحظات: '+S.note.trim());return R.join('\n')}
+const ds=x=>x.d?x.d[S.l]:'';
+const inCart=x=>lines().filter(b=>b.x===x).reduce((a,b)=>a+b.q,0);
+const addIn=n=>(n?`<i>${n}</i>`:IC.bag)+t('addS');
+function item(x){const n=inCart(x);
+ return `<li class="it" id="${x.id}"><button class="open" data-open="${x.id}">${pic(x.k)}<span class="nm">${esc(x.n[S.l])}</span>${ds(x)?`<span class="ds">${esc(ds(x))}</span>`:''}<span class="pr${x.by?'':' one'}">${x.by?x.o.map(o=>`<em>${opt(o[0],S.l)}:</em> `+rich(o[1])).join('<br>'):rich(x.p)}</span></button><button class="add${n?' has':''}" data-add="${x.id}" aria-label="${esc(t('add')+': '+x.n[S.l])}">${addIn(n)}</button></li>`}
+const norm=s=>s.toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ё/g,'е').normalize('NFD').replace(/[\u0300-\u036f\u064b-\u0652]/g,'');
+function menu(){const q=norm($('q').value.trim());let h='';
+ MENU.forEach(c=>{const f=q?c.i.filter(x=>norm(x.n.join(' ')+' '+ds(x)).includes(q)):c.i;if(f.length)h+=`<section id="s-${c.id}"><div class="sh">${art(c.id)}<h2>${esc(c.t[S.l])}</h2><span class="pill">${cnt(f.length)}</span></div><ul>${f.map(item).join('')}</ul></section>`});
+ $('menu').innerHTML=h||`<p id="none">${t('none')}</p>`;$('bar').hidden=$('intro').hidden=!!q;spy()}
+function bar(){const n=count();$('cartbar').hidden=$('cb').hidden=!n;$('cb').textContent=n;$('cbL').textContent=t('view')+' ('+n+')';$('cbR').textContent=money(total());$('cartBtn').setAttribute('aria-label',t('cart')+' ('+n+')')}
+function refresh(){MENU.forEach(c=>c.i.forEach(x=>{const e=document.querySelector(`[data-add="${x.id}"]`);if(!e)return;const n=inCart(x);if(e.classList.contains('has')||n){e.innerHTML=addIn(n);e.classList.toggle('has',!!n)}}));bar();cart();save()}
+const stepper=(k,q)=>`<div class="step"><button data-dec="${k}" aria-label="${t('less')}">−</button><span>${q}</span><button data-inc="${k}" aria-label="${t('more')}">+</button></div>`;
+// بيرجّع التركيز لنفس الزرار بعد إعادة الرسم
+function keep(fn){const a=document.activeElement,k=a&&['data-inc','data-dec','data-o'].find(n=>a.hasAttribute(n)),v=k&&a.getAttribute(k);fn();if(k){const b=[...document.querySelectorAll(`dialog[open] [${k}]`)].find(e=>e.getAttribute(k)===v);if(b)b.focus()}}
+function cart(){const E=lines();$('form').hidden=$('cf').hidden=!E.length;$('cc').textContent=count();$('cc').hidden=!E.length;
+ keep(()=>{$('lines').innerHTML=E.length?E.map(b=>`<div class="ln"><div class="a">${pic(b.x.k)}<div><span class="nm">${esc(b.x.n[S.l])}</span>${b.o?`<span class="o">${esc(opt(b.o,S.l))}</span>`:''}</div></div><div class="b"><span class="pr">${rich(b.p*b.q)}</span>${stepper(b.k,b.q)}<button class="del" data-del="${b.k}" aria-label="${esc(t('del')+': '+b.x.n[S.l])}">${IC.del}</button></div></div>`).join(''):`<p class="emp">${t('empty')}</p>`});
+ $('tv').innerHTML=rich(total());link()}
+function link(){const m=text();$('msg').textContent=m;$('wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(m);$('tableTag').hidden=!S.t;$('tableTag').textContent=t('tableTag')+S.t}
+let cur=null,cq=1,co='',shut=0;
+function sheet(id){clearTimeout(shut);shut=0;cur=IT[id];cq=1;co=cur.by?cur.o[0][0]:'';$('diP').innerHTML=pic(cur.k);$('diC').textContent=MENU.find(c=>c.i.includes(cur)).t[S.l];$('diT').textContent=cur.n[S.l];$('diD').textContent=ds(cur);draw();if(!$('dlgItem').open)$('dlgItem').showModal();$('dlgItem').scrollTop=0}
+function draw(){const x=cur;keep(()=>{$('diB').innerHTML=`<hr class="dash">${x.by?`<div class="opts" role="radiogroup" aria-labelledby="opL"><div class="lg" id="opL">${t('weight')}</div>${x.o.map(o=>`<button role="radio" data-o="${o[0]}" aria-checked="${co===o[0]}">${opt(o[0],S.l)}<em>${money(o[1])}</em></button>`).join('')}</div>`:''}<div class="qty"><span>${t('qty')}</span>${stepper('*',cq)}</div><button class="btn" id="diA">${IC.bag}<span>${t('add')}</span><em class="pr0">${money(price(x,co)*cq)}</em></button>`})}
+const put=(k,d)=>{const q=Math.min(99,(S.cart[k]||0)+d);if(q>0)S.cart[k]=q;else delete S.cart[k];$('after').hidden=true;refresh()};
+function langs(){document.documentElement.lang=L[S.l];document.documentElement.dir=S.l?'ltr':'rtl';
+ $('langs').innerHTML=LN.map((n,i)=>`<button data-l="${i}" lang="${L[i]}" aria-pressed="${i===S.l}">${n}</button>`).join('');
+ $('brand').textContent=t('brand');$('place').textContent=t('place');$('q').placeholder=t('search');$('q').setAttribute('aria-label',t('search'));
+ const cs=MENU.map(c=>`<button data-c="${c.id}">${art(c.id)}<span><strong>${esc(c.t[S.l])}</strong><small>${cnt(c.i.length)}</small></span></button>`).join('');$('tabs').innerHTML=$('secs').innerHTML=cs;$('tabs').setAttribute('aria-label',t('all'));$('chN').textContent=cnt(MENU.length,1);
+ const m={fh:'fh',fp:'ap',rev1:'rev',rev2:'rev',dcT:'cart',lt:'table',terr:'terr',ln:'note',tl:'total',wa:'send',wd:WA?'wd2':'wd',chT:'all',dsT:'all',pv:'pv',ah:'ah',ap:'ap',clear:'clear'};for(const k in m)$(k).textContent=t(m[k]);
+ for(const k in{all:1,theme:1})$(k).setAttribute('aria-label',t(k));$('findBtn').setAttribute('aria-label',t('search'));$('note').placeholder=t('noteph');document.querySelectorAll('[data-close]').forEach(b=>b.setAttribute('aria-label',t('close')));
+ if(REVIEW)$('rev1').href=$('rev2').href=REVIEW;$('foot').hidden=!REVIEW;menu();bar();cart()}
+let on='',want=null;
+function spy(){document.body.classList.toggle('stuck',scrollY>70);let a='';for(const s of document.querySelectorAll('#menu section'))if(s.getBoundingClientRect().top<170||!a)a=s.id.slice(2);
+ const E=document.querySelectorAll('#menu section');if(E.length&&scrollY>200&&innerHeight+scrollY>=document.documentElement.scrollHeight-4)a=E[E.length-1].id.slice(2);else if(E.length&&want&&Date.now()<want.t)a=want.c;
+ if(a&&(a!==on||!document.querySelector('#tabs [aria-current=true]'))){on=a;document.querySelectorAll('#tabs button').forEach(b=>{const y=b.dataset.c===a;b.setAttribute('aria-current',y);if(y){const r=b.getBoundingClientRect(),p=$('tabs').getBoundingClientRect();$('tabs').scrollBy({left:r.left+r.width/2-p.left-p.width/2})}})}}
+let tick=0;addEventListener('scroll',()=>{if(!tick){tick=1;requestAnimationFrame(()=>{tick=0;spy()})}},{passive:true});
+$('q').oninput=menu;
+$('tbl').value=S.t;$('note').value=S.note;
+$('tbl').oninput=e=>{const v=e.target.value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g,'');e.target.value=S.t=v;if(v){$('terr').hidden=true;e.target.removeAttribute('aria-invalid')}link();save()};
+$('note').oninput=e=>{S.note=e.target.value;link();save()};
+$('wa').onclick=e=>{if(!S.t){e.preventDefault();$('terr').hidden=false;$('tbl').setAttribute('aria-invalid','true');$('tbl').focus();return}setTimeout(()=>{$('after').hidden=!REVIEW},400)};
+const paint=()=>{if(S.th)document.documentElement.dataset.theme=S.th};paint();
+$('theme').onclick=()=>{const d=document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');S.th=d==='dark'?'light':'dark';paint();save()};
+$('up').onclick=()=>scrollTo(0,0);
+$('findBtn').onclick=()=>{const o=$('find').hidden;$('find').hidden=!o;$('findBtn').setAttribute('aria-expanded',o);if(o)$('q').focus();else if($('q').value){$('q').value='';menu()}};
+let arm=0;$('clear').onclick=()=>{if(!arm){$('clear').textContent=t('clear2');arm=setTimeout(()=>{arm=0;$('clear').textContent=t('clear')},3000);return}clearTimeout(arm);arm=0;$('clear').textContent=t('clear');S.cart={};S.note='';$('note').value='';$('after').hidden=true;refresh();$('dlgCart').close()};
+$('all').onclick=()=>$('dlgSec').showModal();
+$('openCart').onclick=$('cartBtn').onclick=()=>{cart();$('dlgCart').showModal();document.querySelector('.scr').scrollTop=0};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(e.target.tagName==='DIALOG'){e.target.close();return}if(!b)return;const d=b.dataset;
+ if('close'in d)b.closest('dialog').close();
+ else if(d.l!=null){S.l=+d.l;on='';langs();save()}
+ else if(d.c){const g=b.closest('dialog');if(g)g.close();$('find').hidden=true;$('findBtn').setAttribute('aria-expanded',false);if($('q').value){$('q').value='';menu()}(want={c:d.c,t:Date.now()+1500},$('s-'+d.c).scrollIntoView())}
+ else if(d.open)sheet(d.open);
+ else if(d.add){IT[d.add].by?sheet(d.add):put(d.add,1)}
+ else if(d.o!=null){co=d.o;draw()}
+ else if(b.id==='diA'){put(cur.id+(co!==''?'|'+co:''),cq);b.disabled=true;b.innerHTML=IC.ok+'<span role="status">'+t('added')+'</span>';shut=setTimeout(()=>$('dlgItem').close(),650)}
+ else if(d.del){delete S.cart[d.del];$('after').hidden=true;refresh()}
+ else if(d.inc){d.inc==='*'?(cq=Math.min(99,cq+1),draw()):put(d.inc,1)}
+ else if(d.dec){d.dec==='*'?(cq=Math.max(1,cq-1),draw()):put(d.dec,-1)}});
+langs();
+</script>
+</body>
+</html>
